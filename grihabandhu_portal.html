@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grihabandhu.com — From Empty Land to Happy Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ══════════════════════════════════════════════
+   RESET & TOKENS
+══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#0F6E56;--g2:#1D9E75;--g3:#5DCAA5;--gl:#E1F5EE;--gx:#F0FAF6;
+  --gold:#F5C842;--gd:#B8860B;--navy:#0D1B2A;--nav2:#162033;
+  --dark:#1A1A1A;--gray:#4A5568;--lgray:#718096;--pale:#F7F8FA;
+  --white:#ffffff;--red:#E53E3E;--amber:#D97706;
+  --radius:8px;--radius-lg:16px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,.10);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.12);
+  --trans:.18s ease;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:#fff;color:var(--dark);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:'Inter',sans-serif;border:none;outline:none}
+input,select,textarea{font-family:'Inter',sans-serif;font-size:14px;border:1.5px solid #e2e8f0;border-radius:var(--radius);padding:10px 14px;width:100%;background:#fff;color:var(--dark);transition:border-color var(--trans)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px rgba(29,158,117,.12)}
+.page{display:none}.page.active{display:block}
+
+/* ══════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flex{display:flex;align-items:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.text-center{text-align:center}
+.text-muted{color:var(--lgray);font-size:14px}
+.text-green{color:var(--g1)}
+.text-gold{color:var(--gd)}
+.fw-500{font-weight:500}.fw-600{font-weight:600}
+.hidden{display:none!important}
+
+/* ══════════════════════════════════════════════
+   TAGS / BADGES
+══════════════════════════════════════════════ */
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.tag-green{background:var(--gl);color:var(--g1)}
+.tag-amber{background:#FEF3C7;color:#92400E}
+.tag-blue{background:#EFF6FF;color:#1D4ED8}
+.tag-red{background:#FEF2F2;color:#991B1B}
+.tag-gray{background:#F1F5F9;color:#475569}
+.tag-gold{background:#FFFBEB;color:var(--gd)}
+.tag-navy{background:var(--navy);color:#fff}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:all var(--trans);cursor:pointer;border:none}
+.btn-primary{background:var(--g2);color:#fff}
+.btn-primary:hover{background:var(--g1)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#e6b820}
+.btn-outline{background:transparent;color:var(--g1);border:1.5px solid var(--g2)}
+.btn-outline:hover{background:var(--gl)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:#1a2e44}
+.btn-ghost{background:transparent;color:var(--gray);border:1.5px solid #e2e8f0}
+.btn-ghost:hover{background:var(--pale)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-lg{padding:14px 28px;font-size:16px}
+.btn-full{width:100%;justify-content:center}
+
+/* ══════════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════════ */
+.card{background:#fff;border:1px solid #e8edf2;border-radius:var(--radius-lg);padding:20px 22px}
+.card-sm{padding:14px 16px;border-radius:var(--radius)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #f0f4f8}
+.card-title{font-size:14px;font-weight:600;color:var(--dark)}
+
+/* ══════════════════════════════════════════════
+   TOP NAVIGATION
+══════════════════════════════════════════════ */
+#topnav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e8edf2;height:64px;display:flex;align-items:center}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;width:100%;gap:0}
+.nav-logo{display:flex;align-items:center;gap:10px;margin-right:32px;cursor:pointer}
+.nav-logo-icon{width:36px;height:36px;background:var(--g1);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon i{color:#fff;font-size:18px}
+.nav-logo-name{font-size:17px;font-weight:600;color:var(--g1)}
+.nav-logo-tag{font-size:10px;color:var(--lgray);display:block;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-link{padding:7px 14px;border-radius:var(--radius);color:var(--gray);font-size:13.5px;font-weight:500;cursor:pointer;border:none;background:none;transition:all var(--trans)}
+.nav-link:hover{background:var(--gl);color:var(--g1)}
+.nav-link.on{background:var(--gl);color:var(--g1);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-bell{width:36px;height:36px;border-radius:var(--radius);border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;background:#fff;transition:all var(--trans)}
+.nav-bell:hover{background:var(--pale)}
+.nav-bell-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+.nav-user{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:var(--radius);border:1px solid #e2e8f0;background:#fff;cursor:pointer;transition:all var(--trans)}
+.nav-user:hover{background:var(--pale)}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600}
+.nav-uname{font-size:13px;font-weight:500;color:var(--dark)}
+
+/* MOBILE NAV */
+.mobile-menu-btn{display:none;width:36px;height:36px;border-radius:var(--radius);border:1px solid #e2e8f0;align-items:center;justify-content:center;cursor:pointer;background:#fff}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid #e2e8f0;z-index:999;padding:12px}
+.mobile-nav.open{display:block}
+.mobile-nav-link{display:block;padding:10px 14px;border-radius:var(--radius);color:var(--gray);font-size:14px;font-weight:500;cursor:pointer;margin-bottom:4px}
+.mobile-nav-link.on,.mobile-nav-link:hover{background:var(--gl);color:var(--g1)}
+
+/* ══════════════════════════════════════════════
+   PAGE WRAPPER
+══════════════════════════════════════════════ */
+.page-wrap{padding-top:64px}
+
+/* ══════════════════════════════════════════════
+   ██ HOME PAGE
+══════════════════════════════════════════════ */
+/* HERO */
+.hero{background:var(--navy);padding:72px 0 56px;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;top:-80px;right:-100px;width:500px;height:500px;background:rgba(29,158,117,.08);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-120px;left:-80px;width:380px;height:380px;background:rgba(245,200,66,.05);border-radius:50%}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(29,158,117,.15);border:1px solid rgba(93,202,165,.3);color:var(--g3);font-size:12.5px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.15;color:#fff;margin-bottom:16px}
+.hero h1 span{color:var(--gold)}
+.hero-sub{font-size:16px;color:#9AB8CC;line-height:1.7;margin-bottom:32px;max-width:500px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.hero-trust{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-trust-item{display:flex;align-items:center;gap:6px;font-size:13px;color:#7A9EBA}
+.hero-trust-item i{color:var(--g3);font-size:14px}
+.hero-widget{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:20px;backdrop-filter:blur(4px)}
+.hw-title{font-size:13px;font-weight:500;color:#9FE1CB;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.hw-live-dot{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#4ade80}
+.hw-live-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cam-thumb{background:rgba(10,35,55,.8);border-radius:8px;aspect-ratio:16/9;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.cam-thumb i{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);color:rgba(255,255,255,.15);font-size:32px}
+.cam-thumb-lbl{background:rgba(0,0,0,.6);width:100%;padding:5px 8px;font-size:10px;color:#9FE1CB;display:flex;align-items:center;gap:4px;position:relative;z-index:1}
+.cam-thumb-lbl::before{content:'';width:5px;height:5px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.hw-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hw-stat{background:rgba(255,255,255,.06);border-radius:8px;padding:10px;text-align:center}
+.hw-stat-v{font-size:17px;font-weight:600;color:var(--gold)}
+.hw-stat-l{font-size:10px;color:#7A9EBA;margin-top:2px}
+
+/* STATS BAR */
+.stats-bar{background:var(--g1);padding:24px 0}
+.stats-bar-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:0 20px;border-right:1px solid rgba(255,255,255,.15)}
+.stat-item:last-child{border-right:none}
+.stat-v{font-size:30px;font-weight:700;color:#fff;font-family:'Playfair Display',serif}
+.stat-l{font-size:13px;color:#9FE1CB;margin-top:4px}
+
+/* FEATURES */
+.features-section{padding:72px 0;background:#fff}
+.section-eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--g2);margin-bottom:8px}
+.section-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--dark);margin-bottom:12px;line-height:1.2}
+.section-sub{font-size:16px;color:var(--lgray);max-width:560px;line-height:1.7}
+.feature-card{padding:24px;border-radius:var(--radius-lg);border:1px solid #e8edf2;transition:all var(--trans);background:#fff;cursor:default}
+.feature-card:hover{border-color:var(--g3);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.feature-icon-wrap{width:48px;height:48px;border-radius:12px;background:var(--gl);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feature-icon-wrap i{font-size:22px;color:var(--g1)}
+.feature-title{font-size:16px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.feature-desc{font-size:13.5px;color:var(--lgray);line-height:1.65}
+
+/* HOW IT WORKS */
+.hiw-section{padding:72px 0;background:var(--gx)}
+.step-flow{display:flex;flex-direction:column;gap:0}
+.step-card{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid #e0ede7;position:relative}
+.step-card:last-child{border-bottom:none}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--g2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;margin-top:2px}
+.step-num.done{background:var(--gl);color:var(--g1)}
+.step-content-t{font-size:14.5px;font-weight:600;color:var(--dark);margin-bottom:3px}
+.step-content-d{font-size:13px;color:var(--lgray);line-height:1.6}
+
+/* TESTIMONIALS */
+.testimonials-section{padding:72px 0;background:#fff}
+.testi-card{background:var(--pale);border-radius:var(--radius-lg);padding:24px;border:1px solid #e8edf2}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:10px}
+.testi-text{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:600;color:var(--dark)}
+.testi-loc{font-size:12px;color:var(--lgray)}
+
+/* PRICING */
+.pricing-section{padding:72px 0;background:var(--gx)}
+.plan-card{background:#fff;border-radius:var(--radius-lg);padding:28px;border:1.5px solid #e8edf2;transition:all var(--trans)}
+.plan-card.featured{border-color:var(--g2);position:relative}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g2);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:14px;font-weight:600;color:var(--lgray);margin-bottom:4px}
+.plan-price{font-size:36px;font-weight:700;color:var(--dark);font-family:'Playfair Display',serif}
+.plan-period{font-size:13px;color:var(--lgray);margin-top:4px;margin-bottom:16px}
+.plan-divider{height:1px;background:#e8edf2;margin:16px 0}
+.plan-feature{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--gray);padding:5px 0}
+.plan-feature i{font-size:14px;width:16px;text-align:center}
+.plan-feature i.fa-check{color:var(--g2)}
+.plan-feature i.fa-times{color:#CBD5E0}
+
+/* CTA BANNER */
+.cta-banner{background:var(--g1);padding:60px 0;text-align:center}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:36px;color:#fff;margin-bottom:12px}
+.cta-banner p{font-size:16px;color:#9FE1CB;margin-bottom:28px}
+
+/* ══════════════════════════════════════════════
+   ██ DASHBOARD
+══════════════════════════════════════════════ */
+.dashboard-section{padding:28px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi-card{background:#fff;border:1px solid #e8edf2;border-radius:var(--radius-lg);padding:16px 18px}
+.kpi-label{font-size:12px;color:var(--lgray);margin-bottom:5px;font-weight:500}
+.kpi-value{font-size:26px;font-weight:700;color:var(--dark)}
+.kpi-sub{font-size:12px;color:var(--lgray);margin-top:4px;display:flex;align-items:center;gap:4px}
+.kpi-up{color:var(--g1)}
+.alert-strip{background:var(--gl);border:1px solid var(--g3);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--g1);margin-bottom:20px}
+.alert-strip i{font-size:16px;flex-shrink:0;margin-top:1px}
+.milestone-list{display:flex;flex-direction:column;gap:0}
+.ml-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #f0f4f8}
+.ml-item:last-child{border-bottom:none}
+.ml-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+.ml-icon.done{background:var(--gl);color:var(--g1)}
+.ml-icon.active{background:var(--g2);color:#fff}
+.ml-icon.pend{background:#F1F5F9;color:#94A3B8}
+.ml-title{font-size:13.5px;font-weight:500;color:var(--dark)}
+.ml-date{font-size:12px;color:var(--lgray);margin-top:2px}
+.prog-wrap{margin-top:8px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--lgray);margin-bottom:5px}
+.prog-track{height:6px;background:#e8edf2;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--g2);border-radius:3px;transition:width .5s ease}
+.report-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f8;font-size:13.5px}
+.report-row:last-child{border-bottom:none}
+.report-icon{width:32px;height:32px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g1);flex-shrink:0}
+.team-card{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f8}
+.team-card:last-child{border-bottom:none}
+.team-avatar{width:38px;height:38px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;flex-shrink:0}
+.team-name{font-size:13.5px;font-weight:500;color:var(--dark)}
+.team-role{font-size:12px;color:var(--lgray)}
+
+/* ══════════════════════════════════════════════
+   ██ DESIGN PAGE
+══════════════════════════════════════════════ */
+.design-thumb{background:linear-gradient(135deg,var(--gl),var(--gx));border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid var(--g3)}
+.design-thumb i{font-size:42px;color:var(--g1);opacity:.6}
+
+/* ══════════════════════════════════════════════
+   ██ MATERIALS
+══════════════════════════════════════════════ */
+.mat-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0f4f8;font-size:13.5px}
+.mat-row:last-child{border-bottom:none}
+.mat-icon{width:34px;height:34px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.boq-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f4f8;font-size:13.5px}
+.boq-row:last-child{border-bottom:none}
+.boq-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.boq-total{background:var(--gl);margin:-20px -22px -22px;padding:14px 22px;border-radius:0 0 var(--radius-lg) var(--radius-lg);display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+
+/* ══════════════════════════════════════════════
+   ██ PAYMENTS
+══════════════════════════════════════════════ */
+.pay-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f4f8}
+.pay-row:last-child{border-bottom:none}
+.pay-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.pay-due{background:var(--navy);padding:20px;border-radius:var(--radius-lg);text-align:center;margin-bottom:16px}
+.pay-due-label{font-size:12px;color:#9FE1CB;margin-bottom:4px}
+.pay-due-amount{font-size:36px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif}
+.pay-due-note{font-size:12px;color:#7A9EBA;margin-top:6px}
+.loan-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f4f8;font-size:13.5px}
+.loan-row:last-child{border-bottom:none}
+
+/* ══════════════════════════════════════════════
+   ██ LIVE MONITOR
+══════════════════════════════════════════════ */
+.cam-large{background:#0A1A2A;border-radius:var(--radius-lg);aspect-ratio:16/9;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.cam-large i{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);color:rgba(255,255,255,.08);font-size:80px}
+.cam-large-lbl{background:rgba(0,0,0,.65);width:100%;padding:12px 18px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.cam-small{background:#0D2030;border-radius:var(--radius);aspect-ratio:16/9;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.cam-small i{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);color:rgba(255,255,255,.1);font-size:28px}
+.cam-small-lbl{background:rgba(0,0,0,.6);width:100%;padding:6px 10px;position:relative;z-index:1;font-size:10.5px;color:#9FE1CB;display:flex;align-items:center;gap:4px}
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#4ade80;font-weight:500}
+.live-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+.log-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f8;font-size:13px}
+.log-row:last-child{border-bottom:none}
+.log-time{font-size:11.5px;color:var(--lgray);min-width:55px;margin-top:2px;flex-shrink:0}
+.log-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* ══════════════════════════════════════════════
+   ██ AI PLANNER
+══════════════════════════════════════════════ */
+.ai-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#E1F5EE,#EFF6FF);border:1px solid var(--g3);color:var(--g1);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{padding:6px 13px;border-radius:20px;font-size:12.5px;border:1.5px solid #e2e8f0;color:var(--gray);cursor:pointer;transition:all var(--trans);user-select:none}
+.chip.on{background:var(--gl);border-color:var(--g2);color:var(--g1);font-weight:500}
+.chip:hover{border-color:var(--g3);color:var(--g1)}
+.chat-wrap{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px 0}
+.chat-bot-msg{background:var(--gl);color:#085041;border-radius:10px 10px 10px 0;padding:11px 15px;font-size:13.5px;line-height:1.65;max-width:88%;align-self:flex-start}
+.chat-user-msg{background:var(--g2);color:#fff;border-radius:10px 10px 0 10px;padding:11px 15px;font-size:13.5px;line-height:1.65;max-width:88%;align-self:flex-end;margin-left:auto}
+.room-preview{background:#fff;border:1px solid var(--g3);border-radius:10px;padding:14px;margin-top:8px}
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.room-box{background:var(--gl);border-radius:6px;padding:8px;border:1px solid #9FE1CB}
+.room-box-name{font-size:12px;font-weight:600;color:var(--g1)}
+.room-box-size{font-size:11px;color:#085041}
+.chat-input-row{display:flex;gap:8px;margin-top:14px}
+.chat-input{flex:1;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:var(--radius);font-size:13.5px}
+.chat-input:focus{border-color:var(--g2)}
+
+/* ══════════════════════════════════════════════
+   ██ FRANCHISE
+══════════════════════════════════════════════ */
+.franchise-hero{background:var(--navy);padding:48px 0;text-align:center}
+.franchise-hero h1{font-family:'Playfair Display',serif;font-size:36px;color:#fff;margin-bottom:10px}
+.franchise-hero p{font-size:15px;color:#9AB8CC;max-width:560px;margin:0 auto 24px}
+.tier-card{border-radius:var(--radius-lg);padding:20px;border:1.5px solid}
+.tier-silver{background:#fff;border-color:#CBD5E0}
+.tier-gold{background:#FFFBEB;border-color:var(--gold)}
+.tier-platinum{background:var(--gl);border-color:var(--g2)}
+.city-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:500;border:1.5px solid;cursor:pointer;transition:all var(--trans);margin:4px}
+.city-pill.live{background:var(--gl);border-color:var(--g2);color:var(--g1)}
+.city-pill.new{background:#FEF3C7;border-color:var(--gold);color:#92400E}
+.city-pill.open{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
+.city-pill.open:hover{background:#DBEAFE}
+
+/* ══════════════════════════════════════════════
+   ██ CONTACT PAGE
+══════════════════════════════════════════════ */
+.contact-hero{background:var(--g1);padding:48px 0;text-align:center;color:#fff}
+.contact-hero h1{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:8px}
+.contact-hero p{font-size:15px;color:#9FE1CB}
+.contact-info-card{background:var(--navy);border-radius:var(--radius-lg);padding:24px}
+.contact-info-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.contact-info-item:last-child{border-bottom:none}
+.contact-info-icon{width:40px;height:40px;border-radius:10px;background:rgba(29,158,117,.2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--g3);flex-shrink:0}
+.contact-info-label{font-size:11.5px;color:#7A9EBA;margin-bottom:3px}
+.contact-info-value{font-size:14px;font-weight:500;color:#fff}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+footer{background:var(--navy);color:#fff;padding:48px 0 24px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand-name{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.footer-brand-tag{font-size:13px;color:#9FE1CB;margin-bottom:16px;font-style:italic}
+.footer-brand-desc{font-size:13px;color:#7A9EBA;line-height:1.7}
+.footer-col-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g3);margin-bottom:14px}
+.footer-link{display:block;font-size:13px;color:#7A9EBA;margin-bottom:8px;transition:color var(--trans);cursor:pointer}
+.footer-link:hover{color:var(--g3)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom-text{font-size:12.5px;color:#5A7A9A}
+.social-links{display:flex;gap:8px}
+.social-link{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#7A9EBA;font-size:14px;cursor:pointer;transition:all var(--trans);border:1px solid rgba(255,255,255,.08)}
+.social-link:hover{background:var(--g2);color:#fff;border-color:var(--g2)}
+.rera-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(29,158,117,.15);border:1px solid rgba(93,202,165,.3);color:var(--g3);font-size:11.5px;padding:5px 12px;border-radius:20px;margin-top:12px}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .mobile-menu-btn{display:flex}
+  .hero h1{font-size:34px}
+  .hero-inner{flex-direction:column!important}
+  .hero-inner>*{max-width:100%!important}
+  .hero-widget{margin-top:28px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .stats-bar-inner{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .section-title{font-size:28px}
+}
+@media(max-width:560px){
+  .kpi-grid{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  .stats-bar-inner{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.15);padding:12px 0}
+  .footer-top{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%;justify-content:center}
+}
+
+/* ══════════════════════════════════════════════
+   NOTIFICATION TOAST
+══════════════════════════════════════════════ */
+.toast{position:fixed;top:80px;right:20px;background:var(--g1);color:#fff;padding:12px 18px;border-radius:var(--radius);font-size:13.5px;z-index:9999;transform:translateX(120%);transition:transform .3s ease;display:flex;align-items:center;gap:8px;max-width:320px;box-shadow:var(--shadow-lg)}
+.toast.show{transform:translateX(0)}
+
+/* ══════════════════════════════════════════════
+   WHATSAPP FLOAT
+══════════════════════════════════════════════ */
+.wa-float{position:fixed;bottom:24px;right:24px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;cursor:pointer;z-index:999;box-shadow:0 4px 12px rgba(37,211,102,.4);transition:all var(--trans)}
+.wa-float:hover{transform:scale(1.08)}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-text">Done</span></div>
+
+<!-- WHATSAPP -->
+<div class="wa-float" title="Chat on WhatsApp" onclick="showToast('Opening WhatsApp — +91 98765 43210')"><i class="fab fa-whatsapp"></i></div>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<nav id="topnav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-logo-icon"><i class="fas fa-home"></i></div>
+      <div>
+        <span class="nav-logo-name">Grihabandhu</span>
+        <span class="nav-logo-tag">.com · Diarch Group</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link on" id="nl-home" onclick="showPage('home')">Home</button>
+      <button class="nav-link" id="nl-dashboard" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="nav-link" id="nl-design" onclick="showPage('design')">Designs</button>
+      <button class="nav-link" id="nl-materials" onclick="showPage('materials')">Materials</button>
+      <button class="nav-link" id="nl-payments" onclick="showPage('payments')">Payments</button>
+      <button class="nav-link" id="nl-monitor" onclick="showPage('monitor')">Live monitor</button>
+      <button class="nav-link" id="nl-ai" onclick="showPage('ai')">AI planner</button>
+      <button class="nav-link" id="nl-franchise" onclick="showPage('franchise')">Franchise</button>
+      <button class="nav-link" id="nl-contact" onclick="showPage('contact')">Contact</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-bell" onclick="showToast('3 new alerts — engineer report, material delivery, payment reminder')">
+        <i class="fas fa-bell" style="font-size:14px;color:var(--gray)"></i>
+        <div class="nav-bell-dot"></div>
+      </div>
+      <div class="nav-user" onclick="showPage('dashboard')">
+        <div class="nav-avatar">RO</div>
+        <span class="nav-uname">Ranjan Ojha</span>
+        <i class="fas fa-chevron-down" style="font-size:10px;color:var(--lgray)"></i>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <i class="fas fa-bars" style="font-size:15px;color:var(--gray)"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-link on" onclick="showPage('home');closeMobileMenu()">Home</div>
+  <div class="mobile-nav-link" onclick="showPage('dashboard');closeMobileMenu()">Dashboard</div>
+  <div class="mobile-nav-link" onclick="showPage('design');closeMobileMenu()">Designs</div>
+  <div class="mobile-nav-link" onclick="showPage('materials');closeMobileMenu()">Materials</div>
+  <div class="mobile-nav-link" onclick="showPage('payments');closeMobileMenu()">Payments</div>
+  <div class="mobile-nav-link" onclick="showPage('monitor');closeMobileMenu()">Live monitor</div>
+  <div class="mobile-nav-link" onclick="showPage('ai');closeMobileMenu()">AI planner</div>
+  <div class="mobile-nav-link" onclick="showPage('franchise');closeMobileMenu()">Franchise</div>
+  <div class="mobile-nav-link" onclick="showPage('contact');closeMobileMenu()">Contact</div>
+</div>
+
+<div class="page-wrap">
+
+<!-- ══════════════════════════════════════════════
+     ██ HOME PAGE
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="flex gap-20" style="align-items:center">
+        <div style="flex:1;max-width:540px">
+          <div class="hero-eyebrow"><i class="fas fa-award"></i>India's #1 home construction platform</div>
+          <h1>From Empty Land<br>to <span>Happy Home</span> —<br>Everything Here.</h1>
+          <p class="hero-sub">One platform. Every step. Architects, engineers, contractors, materials, finance — all managed for you with 24×7 live camera transparency.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-gold btn-lg" onclick="showPage('ai')"><i class="fas fa-magic"></i>Start with AI planner</button>
+            <button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.2)" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i>View dashboard</button>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-item"><i class="fas fa-check-circle"></i>RERA registered</div>
+            <div class="hero-trust-item"><i class="fas fa-check-circle"></i>GST compliant</div>
+            <div class="hero-trust-item"><i class="fas fa-check-circle"></i>Bank approved</div>
+            <div class="hero-trust-item"><i class="fas fa-check-circle"></i>Live cameras</div>
+          </div>
+        </div>
+        <div style="flex:1;max-width:420px;width:100%" class="hero-widget">
+          <div class="hw-title">
+            <span>Villa Ranchi · GRB-2026-0412</span>
+            <span class="hw-live-dot">LIVE</span>
+          </div>
+          <div class="cam-grid">
+            <div class="cam-thumb"><i class="fas fa-video"></i><div class="cam-thumb-lbl">Front elevation</div></div>
+            <div class="cam-thumb" style="background:rgba(12,40,60,.9)"><i class="fas fa-video"></i><div class="cam-thumb-lbl">GF column zone</div></div>
+          </div>
+          <div style="margin:10px 0 4px">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#7A9EBA;margin-bottom:5px"><span>Construction progress</span><span style="color:var(--gold);font-weight:600">42%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:42%;background:var(--g2)"></div></div>
+          </div>
+          <div class="hw-stats" style="margin-top:12px">
+            <div class="hw-stat"><div class="hw-stat-v">₹42L</div><div class="hw-stat-l">Paid</div></div>
+            <div class="hw-stat"><div class="hw-stat-v">87</div><div class="hw-stat-l">Days on site</div></div>
+            <div class="hw-stat"><div class="hw-stat-v">14</div><div class="hw-stat-l">Workers today</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-bar-inner">
+        <div class="stat-item"><div class="stat-v">500+</div><div class="stat-l">Projects managed</div></div>
+        <div class="stat-item"><div class="stat-v">12</div><div class="stat-l">Active cities</div></div>
+        <div class="stat-item"><div class="stat-v">₹120 Cr</div><div class="stat-l">GMV delivered</div></div>
+        <div class="stat-item"><div class="stat-v">4.9 ★</div><div class="stat-l">Customer rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="container">
+      <div class="text-center mb-24">
+        <div class="section-eyebrow">What we offer</div>
+        <h2 class="section-title">Everything under one roof</h2>
+        <p class="section-sub" style="margin:0 auto">Every stage of building your dream home managed professionally through one digital platform</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card" onclick="showPage('ai')">
+          <div class="feature-icon-wrap"><i class="fas fa-brain"></i></div>
+          <div class="feature-title">AI home planner</div>
+          <div class="feature-desc">Answer simple lifestyle questions — our AI generates your home concept, room layout, and preliminary cost estimate in seconds.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-green">AI-powered</span><span class="tag tag-gray">Free</span></div>
+        </div>
+        <div class="feature-card" onclick="showPage('design')">
+          <div class="feature-icon-wrap"><i class="fas fa-drafting-compass"></i></div>
+          <div class="feature-title">Architecture and design</div>
+          <div class="feature-desc">2D floor plans, 3D elevations, structural drawings, electrical, plumbing, Vastu — all delivered digitally and approved online.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-green">3 free revisions</span></div>
+        </div>
+        <div class="feature-card" onclick="showPage('monitor')">
+          <div class="feature-icon-wrap"><i class="fas fa-video"></i></div>
+          <div class="feature-title">24×7 live cameras</div>
+          <div class="feature-desc">HD cameras installed on Day 1 of construction. Watch your home being built from anywhere in the world — live, always.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-green">Live</span><span class="tag tag-gray">90-day archive</span></div>
+        </div>
+        <div class="feature-card" onclick="showPage('materials')">
+          <div class="feature-icon-wrap"><i class="fas fa-boxes"></i></div>
+          <div class="feature-title">Material selection</div>
+          <div class="feature-desc">Browse 500+ verified materials — cement, tiles, kitchen, sanitary, paint, doors. BOQ cost updates instantly with each selection.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-blue">500+ products</span></div>
+        </div>
+        <div class="feature-card" onclick="showPage('payments')">
+          <div class="feature-icon-wrap"><i class="fas fa-coins"></i></div>
+          <div class="feature-title">Milestone payments</div>
+          <div class="feature-desc">Pay only when physical milestones are certified by our engineer. No advance diversion. Full GST-compliant invoices auto-generated.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-green">100% transparent</span></div>
+        </div>
+        <div class="feature-card" onclick="showPage('franchise')">
+          <div class="feature-icon-wrap"><i class="fas fa-network-wired"></i></div>
+          <div class="feature-title">Franchise network</div>
+          <div class="feature-desc">50 cities by 2030. Become a franchise partner — exclusive territory, Grihabandhu brand and platform, 70% revenue share.</div>
+          <div class="flex gap-8 mt-16"><span class="tag tag-gold">₹25L entry</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="hiw-section">
+    <div class="container">
+      <div class="grid-2 gap-20" style="align-items:start">
+        <div>
+          <div class="section-eyebrow">How it works</div>
+          <h2 class="section-title">From land to handover — 10 simple steps</h2>
+          <p class="section-sub">You don't need to manage anyone. We manage everything. You just watch and approve.</p>
+          <button class="btn btn-primary mt-24" onclick="showPage('ai')"><i class="fas fa-play"></i>Start your journey</button>
+        </div>
+        <div class="card">
+          <div class="step-flow">
+            <div class="step-card"><div class="step-num done"><i class="fas fa-check" style="font-size:12px"></i></div><div><div class="step-content-t">Register and submit land details</div><div class="step-content-d">GPS-pinned plot, documents, budget — takes 10 minutes</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:var(--g2);color:#fff">2</div><div><div class="step-content-t">AI home planning questionnaire</div><div class="step-content-d">Lifestyle questions → AI generates home concept</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">3</div><div><div class="step-content-t">Site visit and survey</div><div class="step-content-d">Engineer surveys, soil testing, feasibility report</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">4</div><div><div class="step-content-t">Architecture and design approval</div><div class="step-content-d">2D, 3D, structural — all approved online</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">5</div><div><div class="step-content-t">BOQ, pricing and finance</div><div class="step-content-d">Transparent cost, home loan assistance, EMI options</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">6</div><div><div class="step-content-t">Digital agreement — construction begins</div><div class="step-content-d">E-sign, PM assigned, cameras installed, work starts</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">7</div><div><div class="step-content-t">Live monitoring — daily reports</div><div class="step-content-d">Watch every day on app. Daily engineer updates.</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">8</div><div><div class="step-content-t">Interior and fit-out</div><div class="step-content-d">Modular kitchen, tiles, paint, fixtures coordinated</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">9</div><div><div class="step-content-t">Smart home and solar setup</div><div class="step-content-d">EV charging, solar, IoT, security systems</div></div></div>
+            <div class="step-card"><div class="step-num" style="background:#f1f5f9;color:var(--lgray)">10</div><div><div class="step-content-t">Handover and annual maintenance</div><div class="step-content-d">Completion certificate, warranty, AMC contract</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="text-center mb-24">
+        <div class="section-eyebrow">Customer stories</div>
+        <h2 class="section-title">Families who trusted us</h2>
+      </div>
+      <div class="grid-3">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"I am in Dubai and my house in Ranchi is being built. I watch the cameras every morning with my chai. Grihabandhu is magic — total peace of mind."</p>
+          <div class="testi-author"><div class="testi-avatar">SA</div><div><div class="testi-name">Sunil Agarwal</div><div class="testi-loc">Dubai UAE — Project in Ranchi</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"I was scared of contractors stealing money. With Grihabandhu, I pay only after the milestone is certified with photos. Building my 3 BHK has been stress-free."</p>
+          <div class="testi-author"><div class="testi-avatar">PD</div><div><div class="testi-name">Priya Devi</div><div class="testi-loc">Muzaffarpur, Bihar</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"The AI planner gave me a Vastu-compliant 4 BHK design in 2 minutes. The architect then refined it perfectly. From land to handover in 14 months — unbelievable."</p>
+          <div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Rahul Kumar</div><div class="testi-loc">Patna, Bihar</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="container">
+      <div class="text-center mb-24">
+        <div class="section-eyebrow">Pricing</div>
+        <h2 class="section-title">Transparent, all-inclusive packages</h2>
+      </div>
+      <div class="grid-3">
+        <div class="plan-card">
+          <div class="plan-name">Essential</div>
+          <div class="plan-price">₹25L+</div>
+          <div class="plan-period">Construction management only</div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Site engineer assigned</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Daily progress reports</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>2 HD live cameras</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Basic 2D floor plans</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Milestone payments</div>
+          <div class="plan-feature"><i class="fas fa-times" style="color:#CBD5E0"></i>3D design and walkthrough</div>
+          <div class="plan-feature"><i class="fas fa-times" style="color:#CBD5E0"></i>AI planner</div>
+          <button class="btn btn-outline btn-full mt-24" onclick="showPage('ai')">Start now</button>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge">Most popular</div>
+          <div class="plan-name">Complete</div>
+          <div class="plan-price">₹45L+</div>
+          <div class="plan-period">Design to handover — all included</div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Everything in Essential</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>AI home planner</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>3D design and walkthrough</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>4 HD live cameras</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Home loan assistance</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Vastu advisory</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>3 free design revisions</div>
+          <button class="btn btn-primary btn-full mt-24" onclick="showPage('ai')">Start now</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-badge" style="background:var(--gold);color:var(--navy)">NRI Premium</div>
+          <div class="plan-name">NRI Signature</div>
+          <div class="plan-price">₹1.2Cr+</div>
+          <div class="plan-period">Fully managed remotely</div>
+          <div class="plan-divider"></div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Everything in Complete</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Dedicated project manager</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Interior and smart home</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>NRI remittance support</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>WhatsApp PM hotline</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>Drone milestone videos</div>
+          <div class="plan-feature"><i class="fas fa-check"></i>AMC 2 years included</div>
+          <button class="btn btn-gold btn-full mt-24" onclick="showPage('contact')">Contact us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to build your dream home?</h2>
+      <p>Join 500+ families who are building with Grihabandhu — transparent, tech-driven, and trusted.</p>
+      <div class="flex gap-12" style="justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold btn-lg" onclick="showPage('ai')"><i class="fas fa-magic"></i>Start AI planner — free</button>
+        <button class="btn btn-lg" style="background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3)" onclick="showPage('contact')"><i class="fas fa-phone"></i>Talk to an expert</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="container dashboard-section">
+    <div class="flex-between mb-24">
+      <div>
+        <h2 style="font-size:22px;font-weight:700">Good morning, Ranjan</h2>
+        <p class="text-muted">Villa Ranchi · Project GRB-2026-0412 · Last updated 26 Jun 2026, 6:02 PM</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showToast('Downloading project report PDF...')"><i class="fas fa-download"></i>Download report</button>
+    </div>
+
+    <div class="alert-strip"><i class="fas fa-info-circle"></i>Ground floor beam casting scheduled 1 Jul 2026. PM Amit Kumar will call you 48 hours before. <strong style="margin-left:4px">Next payment ₹18L due 5 Jul 2026.</strong></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Overall progress</div><div class="kpi-value">42%</div><div class="kpi-sub"><i class="fas fa-arrow-up kpi-up"></i><span class="kpi-up">+6%</span> this month</div></div>
+      <div class="kpi-card"><div class="kpi-label">Days on site</div><div class="kpi-value">87</div><div class="kpi-sub"><i class="fas fa-clock"></i> 210 days remaining</div></div>
+      <div class="kpi-card"><div class="kpi-label">Amount paid</div><div class="kpi-value">₹42L</div><div class="kpi-sub">of ₹1.2 Cr total</div></div>
+      <div class="kpi-card"><div class="kpi-label">Next payment</div><div class="kpi-value">₹18L</div><div class="kpi-sub" style="color:var(--amber)"><i class="fas fa-exclamation-circle"></i> Due 5 Jul 2026</div></div>
+    </div>
+
+    <div class="grid-2 gap-20">
+      <div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Construction milestones</span><button class="btn btn-ghost btn-sm" onclick="showPage('payments')">View payments</button></div>
+          <div class="milestone-list">
+            <div class="ml-item"><div class="ml-icon done"><i class="fas fa-check"></i></div><div style="flex:1"><div class="ml-title">Site survey and soil testing</div><div class="ml-date">Completed 14 Feb 2026</div></div><span class="tag tag-green">Done</span></div>
+            <div class="ml-item"><div class="ml-icon done"><i class="fas fa-check"></i></div><div style="flex:1"><div class="ml-title">Foundation and plinth</div><div class="ml-date">Completed 18 Apr 2026</div></div><span class="tag tag-green">Done</span></div>
+            <div class="ml-item"><div class="ml-icon done"><i class="fas fa-check"></i></div><div style="flex:1"><div class="ml-title">Ground floor column casting</div><div class="ml-date">Completed 23 Jun 2026</div></div><span class="tag tag-green">Done</span></div>
+            <div class="ml-item"><div class="ml-icon active"><i class="fas fa-hard-hat"></i></div><div style="flex:1"><div class="ml-title">Ground floor beam and slab</div><div class="ml-date">Estimated 15 Jul 2026</div></div><span class="tag tag-blue">Active</span></div>
+            <div class="ml-item"><div class="ml-icon pend">5</div><div style="flex:1"><div class="ml-title">Brick masonry</div><div class="ml-date">Estimated Aug 2026</div></div><span class="tag tag-gray">Upcoming</span></div>
+          </div>
+          <div class="prog-wrap mt-16">
+            <div class="prog-label"><span>Overall progress</span><span style="color:var(--g1);font-weight:600">42%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:42%"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Today's site report — 26 Jun 2026</span><button class="btn btn-ghost btn-sm" onclick="showPage('monitor')">Live view</button></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-users"></i></div><span style="flex:1">Workers on site today</span><strong>14 workers</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-cube"></i></div><span style="flex:1">Cement used</span><strong>18 bags</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-tools"></i></div><span style="flex:1">Work done today</span><strong>Shuttering GF columns</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-cloud-sun"></i></div><span style="flex:1">Weather</span><span class="tag tag-green">Sunny — no delay</span></div>
+          <div class="report-row" style="border:none"><div class="report-icon"><i class="fas fa-shield-alt"></i></div><span style="flex:1">Quality check</span><span class="tag tag-green">All passed</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Your project team</span></div>
+          <div class="team-card"><div class="team-avatar">AK</div><div style="flex:1"><div class="team-name">Amit Kumar</div><div class="team-role">Project Manager</div></div><button class="btn btn-ghost btn-sm" onclick="showToast('Calling PM Amit Kumar...')"><i class="fas fa-phone"></i>Call</button></div>
+          <div class="team-card"><div class="team-avatar" style="background:#085041">SR</div><div style="flex:1"><div class="team-name">Suresh Rao</div><div class="team-role">Site Engineer</div></div><button class="btn btn-ghost btn-sm" onclick="showToast('Calling Engineer Suresh Rao...')"><i class="fas fa-phone"></i>Call</button></div>
+          <div class="team-card"><div class="team-avatar" style="background:var(--navy)">PM</div><div style="flex:1"><div class="team-name">Priya Mehta</div><div class="team-role">Lead Architect</div></div><button class="btn btn-ghost btn-sm" onclick="showToast('Calling Architect Priya Mehta...')"><i class="fas fa-phone"></i>Call</button></div>
+          <div class="team-card" style="border:none"><div class="team-avatar" style="background:var(--amber)">RC</div><div style="flex:1"><div class="team-name">Ramesh Contractors</div><div class="team-role">Civil Contractor</div></div><button class="btn btn-ghost btn-sm" onclick="showToast('Calling Contractor Ramesh...')"><i class="fas fa-phone"></i>Call</button></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Quick actions</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showPage('monitor')"><i class="fas fa-video"></i>Live cameras</button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showPage('payments')"><i class="fas fa-money-bill"></i>Make payment</button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showPage('design')"><i class="fas fa-file"></i>View drawings</button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showPage('materials')"><i class="fas fa-boxes"></i>Materials</button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showToast('Opening document vault...')"><i class="fas fa-folder"></i>Documents</button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:center" onclick="showToast('Opening support chat...')"><i class="fas fa-comments"></i>Support</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ DESIGN PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-design">
+  <div class="container" style="padding-top:32px;padding-bottom:48px">
+    <div class="flex-between mb-24">
+      <div><h2 style="font-size:22px;font-weight:700">Designs and drawings</h2><p class="text-muted">Villa Ranchi · Project GRB-2026-0412</p></div>
+      <button class="btn btn-primary btn-sm" onclick="showToast('Downloading all drawings as ZIP...')"><i class="fas fa-download"></i>Download all</button>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="design-thumb"><i class="fas fa-vector-square"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">2D floor plans</div><span class="tag tag-green">Approved</span></div><p class="text-muted mb-12">Ground + 2 floors · Version 3 · Full set</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Opening 2D floor plan viewer...')"><i class="fas fa-eye"></i>View</button><button class="btn btn-primary btn-sm" onclick="showToast('Downloading 2D floor plans PDF...')"><i class="fas fa-download"></i>PDF</button></div></div>
+      <div class="card"><div class="design-thumb" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE)"><i class="fas fa-cube" style="color:#1D4ED8;opacity:.5"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">3D elevation</div><span class="tag tag-green">Approved</span></div><p class="text-muted mb-12">North and South face · High-resolution</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Opening 3D elevation viewer...')"><i class="fas fa-eye"></i>View</button><button class="btn btn-primary btn-sm" onclick="showToast('Downloading 3D elevation JPG...')"><i class="fas fa-download"></i>JPG</button></div></div>
+      <div class="card"><div class="design-thumb" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB)"><i class="fas fa-play-circle" style="color:var(--amber);opacity:.6"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">3D walkthrough</div><span class="tag tag-amber">In production</span></div><p class="text-muted mb-12">4 minutes · 1080p · All floors · Ready 5 Jul</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Walkthrough in production — ready 5 Jul 2026')"><i class="fas fa-clock"></i>Coming soon</button></div></div>
+      <div class="card"><div class="design-thumb" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7)"><i class="fas fa-bolt" style="color:#16A34A;opacity:.5"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">Electrical layout</div><span class="tag tag-green">Approved</span></div><p class="text-muted mb-12">All floors · Load calculation included</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Opening electrical layout viewer...')"><i class="fas fa-eye"></i>View</button><button class="btn btn-primary btn-sm" onclick="showToast('Downloading electrical layout PDF...')"><i class="fas fa-download"></i>PDF</button></div></div>
+      <div class="card"><div class="design-thumb" style="background:linear-gradient(135deg,#EFF6FF,#E0F2FE)"><i class="fas fa-tint" style="color:#0284C7;opacity:.5"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">Plumbing layout</div><span class="tag tag-green">Approved</span></div><p class="text-muted mb-12">Water supply and drainage · All floors</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Opening plumbing layout viewer...')"><i class="fas fa-eye"></i>View</button><button class="btn btn-primary btn-sm" onclick="showToast('Downloading plumbing layout PDF...')"><i class="fas fa-download"></i>PDF</button></div></div>
+      <div class="card"><div class="design-thumb" style="background:linear-gradient(135deg,var(--gl),var(--gx))"><i class="fas fa-compass" style="color:var(--g1);opacity:.5"></i></div><div class="flex-between mb-8"><div style="font-size:15px;font-weight:600">Vastu plan</div><span class="tag tag-green">Approved</span></div><p class="text-muted mb-12">East-facing · Full Vastu compliance</p><div class="flex gap-8"><button class="btn btn-ghost btn-sm" onclick="showToast('Opening Vastu plan viewer...')"><i class="fas fa-eye"></i>View</button><button class="btn btn-primary btn-sm" onclick="showToast('Downloading Vastu plan PDF...')"><i class="fas fa-download"></i>PDF</button></div></div>
+    </div>
+    <div class="card mt-24">
+      <div class="card-head"><span class="card-title">Request a revision</span><span class="text-muted" style="font-size:13px">2 of 3 free revisions remaining</span></div>
+      <div class="grid-2 gap-16 mb-16">
+        <div><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Drawing type</label><select><option>2D floor plan</option><option>3D elevation</option><option>Electrical layout</option><option>Vastu plan</option></select></div>
+        <div><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Revision request details</label><input type="text" placeholder="Describe the change needed (e.g. master bedroom larger by 2ft)"></div>
+      </div>
+      <button class="btn btn-primary" onclick="showToast('Revision request submitted! Architect will respond within 3 working days.')"><i class="fas fa-paper-plane"></i>Submit revision request</button>
+      <span class="text-muted" style="font-size:12.5px;margin-left:12px">Turnaround: 3 working days. Additional revisions: ₹5,000 each.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ MATERIALS PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-materials">
+  <div class="container" style="padding-top:32px;padding-bottom:48px">
+    <div class="flex-between mb-24">
+      <div><h2 style="font-size:22px;font-weight:700">Material selection</h2><p class="text-muted">Choose materials — BOQ updates instantly with every selection</p></div>
+    </div>
+    <div class="grid-2 gap-20">
+      <div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Structural materials</span></div>
+          <div class="mat-row"><div class="mat-icon"><i class="fas fa-cubes" style="color:var(--g1)"></i></div><span style="flex:1"><strong>Ultratech OPC 53 Grade Cement</strong><br><span class="text-muted">₹380/bag · BIS certified</span></span><span class="tag tag-green">Selected</span></div>
+          <div class="mat-row"><div class="mat-icon"><i class="fas fa-minus-square" style="color:var(--g1)"></i></div><span style="flex:1"><strong>TATA Tiscon TMT Fe-500D Steel</strong><br><span class="text-muted">₹58,000/MT · ISI marked</span></span><span class="tag tag-green">Selected</span></div>
+          <div class="mat-row" style="border:none"><div class="mat-icon"><i class="fas fa-th" style="color:var(--lgray)"></i></div><span style="flex:1"><strong>Red clay bricks / AAC blocks</strong><br><span class="text-muted">Choose grade — impacts cost</span></span><button class="btn btn-outline btn-sm" onclick="showToast('Opening brick and block catalogue...')">Select</button></div>
+        </div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Flooring</span></div>
+          <div class="mat-row"><div class="mat-icon"><i class="fas fa-border-all" style="color:#1D4ED8"></i></div><span style="flex:1"><strong>Kajaria 600×600 Vitrified — Hall</strong><br><span class="text-muted">₹65/sqft · 5-star rating</span></span><span class="tag tag-green">Selected</span></div>
+          <div class="mat-row" style="border:none"><div class="mat-icon"><i class="fas fa-border-all" style="color:var(--lgray)"></i></div><span style="flex:1"><strong>Marble for bedrooms</strong><br><span class="text-muted">Browse 40+ options</span></span><button class="btn btn-outline btn-sm" onclick="showToast('Opening marble catalogue — 40+ options...')">Browse</button></div>
+        </div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Sanitary and bath</span></div>
+          <div class="mat-row"><div class="mat-icon"><i class="fas fa-shower" style="color:var(--g2)"></i></div><span style="flex:1"><strong>Jaguar fittings — Chrome series</strong><br><span class="text-muted">₹4,200/fitting · Lifetime warranty</span></span><span class="tag tag-green">Selected</span></div>
+          <div class="mat-row" style="border:none"><div class="mat-icon"><i class="fas fa-toilet" style="color:var(--g2)"></i></div><span style="flex:1"><strong>Hindware Classio sanitaryware</strong><br><span class="text-muted">Full set — 5 bathrooms</span></span><span class="tag tag-green">Selected</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Paint</span></div>
+          <div class="mat-row"><div class="mat-icon"><i class="fas fa-paint-roller" style="color:var(--amber)"></i></div><span style="flex:1"><strong>Asian Paints Royale — Interior</strong><br><span class="text-muted">Silk finish · 10-year warranty</span></span><span class="tag tag-green">Selected</span></div>
+          <div class="mat-row" style="border:none"><div class="mat-icon"><i class="fas fa-home" style="color:var(--amber)"></i></div><span style="flex:1"><strong>Asian Paints Apex — Exterior</strong><br><span class="text-muted">Weather proof · 7-year warranty</span></span><span class="tag tag-green">Selected</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Live BOQ estimate</span><button class="btn btn-ghost btn-sm" onclick="showToast('Downloading BOQ PDF...')"><i class="fas fa-download"></i>Export</button></div>
+          <div class="boq-row"><div class="boq-dot" style="background:var(--g1)"></div><span style="flex:1">Civil and structural</span><strong>₹38.4L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:var(--g2)"></div><span style="flex:1">Flooring and tiling</span><strong>₹8.2L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:var(--g3)"></div><span style="flex:1">Sanitary and plumbing</span><strong>₹6.8L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:#3B82F6"></div><span style="flex:1">Electrical and wiring</span><strong>₹5.4L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:#F59E0B"></div><span style="flex:1">Modular kitchen</span><strong>₹9.6L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:#8B5CF6"></div><span style="flex:1">Doors and windows (UPVC)</span><strong>₹7.8L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:#EC4899"></div><span style="flex:1">Paint and finishes</span><strong>₹4.2L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:var(--amber)"></div><span style="flex:1">Interior design</span><strong>₹4.4L</strong></div>
+          <div class="boq-row"><div class="boq-dot" style="background:var(--lgray)"></div><span style="flex:1">Architect and PM fees</span><strong>₹5.4L</strong></div>
+          <div style="height:1px;background:#e8edf2;margin:10px 0"></div>
+          <div class="boq-row"><div class="boq-dot" style="background:#CBD5E0"></div><span style="flex:1;color:var(--lgray)">GST (18%)</span><span style="color:var(--lgray)">₹14.4L</span></div>
+          <div class="boq-total">
+            <div><div style="font-size:13px;color:var(--g1);font-weight:500">Total project cost</div><div style="font-size:11.5px;color:var(--lgray)">Based on current material selection</div></div>
+            <div style="font-size:28px;font-weight:700;color:var(--g1);font-family:'Playfair Display',serif">₹94.8L</div>
+          </div>
+          <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="showPage('payments')"><i class="fas fa-arrow-right"></i>Proceed to payment schedule</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ PAYMENTS PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-payments">
+  <div class="container" style="padding-top:32px;padding-bottom:48px">
+    <div class="flex-between mb-24">
+      <div><h2 style="font-size:22px;font-weight:700">Payment schedule</h2><p class="text-muted">Milestone-linked disbursements — pay only when certified</p></div>
+    </div>
+    <div class="grid-2 gap-20">
+      <div class="card">
+        <div class="card-head"><span class="card-title">All milestones</span><span class="text-muted" style="font-size:13px">₹42L of ₹94.8L paid</span></div>
+        <div class="pay-row"><div class="pay-icon" style="background:var(--gl)"><i class="fas fa-check" style="color:var(--g1)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500">Booking amount</div><div class="text-muted">10 Jan 2026</div></div><div style="text-align:right"><div style="font-weight:600">₹5L</div><span class="tag tag-green">Paid</span></div></div>
+        <div class="pay-row"><div class="pay-icon" style="background:var(--gl)"><i class="fas fa-check" style="color:var(--g1)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500">Foundation completion</div><div class="text-muted">2 Mar 2026</div></div><div style="text-align:right"><div style="font-weight:600">₹12L</div><span class="tag tag-green">Paid</span></div></div>
+        <div class="pay-row"><div class="pay-icon" style="background:var(--gl)"><i class="fas fa-check" style="color:var(--g1)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500">Plinth beam completion</div><div class="text-muted">20 Apr 2026</div></div><div style="text-align:right"><div style="font-weight:600">₹10L</div><span class="tag tag-green">Paid</span></div></div>
+        <div class="pay-row"><div class="pay-icon" style="background:var(--gl)"><i class="fas fa-check" style="color:var(--g1)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500">GF column milestone</div><div class="text-muted">15 Jun 2026</div></div><div style="text-align:right"><div style="font-weight:600">₹15L</div><span class="tag tag-green">Paid</span></div></div>
+        <div class="pay-row" style="background:#FFFBEB;margin:0 -22px;padding:12px 22px"><div class="pay-icon" style="background:#FEF3C7"><i class="fas fa-clock" style="color:var(--amber)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500">GF slab milestone</div><div style="font-size:12px;color:var(--amber);font-weight:500">Due 5 Jul 2026 · Engineer-certified</div></div><div style="text-align:right"><div style="font-weight:600">₹18L</div><span class="tag tag-amber">Due</span></div></div>
+        <div class="pay-row"><div class="pay-icon" style="background:#f1f5f9"><i class="fas fa-lock" style="color:var(--lgray)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500;color:var(--lgray)">Brick masonry and plastering</div><div class="text-muted">Est. Sept 2026</div></div><div style="text-align:right"><div style="font-weight:600;color:var(--lgray)">₹14.8L</div><span class="tag tag-gray">Locked</span></div></div>
+        <div class="pay-row" style="border:none"><div class="pay-icon" style="background:#f1f5f9"><i class="fas fa-lock" style="color:var(--lgray)"></i></div><div style="flex:1"><div style="font-size:13.5px;font-weight:500;color:var(--lgray)">Flooring, finishes, handover</div><div class="text-muted">Est. Jan–Mar 2027</div></div><div style="text-align:right"><div style="font-weight:600;color:var(--lgray)">₹20L</div><span class="tag tag-gray">Locked</span></div></div>
+      </div>
+      <div>
+        <div class="card mb-16">
+          <div class="pay-due">
+            <div class="pay-due-label">Amount due now</div>
+            <div class="pay-due-amount">₹18,00,000</div>
+            <div class="pay-due-note">GF slab milestone · Engineer certified 23 Jun 2026 · GST invoice ready</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-primary btn-full btn-lg" onclick="showToast('Opening Razorpay UPI payment — ₹18,00,000...')"><i class="fab fa-google-pay"></i>Pay via UPI / Razorpay</button>
+            <button class="btn btn-ghost btn-full" onclick="showToast('Copying NEFT details to clipboard...')"><i class="fas fa-university"></i>Net banking / NEFT / RTGS</button>
+            <button class="btn btn-ghost btn-full" onclick="showToast('Opening EMI calculator and options...')"><i class="fas fa-calendar-alt"></i>EMI options via partner banks</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Home loan assistance</span></div>
+          <p class="text-muted mb-12" style="font-size:13px">Get pre-approved via our bank partners. Company code: <strong style="color:var(--g1)">GRB-HOMELOAN-2026</strong></p>
+          <div class="loan-row"><i class="fas fa-university" style="color:var(--g2);font-size:15px;flex-shrink:0"></i><span style="flex:1"><strong>SBI Home Loan</strong><br><span class="text-muted">Up to ₹2 Cr · 30-year tenure</span></span><span style="font-weight:600;color:var(--g1)">8.5% p.a.</span></div>
+          <div class="loan-row"><i class="fas fa-university" style="color:var(--g2);font-size:15px;flex-shrink:0"></i><span style="flex:1"><strong>HDFC Ltd</strong><br><span class="text-muted">Faster approval · NRI welcome</span></span><span style="font-weight:600;color:var(--g1)">8.65% p.a.</span></div>
+          <div class="loan-row" style="border:none"><i class="fas fa-university" style="color:var(--g2);font-size:15px;flex-shrink:0"></i><span style="flex:1"><strong>Bajaj Finserv</strong><br><span class="text-muted">EMI starts after construction</span></span><span style="font-weight:600;color:var(--g1)">9.0% p.a.</span></div>
+          <button class="btn btn-outline btn-full mt-12" onclick="showToast('Redirecting to home loan eligibility check...')"><i class="fas fa-calculator"></i>Check loan eligibility</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ LIVE MONITOR PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-monitor">
+  <div class="container" style="padding-top:32px;padding-bottom:48px">
+    <div class="flex-between mb-20">
+      <div><h2 style="font-size:22px;font-weight:700">Live site monitoring</h2><p class="text-muted">Villa Ranchi · 4 cameras active · 26 Jun 2026, 4:32 PM IST</p></div>
+      <div class="flex gap-8">
+        <span class="live-badge" style="font-size:13.5px;font-weight:500">All cameras live</span>
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Downloading today\'s progress photos...')"><i class="fas fa-download"></i>Today's photos</button>
+      </div>
+    </div>
+    <div class="cam-large mb-16">
+      <i class="fas fa-video"></i>
+      <div class="cam-large-lbl">
+        <div class="live-badge"><span style="font-size:13px;color:#fff;margin-left:6px">Camera 1 — Front elevation</span></div>
+        <div class="flex gap-12">
+          <span style="font-size:12px;color:#9FE1CB"><i class="fas fa-users"></i> 2 viewers</span>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)" onclick="showToast('Opening full-screen HD stream...')"><i class="fas fa-expand"></i>Full screen</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3 mb-20">
+      <div class="cam-small"><i class="fas fa-video"></i><div class="cam-small-lbl"><div style="width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0"></div>Camera 2 — GF column zone</div></div>
+      <div class="cam-small" style="background:#0A1525"><i class="fas fa-video"></i><div class="cam-small-lbl"><div style="width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0"></div>Camera 3 — Site overview</div></div>
+      <div class="cam-small" style="background:#0D2538"><i class="fas fa-video"></i><div class="cam-small-lbl"><div style="width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0"></div>Camera 4 — Material yard</div></div>
+    </div>
+    <div class="grid-2 gap-20">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Today's activity log — 26 Jun 2026</span></div>
+        <div class="log-row"><div class="log-time">6:02 PM</div><div class="log-dot" style="background:var(--g1)"></div><div style="flex:1">Engineer Suresh Rao submitted daily report — all good, quality passed</div><span class="tag tag-green" style="flex-shrink:0">Report</span></div>
+        <div class="log-row"><div class="log-time">4:30 PM</div><div class="log-dot" style="background:var(--g2)"></div><div style="flex:1">Shuttering work completed on GF columns C4 to C8 — ready for reinforcement</div><span class="tag tag-blue" style="flex-shrink:0">Progress</span></div>
+        <div class="log-row"><div class="log-time">2:15 PM</div><div class="log-dot" style="background:var(--g3)"></div><div style="flex:1">Quality inspection: reinforcement spacing verified — all within spec</div><span class="tag tag-green" style="flex-shrink:0">QC Pass</span></div>
+        <div class="log-row"><div class="log-time">11:30 AM</div><div class="log-dot" style="background:var(--amber)"></div><div style="flex:1">River sand delivery: 30 cft from Kumar Traders · Challan uploaded</div><span class="tag tag-amber" style="flex-shrink:0">Delivery</span></div>
+        <div class="log-row"><div class="log-time">9:00 AM</div><div class="log-dot" style="background:var(--g2)"></div><div style="flex:1">14 workers signed in — all verified. Attendance marked.</div><span class="tag tag-green" style="flex-shrink:0">Attendance</span></div>
+        <div class="log-row" style="border:none"><div class="log-time">8:30 AM</div><div class="log-dot" style="background:var(--g1)"></div><div style="flex:1">Morning safety inspection done — site cleared for work start</div><span class="tag tag-green" style="flex-shrink:0">Safety</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Site statistics</span></div>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:10px">
+          <div class="kpi-card"><div class="kpi-label">Workers today</div><div class="kpi-value" style="font-size:24px">14</div></div>
+          <div class="kpi-card"><div class="kpi-label">Work days done</div><div class="kpi-value" style="font-size:24px">87</div></div>
+          <div class="kpi-card"><div class="kpi-label">Photos today</div><div class="kpi-value" style="font-size:24px">12</div></div>
+          <div class="kpi-card"><div class="kpi-label">Delays this month</div><div class="kpi-value" style="font-size:24px;color:var(--g1)">0</div></div>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn btn-ghost btn-full mb-8" onclick="showToast('Opening photo archive — all 1,044 site photos...')"><i class="fas fa-images"></i>View all site photos</button>
+          <button class="btn btn-ghost btn-full mb-8" onclick="showToast('Opening drone video archive — 3 milestone videos...')"><i class="fas fa-drone" style="font-size:12px"></i>Drone videos (3)</button>
+          <button class="btn btn-ghost btn-full" onclick="showToast('Downloading full activity log PDF...')"><i class="fas fa-file-alt"></i>Download activity report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ AI PLANNER PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="container" style="padding-top:32px;padding-bottom:48px">
+    <div class="text-center mb-24">
+      <div class="ai-badge" style="display:inline-flex"><i class="fas fa-brain"></i>AI-powered home planner</div>
+      <h2 style="font-size:28px;font-weight:700;margin-bottom:8px">Design your dream home in minutes</h2>
+      <p class="text-muted">Answer simple lifestyle questions — no technical knowledge needed</p>
+    </div>
+    <div class="grid-2 gap-20">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Tell us about your home</span><span class="tag tag-blue">Step 1 of 2</span></div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:8px">How many bedrooms?</label>
+          <div class="chip-row">
+            <span class="chip" onclick="toggleChip(this)">2 BHK</span>
+            <span class="chip on" onclick="toggleChip(this)">3 BHK</span>
+            <span class="chip" onclick="toggleChip(this)">4 BHK</span>
+            <span class="chip" onclick="toggleChip(this)">5 BHK+</span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:8px">Kitchen preference</label>
+          <div class="chip-row">
+            <span class="chip on" onclick="toggleChip(this)">Modular — open</span>
+            <span class="chip" onclick="toggleChip(this)">Traditional</span>
+            <span class="chip" onclick="toggleChip(this)">Semi-open</span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:8px">Special rooms needed</label>
+          <div class="chip-row">
+            <span class="chip on" onclick="toggleChip(this)">Pooja room</span>
+            <span class="chip" onclick="toggleChip(this)">Study room</span>
+            <span class="chip on" onclick="toggleChip(this)">Home office</span>
+            <span class="chip" onclick="toggleChip(this)">Guest room</span>
+            <span class="chip" onclick="toggleChip(this)">Servant quarter</span>
+            <span class="chip on" onclick="toggleChip(this)">Gym</span>
+            <span class="chip" onclick="toggleChip(this)">Home theatre</span>
+            <span class="chip" onclick="toggleChip(this)">Kids play zone</span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:8px">Future-ready features</label>
+          <div class="chip-row">
+            <span class="chip on" onclick="toggleChip(this)">Solar panels</span>
+            <span class="chip on" onclick="toggleChip(this)">EV charging</span>
+            <span class="chip" onclick="toggleChip(this)">Rainwater harvesting</span>
+            <span class="chip" onclick="toggleChip(this)">Smart home / IoT</span>
+            <span class="chip" onclick="toggleChip(this)">Swimming pool</span>
+            <span class="chip" onclick="toggleChip(this)">Terrace garden</span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:8px">Vastu Shastra compliance</label>
+          <div class="chip-row">
+            <span class="chip on" onclick="toggleChip(this)">Yes — full Vastu</span>
+            <span class="chip" onclick="toggleChip(this)">Partial — main entrance only</span>
+            <span class="chip" onclick="toggleChip(this)">No</span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:6px">Plot size (sqft)</label><input type="number" placeholder="Enter plot size e.g. 1800"></div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);font-weight:500;display:block;margin-bottom:6px">Approximate budget (₹)</label><input type="text" placeholder="e.g. 70,00,000"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="runAI()"><i class="fas fa-magic"></i>Generate AI home plan</button>
+      </div>
+      <div class="card" id="ai-result-panel">
+        <div class="card-head"><span class="card-title">AI design assistant</span><span class="tag tag-green">Live</span></div>
+        <div class="chat-wrap" id="chat-container">
+          <div class="chat-bot-msg">Hello! I'm your Grihabandhu AI planner. Select your preferences on the left and hit "Generate AI home plan" — I'll create a custom home concept for your plot instantly.</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" type="text" placeholder="Ask anything — room sizes, Vastu, budget tips...">
+          <button class="btn btn-primary" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <p style="font-size:11.5px;color:var(--lgray);margin-top:8px;text-align:center">AI advice is preliminary. Final design is done by our registered architect team.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ FRANCHISE PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-franchise">
+  <div class="franchise-hero">
+    <div class="container">
+      <div class="tag tag-gold" style="display:inline-flex;margin-bottom:14px"><i class="fas fa-store"></i>Pan India expansion — 50 cities by 2030</div>
+      <h1>Operate Grihabandhu<br>in <span style="color:var(--gold)">Your City</span></h1>
+      <p>Exclusive territory · Proven platform · 70% revenue share · Full training and support</p>
+      <button class="btn btn-gold btn-lg" onclick="showToast('Opening franchise application form...')"><i class="fas fa-rocket"></i>Apply for franchise</button>
+    </div>
+  </div>
+  <div class="container" style="padding-top:40px;padding-bottom:48px">
+    <div class="grid-2 gap-20 mb-24">
+      <div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Franchise investment details</span></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-rupee-sign"></i></div><span style="flex:1">Franchise fee (one-time)</span><strong>₹25 Lakh + GST</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-shield-alt"></i></div><span style="flex:1">Security deposit (refundable)</span><strong>₹15 Lakh</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-trademark"></i></div><span style="flex:1">Annual brand fee</span><strong>₹2 Lakh/year</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-map-marker-alt"></i></div><span style="flex:1">Territory (exclusive)</span><strong>50 km radius</strong></div>
+          <div class="report-row"><div class="report-icon"><i class="fas fa-calendar-check"></i></div><span style="flex:1">Agreement term</span><strong>5 years, renewable</strong></div>
+          <div class="report-row" style="border:none"><div class="report-icon"><i class="fas fa-chart-line"></i></div><span style="flex:1">Break-even at</span><strong style="color:var(--g1)">25 projects</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Partner tiers</span></div>
+          <div class="tier-card tier-silver mb-10">
+            <div class="flex-between mb-4"><strong>Silver</strong><span class="tag tag-gray">₹0–49L GMV/month</span></div>
+            <p style="font-size:13px;color:var(--lgray)">30% royalty · Standard support · Monthly review</p>
+          </div>
+          <div class="tier-card tier-gold mb-10">
+            <div class="flex-between mb-4"><strong style="color:var(--gd)">Gold</strong><span class="tag tag-gold">₹50L–1.5 Cr GMV/month</span></div>
+            <p style="font-size:13px;color:#92400E">25% royalty · Priority support · Co-marketing</p>
+          </div>
+          <div class="tier-card tier-platinum">
+            <div class="flex-between mb-4"><strong style="color:var(--g1)">Platinum</strong><span class="tag tag-green">₹1.5 Cr+ GMV/month</span></div>
+            <p style="font-size:13px;color:var(--g1)">20% royalty · Dedicated RM · Multi-city rights · Board advisory</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card mb-16">
+          <div class="card-head"><span class="card-title">Cities available now</span><span class="tag tag-blue">Phase 2 — 2027</span></div>
+          <p class="text-muted mb-14" style="font-size:13px">Click any city to see market opportunity details</p>
+          <div>
+            <span class="city-pill live"><i class="fas fa-circle" style="font-size:8px"></i>Patna · Taken</span>
+            <span class="city-pill live"><i class="fas fa-circle" style="font-size:8px"></i>Ranchi · Taken</span>
+            <span class="city-pill live"><i class="fas fa-circle" style="font-size:8px"></i>Dhanbad · Taken</span>
+            <span class="city-pill new"><i class="fas fa-bolt" style="font-size:9px"></i>Lucknow · Activating</span>
+            <span class="city-pill new"><i class="fas fa-bolt" style="font-size:9px"></i>Bhopal · Activating</span>
+            <span class="city-pill open" onclick="showToast('Varanasi franchise: Market ₹18,000 Cr/yr · 0 organised competition · High PMAY demand · ₹50L+ revenue potential in Year 1')">Varanasi · Available</span>
+            <span class="city-pill open" onclick="showToast('Agra franchise: Market ₹14,000 Cr/yr · Heritage + industrial belt · Yamuna corridor growth')">Agra · Available</span>
+            <span class="city-pill open" onclick="showToast('Raipur franchise: Market ₹12,000 Cr/yr · Mining belt urbanisation · Industrial worker housing demand')">Raipur · Available</span>
+            <span class="city-pill open" onclick="showToast('Prayagraj franchise: Market ₹16,000 Cr/yr · Smart city · High government employee base')">Prayagraj · Available</span>
+            <span class="city-pill open" onclick="showToast('Guwahati franchise: Market ₹10,000 Cr/yr · Northeast hub · Zero organised competition')">Guwahati · Available</span>
+            <span class="city-pill open" onclick="showToast('Jodhpur franchise: Market ₹12,000 Cr/yr · Premium Rajasthan market · NRI and tourism-linked demand')">Jodhpur · Available</span>
+            <span class="city-pill open" onclick="showToast('Bhubaneswar franchise: Market ₹14,000 Cr/yr · Smart city · IT hub growth')">Bhubaneswar · Available</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Apply now</span></div>
+          <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Your name</label><input type="text" placeholder="Full name"></div>
+          <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Mobile number</label><input type="tel" placeholder="+91 98765 43210"></div>
+          <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Preferred city</label><select><option>Select your city</option><option>Varanasi</option><option>Agra</option><option>Raipur</option><option>Prayagraj</option><option>Guwahati</option><option>Jodhpur</option><option>Bhubaneswar</option><option>Other city</option></select></div>
+          <button class="btn btn-primary btn-full" onclick="showToast('Franchise application submitted! Team will call within 24 hours. Thank you.')"><i class="fas fa-paper-plane"></i>Submit application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ██ CONTACT PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div class="container"><h1>Get in touch</h1><p>Talk to our team — we respond within 4 hours</p></div>
+  </div>
+  <div class="container" style="padding-top:40px;padding-bottom:48px">
+    <div class="grid-2 gap-20">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Send us a message</span></div>
+        <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Full name</label><input type="text" placeholder="Your name"></div>
+        <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Mobile number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Email address</label><input type="email" placeholder="your@email.com"></div>
+        <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">City</label><input type="text" placeholder="Patna, Ranchi, Lucknow..."></div>
+        <div style="margin-bottom:12px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">How can we help?</label>
+          <select style="margin-bottom:10px">
+            <option>Start a new home project</option>
+            <option>Ongoing project query</option>
+            <option>Franchise enquiry</option>
+            <option>Home loan assistance</option>
+            <option>Design or revision query</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div style="margin-bottom:16px"><label style="font-size:13px;color:var(--lgray);display:block;margin-bottom:6px">Message</label><textarea rows="4" placeholder="Tell us more about your project or query..."></textarea></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="showToast('Message sent! Our team will respond within 4 hours. Thank you.')"><i class="fas fa-paper-plane"></i>Send message</button>
+      </div>
+      <div>
+        <div class="contact-info-card mb-16">
+          <div class="contact-info-item"><div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="contact-info-label">Registered Office</div><div class="contact-info-value">Diarch Group, Patna, Bihar — 800001</div></div></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><i class="fas fa-phone"></i></div><div><div class="contact-info-label">Customer helpline</div><div class="contact-info-value">+91 98765 43210</div></div></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-info-label">Email</div><div class="contact-info-value">hello@grihabandhu.com</div></div></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-info-label">WhatsApp support</div><div class="contact-info-value">+91 98765 43210 · 9 AM to 9 PM</div></div></div>
+          <div class="contact-info-item" style="border:none"><div class="contact-info-icon"><i class="fas fa-globe"></i></div><div><div class="contact-info-label">Website</div><div class="contact-info-value">grihabandhu.com</div></div></div>
+        </div>
+        <div class="card" style="background:var(--g1);border-color:var(--g1)">
+          <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:8px">Talk to Ranjan Kumar Ojha</div>
+          <p style="font-size:13.5px;color:#9FE1CB;margin-bottom:16px">Founder and MD, Diarch Group. Available for investor, franchise, and large project discussions.</p>
+          <div class="rera-badge"><i class="fas fa-certificate"></i>RERA Registered · GRB-BIHAR-2026</div>
+          <button class="btn btn-gold btn-full mt-16" onclick="showToast('Opening WhatsApp — connecting with RKO directly...')"><i class="fab fa-whatsapp"></i>WhatsApp RKO directly</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Grihabandhu.com</div>
+        <div class="footer-brand-tag">"From Empty Land to Happy Home — Everything in One Place."</div>
+        <div class="footer-brand-desc">India's first end-to-end home construction platform by Diarch Group. Connecting homeowners with architects, engineers, contractors, and finance — through one trusted digital interface with 24×7 live monitoring.</div>
+        <div class="rera-badge"><i class="fas fa-certificate"></i>RERA Registered · GRB-BIHAR-2026</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-link" onclick="showPage('ai')">AI home planner</div>
+        <div class="footer-link" onclick="showPage('dashboard')">Customer dashboard</div>
+        <div class="footer-link" onclick="showPage('design')">Design and drawings</div>
+        <div class="footer-link" onclick="showPage('materials')">Material selection</div>
+        <div class="footer-link" onclick="showPage('payments')">Payments and EMI</div>
+        <div class="footer-link" onclick="showPage('monitor')">Live site cameras</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-link" onclick="showToast('Opening About Diarch Group page...')">About Diarch Group</div>
+        <div class="footer-link" onclick="showPage('franchise')">Franchise network</div>
+        <div class="footer-link" onclick="showToast('Opening careers page...')">Careers</div>
+        <div class="footer-link" onclick="showToast('Opening Diarch News...')">Diarch News</div>
+        <div class="footer-link" onclick="showPage('contact')">Contact us</div>
+        <div class="footer-link" onclick="showToast('Opening press kit...')">Press and media</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-link" onclick="showToast('Opening privacy policy...')">Privacy policy</div>
+        <div class="footer-link" onclick="showToast('Opening terms of service...')">Terms of service</div>
+        <div class="footer-link" onclick="showToast('Opening refund policy...')">Refund policy</div>
+        <div class="footer-link" onclick="showToast('Opening RERA compliance page...')">RERA compliance</div>
+        <div class="footer-link" onclick="showToast('Opening GST details page...')">GST information</div>
+        <div style="margin-top:16px">
+          <div class="footer-col-title">Follow us</div>
+          <div class="social-links" style="margin-top:8px">
+            <div class="social-link" onclick="showToast('Opening Facebook page...')"><i class="fab fa-facebook-f"></i></div>
+            <div class="social-link" onclick="showToast('Opening Instagram...')"><i class="fab fa-instagram"></i></div>
+            <div class="social-link" onclick="showToast('Opening YouTube...')"><i class="fab fa-youtube"></i></div>
+            <div class="social-link" onclick="showToast('Opening LinkedIn...')"><i class="fab fa-linkedin-in"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 Grihabandhu.com · A Diarch Group Platform · Patna, Bihar, India · All rights reserved.</div>
+      <div class="footer-bottom-text">CIN: U70109BR2026PTC123456 · GST: 10AAACD1234F1Z5 · RERA: GRB-BIHAR-2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── PAGE NAVIGATION ─────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(l => l.classList.remove('on'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) pg.classList.add('active');
+  const nl = document.getElementById('nl-' + id);
+  if (nl) nl.classList.add('on');
+  const mn = document.querySelector('.mobile-nav-link[onclick*="' + id + '"]');
+  if (mn) mn.classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileMenu();
+}
+
+// ── MOBILE MENU ─────────────────────────────────
+function toggleMobileMenu() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ── TOAST ───────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ── CHIPS ───────────────────────────────────────
+function toggleChip(el) {
+  el.classList.toggle('on');
+}
+
+// ── AI PLANNER ──────────────────────────────────
+const aiResponses = [
+  {
+    trigger: 'plan',
+    msg: `Based on your selections — 3 BHK, East-facing, modular kitchen, pooja room, home office, gym, solar, EV charging, full Vastu — here is your AI home concept:`,
+    room: true
+  }
+];
+
+const chatResponses = {
+  'vastu': 'For an East-facing plot, ideal Vastu layout: Main entrance on East. Kitchen in South-East (Agni corner). Master bedroom in South-West. Pooja room in North-East. Bathrooms in South or West. I have pre-configured your layout accordingly.',
+  'budget': 'For a 3 BHK on 1800 sqft with modular kitchen, solar, and EV charging in Ranchi, expect ₹65–80 Lakh depending on material grade. Our AI estimate: ₹72L. Want me to break it down by category?',
+  'loan': 'For a ₹72L project, eligible home loan: ₹55–60L (80% of project cost). Monthly EMI at 8.5% for 20 years: approximately ₹49,000–₹52,000. SBI and HDFC both cover Grihabandhu projects under company code GRB-HOMELOAN-2026.',
+  'bedroom': 'Recommended master bedroom size for 3 BHK on 1800 sqft: 14×12 ft (168 sqft). Two other bedrooms: 12×10 ft each. All with attached bathrooms in your selected layout.',
+  'solar': 'For your home, I recommend a 5 kW rooftop solar system — covers ~70% of your electricity needs. Cost: ₹2.8–3.2L. Government subsidy available under PM Surya Ghar scheme: up to ₹78,000. ROI in 4–5 years.',
+  'kitchen': 'Modular kitchen for 14×10 ft open-plan: L-shaped or U-shaped layout. Estimated cost with Sleek or Godrej platform: ₹2.2–3.8L. Chimney: Faber or Elica recommended for open kitchen.',
+  'default': 'Great question! For a personalised answer about your specific home project, our architect team will connect with you within 24 hours of starting your project. Want me to suggest the ideal home design for your plot size?'
+};
+
+function runAI() {
+  const container = document.getElementById('chat-container');
+  const thinking = document.createElement('div');
+  thinking.className = 'chat-bot-msg';
+  thinking.style.opacity = '0.6';
+  thinking.textContent = 'Analysing your preferences and generating home concept…';
+  container.appendChild(thinking);
+  container.scrollTop = container.scrollHeight;
+
+  setTimeout(() => {
+    thinking.remove();
+    const msg1 = document.createElement('div');
+    msg1.className = 'chat-bot-msg';
+    msg1.innerHTML = `Based on your selections — <strong>3 BHK, East-facing, modular kitchen, pooja room, home office, gym, solar, EV charging, full Vastu</strong> — here is your AI home concept:`;
+    container.appendChild(msg1);
+
+    const roomCard = document.createElement('div');
+    roomCard.className = 'room-preview';
+    roomCard.innerHTML = `
+      <div style="font-size:13px;font-weight:600;color:var(--g1);margin-bottom:10px">Suggested layout — Ground Floor (1800 sqft, G+2)</div>
+      <div class="room-grid">
+        <div class="room-box"><div class="room-box-name">Living room</div><div class="room-box-size">18×14 ft · 252 sqft</div></div>
+        <div class="room-box"><div class="room-box-name">Modular kitchen</div><div class="room-box-size">14×10 ft · Open plan</div></div>
+        <div class="room-box"><div class="room-box-name">Master bedroom</div><div class="room-box-size">14×12 ft + attached bath</div></div>
+        <div class="room-box"><div class="room-box-name">Pooja room</div><div class="room-box-size">8×6 ft · NE corner · Vastu</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--g1);margin-top:10px;font-weight:500">First floor: Home office + Gym + 2 bedrooms · Second floor: Guest suite + Terrace · Vastu: All rooms aligned ✓</div>
+    `;
+    container.appendChild(roomCard);
+
+    const msg2 = document.createElement('div');
+    msg2.className = 'chat-bot-msg';
+    msg2.innerHTML = `Estimated cost: <strong style="color:var(--g1)">₹68–77 Lakh</strong> depending on material grade. Solar (5kW) and EV charging are pre-planned in electrical layout. Vastu score: <strong style="color:var(--g1)">96/100</strong> — excellent!<br><br>Want to refine anything? Ask me below, or click "Start project" to assign an architect.`;
+    container.appendChild(msg2);
+
+    container.scrollTop = container.scrollHeight;
+  }, 1800);
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const container = document.getElementById('chat-container');
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-user-msg';
+  userMsg.textContent = msg;
+  container.appendChild(userMsg);
+  input.value = '';
+  container.scrollTop = container.scrollHeight;
+
+  const lc = msg.toLowerCase();
+  let reply = chatResponses.default;
+  for (const [key, val] of Object.entries(chatResponses)) {
+    if (key !== 'default' && lc.includes(key)) { reply = val; break; }
+  }
+
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'chat-bot-msg';
+    botMsg.innerHTML = reply;
+    container.appendChild(botMsg);
+    container.scrollTop = container.scrollHeight;
+  }, 900);
+}
+
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendChat();
+});
+
+// ── NAV SCROLL SHADOW ───────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('topnav');
+  if (window.scrollY > 10) {
+    nav.style.boxShadow = '0 2px 16px rgba(0,0,0,.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>

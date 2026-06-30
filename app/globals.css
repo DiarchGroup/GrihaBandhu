@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #1a1a1a;
+  --surface: #ffffff;
+  --muted: #e1f5ee;
+  --muted-foreground: #718096;
+  --border: #e8edf2;
+  --ring: #5dcaa5;
+  --primary: #1d9e75;
+  --primary-foreground: #ffffff;
+  --sidebar: #0d1b2a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-muted: #9ab8cc;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-active: rgba(29, 158, 117, 0.18);
+  --gold: #f5c842;
+  --gold-dark: #b8860b;
+  --green-dark: #0f6e56;
+  --green-light: #e1f5ee;
+  --green-pale: #f0faf6;
+  --amber: #d97706;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
