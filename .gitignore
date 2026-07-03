@@ -11,4 +11,4 @@ test-results
 /generated/prisma
 tsconfig.tsbuildinfo
 
-data/*.sqlite*
+data

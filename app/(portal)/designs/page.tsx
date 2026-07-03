@@ -67,12 +67,8 @@ export default function DesignsPage() {
         </div>
       )}
 
-      {/* HEADER */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Designs and drawings</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Villa Ranchi · Project GRB-2026-0412</p>
-        </div>
+      {/* HEADER ACTIONS */}
+      <div className="flex justify-end">
         <button
           className="inline-flex items-center gap-2 rounded-lg bg-[#1d9e75] hover:bg-[#0f6e56] text-white px-4 h-10 text-sm font-semibold transition-colors cursor-pointer border-none shadow-sm"
           onClick={() => showToast("Downloading all drawings as ZIP...")}

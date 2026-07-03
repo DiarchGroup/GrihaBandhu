@@ -3,6 +3,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Check, Mail, Phone, MapPin, Globe, MessageSquare, Send } from "lucide-react";
+import { Select } from "@/components/ui/select";
+
+const helpTypeOptions = [
+  { value: "Start a new home project", label: "Start a new home project" },
+  { value: "Ongoing project query", label: "Ongoing project query" },
+  { value: "Franchise enquiry", label: "Franchise enquiry" },
+  { value: "Home loan assistance", label: "Home loan assistance" },
+  { value: "Design or revision query", label: "Design or revision query" },
+  { value: "Other", label: "Other" },
+];
 
 async function submitContact(formData: { name: string; phone: string; email: string; city: string; helpType: string; message: string }) {
   const response = await fetch("/api/contact", {
@@ -41,31 +51,44 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="bg-white pt-16 text-[#1a1a1a]">
+    <main className="bg-white pt-20 text-[#1a1a1a]">
       {/* TOAST SYSTEM */}
       {toastText && (
-        <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
+        <div className="fixed top-20 right-4 left-4 sm:left-auto sm:right-5 z-[9999] flex sm:max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
           <Check className="size-4 shrink-0" />
           <span className="text-[13px] font-medium leading-relaxed">{toastText}</span>
         </div>
       )}
 
       {/* HERO SECTION */}
-      <section className="bg-[#0f6e56] px-6 py-14 text-center text-white">
-        <h1 className="font-serif text-4xl font-bold">Get in touch</h1>
-        <p className="mt-3 text-[#9fe1cb] text-base">Talk to our team — we respond within 4 hours</p>
+      <section className="relative w-full">
+        <img
+          src="contact-banner.png"
+          alt="Get in touch"
+          className="w-full h-44 sm:h-52 md:h-60 object-cover"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center px-6 md:px-12 lg:px-20">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            Get in <span className="text-[#5dcaa5]">touch</span>
+          </h1>
+          <p className="mt-3 text-[#9fe1cb] text-sm sm:text-base">
+            Talk to our team — we respond within <span className="text-[#5dcaa5]">4 hours</span>
+          </p>
+          <div className="mt-4 h-1 w-16 rounded-full bg-[#5dcaa5]" />
+        </div>
       </section>
 
       {/* CONTACT GRID */}
-      <section className="mx-auto max-w-7xl px-6 py-12">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-          
+
           {/* COLUMN 1: SEND A MESSAGE FORM */}
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-[#e8edf2] bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold border-b border-[#f0f4f8] pb-3 mb-5">Send us a message</h2>
-            
+          <div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl text-[#0f5b4d] font-semibold border-b border-[#f0f4f8] pb-3 mb-5">Send us a message</h1>
+
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-[#e8edf2] bg-white p-4 sm:p-6 shadow-sm">
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="block text-sm font-medium text-[#4a5568]">
+              <label className="block text-sm font-medium text-gray-900">
                 Full name
                 <input
                   className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
@@ -76,7 +99,7 @@ export default function ContactPage() {
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#4a5568]">
+              <label className="block text-sm font-medium text-gray-900">
                 Mobile number
                 <input
                   className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
@@ -87,7 +110,7 @@ export default function ContactPage() {
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#4a5568]">
+              <label className="block text-sm font-medium text-gray-900">
                 Email address
                 <input
                   className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
@@ -98,7 +121,7 @@ export default function ContactPage() {
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#4a5568]">
+              <label className="block text-sm font-medium text-gray-900">
                 City
                 <input
                   className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
@@ -109,29 +132,24 @@ export default function ContactPage() {
                 />
               </label>
 
-              <label className="block text-sm font-medium text-[#4a5568] md:col-span-2">
+              <div className="block text-sm font-medium text-gray-900 md:col-span-2">
                 How can we help?
-                <select
-                  className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
-                  onChange={(e) => setFormData({ ...formData, helpType: e.target.value })}
+                <Select
+                  aria-label="How can we help?"
+                  className="mt-2"
+                  options={helpTypeOptions}
                   value={formData.helpType}
-                >
-                  <option value="Start a new home project">Start a new home project</option>
-                  <option value="Ongoing project query">Ongoing project query</option>
-                  <option value="Franchise enquiry">Franchise enquiry</option>
-                  <option value="Home loan assistance">Home loan assistance</option>
-                  <option value="Design or revision query">Design or revision query</option>
-                  <option value="Other">Other</option>
-                </select>
-              </label>
+                  onChange={(value) => setFormData({ ...formData, helpType: value })}
+                />
+              </div>
 
-              <label className="block text-sm font-medium text-[#4a5568] md:col-span-2">
+              <label className="block text-sm font-medium text-gray-900 md:col-span-2">
                 Message
                 <textarea
                   className="mt-2 min-h-28 w-full rounded-lg border border-[#e2e8f0] px-3 py-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell us more about your project or query..."
-                  rows={4}
+                  rows={7}
                   value={formData.message}
                 />
               </label>
@@ -145,11 +163,12 @@ export default function ContactPage() {
               <Send className="size-4" />
               Send message
             </button>
-          </form>
+            </form>
+          </div>
 
           {/* COLUMN 2: OFFICE INFO & FOUNDER CARD */}
           <div className="space-y-6">
-            <div className="rounded-2xl bg-[#0d1b2a] p-6 text-white shadow-sm">
+            <div className="rounded-2xl bg-[#0d1b2a] p-4 sm:p-6 text-white shadow-sm">
               <div className="space-y-4">
                 {[
                   [MapPin, "Registered Office", "Diarch Group, Patna, Bihar — 800001"],
@@ -174,7 +193,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-none bg-[#0f6e56] p-6 text-white shadow-sm">
+            <div className="rounded-2xl border border-none bg-[#0f6e56] p-4 sm:p-6 text-white shadow-sm">
               <h3 className="text-base font-semibold text-white mb-2">Talk to Ranjan Kumar Ojha</h3>
               <p className="text-xs text-[#9fe1cb] leading-relaxed mb-4">
                 Founder and MD, Diarch Group. Available for investor, franchise, and large project discussions.
