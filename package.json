@@ -17,6 +17,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "@tailwindcss/vite": "^4.3.2",
     "@tanstack/react-query": "^5.83.0",
     "@workos-inc/authkit-nextjs": "^4.2.0",
     "clsx": "^2.1.1",
@@ -42,7 +43,7 @@
     "jsdom": "^25.0.1",
     "knip": "^5.40.1",
     "postcss": "^8.5.15",
-    "tailwindcss": "^4.0.0",
+    "tailwindcss": "^4.3.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

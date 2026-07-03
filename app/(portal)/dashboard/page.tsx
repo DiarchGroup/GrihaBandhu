@@ -11,15 +11,8 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* HEADER WITH DASHBOARD TITLE */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1a1a1a]">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Good morning, {summary.project.customerName.split(" ")[0]} · {summary.project.projectName} · Project {summary.project.id} · Last updated{" "}
-            {new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(summary.project.lastUpdatedAt))}
-          </p>
-        </div>
+      {/* HEADER ACTIONS */}
+      <div className="flex justify-end">
         <button 
           className="inline-flex items-center gap-2 rounded-lg bg-[#1d9e75] hover:bg-[#0f6e56] text-white px-4 h-10 text-sm font-semibold transition-colors cursor-pointer border-none shadow-sm" 
           type="button"

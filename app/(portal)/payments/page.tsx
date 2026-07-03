@@ -85,12 +85,6 @@ export default function PaymentsPage() {
         </div>
       )}
 
-      {/* HEADER */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Payment schedule</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Milestone-linked disbursements — pay only when certified</p>
-      </div>
-
       {/* MAIN GRID */}
       <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         

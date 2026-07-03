@@ -1,308 +1,538 @@
 import {
-  Award,
-  BadgeCheck,
-  Boxes,
-  Brain,
+  Briefcase,
+  Building2,
   Camera,
-  Check,
-  CircleDollarSign,
-  DraftingCompass,
-  Home,
-  Network,
-  Play,
+  IndianRupee,
+  Calendar,
   Sparkles,
   Star,
-  Video,
+  Users,
+  Play,
+  Check,
+  Home,
+  LayoutDashboard
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-const stats = [
-  ["500+", "Projects managed"],
-  ["12", "Active cities"],
-  ["₹120 Cr", "GMV delivered"],
-  ["4.9 ★", "Customer rating"],
-];
-
-const features = [
-  {
-    href: "/ai-planner",
-    icon: Brain,
-    title: "AI home planner",
-    desc: "Answer simple lifestyle questions — our AI generates your home concept, room layout, and preliminary cost estimate in seconds.",
-    tags: ["AI-powered", "Free"],
-  },
-  {
-    href: "/designs",
-    icon: DraftingCompass,
-    title: "Architecture and design",
-    desc: "2D floor plans, 3D elevations, structural drawings, electrical, plumbing, Vastu — all delivered digitally and approved online.",
-    tags: ["3 free revisions"],
-  },
-  {
-    href: "/live-monitor",
-    icon: Video,
-    title: "24×7 live cameras",
-    desc: "HD cameras installed on Day 1 of construction. Watch your home being built from anywhere in the world — live, always.",
-    tags: ["Live", "90-day archive"],
-  },
-  {
-    href: "/materials",
-    icon: Boxes,
-    title: "Material selection",
-    desc: "Browse 500+ verified materials — cement, tiles, kitchen, sanitary, paint, doors. BOQ cost updates instantly with each selection.",
-    tags: ["500+ products"],
-  },
-  {
-    href: "/payments",
-    icon: CircleDollarSign,
-    title: "Milestone payments",
-    desc: "Pay only when physical milestones are certified by our engineer. No advance diversion. Full GST-compliant invoices auto-generated.",
-    tags: ["100% transparent"],
-  },
-  {
-    href: "/franchise",
-    icon: Network,
-    title: "Franchise network",
-    desc: "50 cities by 2030. Become a franchise partner — exclusive territory, Grihabandhu brand and platform, 70% revenue share.",
-    tags: ["₹25L entry"],
-  },
-];
-
-const steps = [
-  { title: "Register and submit land details", desc: "GPS-pinned plot, documents, budget — takes 10 minutes" },
-  { title: "AI home planning questionnaire", desc: "Lifestyle questions → AI generates home concept" },
-  { title: "Site visit and survey", desc: "Engineer surveys, soil testing, feasibility report" },
-  { title: "Architecture and design approval", desc: "2D, 3D, structural — all approved online" },
-  { title: "BOQ, pricing and finance", desc: "Transparent cost, home loan assistance, EMI options" },
-  { title: "Digital agreement — construction begins", desc: "E-sign, PM assigned, cameras installed, work starts" },
-  { title: "Live monitoring — daily reports", desc: "Watch every day on app. Daily engineer updates." },
-  { title: "Interior and fit-out", desc: "Modular kitchen, tiles, paint, fixtures coordinated" },
-  { title: "Smart home and solar setup", desc: "EV charging, solar, IoT, security systems" },
-  { title: "Handover and annual maintenance", desc: "Completion certificate, warranty, AMC contract" },
-];
-
-const packages = [
-  {
-    name: "Essential",
-    price: "₹25L+",
-    desc: "Construction management only",
-    points: ["Site engineer assigned", "Daily progress reports", "2 HD live cameras", "Basic 2D floor plans", "Milestone payments"],
-  },
-  {
-    name: "Complete",
-    price: "₹45L+",
-    desc: "Design to handover — all included",
-    points: ["Everything in Essential", "AI home planner", "3D design and walkthrough", "4 HD live cameras", "Home loan assistance", "Vastu advisory", "3 free design revisions"],
-  },
-  {
-    name: "NRI Signature",
-    price: "₹1.2Cr+",
-    desc: "Fully managed remotely",
-    points: ["Everything in Complete", "Dedicated project manager", "Interior and smart home", "NRI remittance support", "WhatsApp PM hotline", "Drone milestone videos", "AMC 2 years included"],
-  },
-];
-
-const testimonials = [
-  {
-    name: "Sunil Agarwal",
-    text: "I am in Dubai and my house in Ranchi is being built. I watch the cameras every morning with my chai. Grihabandhu is magic — total peace of mind.",
-    loc: "Dubai UAE — Project in Ranchi",
-    avatar: "SA",
-  },
-  {
-    name: "Priya Devi",
-    text: "I was scared of contractors stealing money. With Grihabandhu, I pay only after the milestone is certified with photos. Building my 3 BHK has been stress-free.",
-    loc: "Muzaffarpur, Bihar",
-    avatar: "PD",
-  },
-  {
-    name: "Rahul Kumar",
-    text: "The AI planner gave me a Vastu-compliant 4 BHK design in 2 minutes. The architect then refined it perfectly. From land to handover in 14 months — unbelievable.",
-    loc: "Patna, Bihar",
-    avatar: "RK",
-  },
-];
+import {
+  STATS as stats,
+  FEATURES as features,
+  STEPS as steps,
+  PACKAGES as packages,
+  TESTIMONIALS as testimonials
+} from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 export default function MarketingPage() {
   return (
-    <main className="bg-white pt-16 text-[#1a1a1a]">
+    <main className="bg-white pt-18 text-[#1a1a1a]">
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#0d1b2a] py-16 text-white md:py-20">
-        <div className="absolute -right-24 -top-24 size-[460px] rounded-full bg-[#1d9e75]/10" />
-        <div className="absolute -bottom-28 -left-20 size-[340px] rounded-full bg-[#f5c842]/10" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#5dcaa5]/30 bg-[#1d9e75]/15 px-4 py-1.5 text-[13px] font-medium text-[#5dcaa5]">
-              <Award className="size-4" />
-              India's #1 home construction platform
-            </div>
-            <h1 className="max-w-3xl font-serif text-4xl font-bold leading-[1.15] md:text-[52px]">
-              From Empty Land<br />to <span className="text-[#f5c842]">Happy Home</span> —<br />Everything Here.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#9ab8cc]">
-              One platform. Every step. Architects, engineers, contractors, materials, finance — all managed for you with 24×7 live camera transparency.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link className="inline-flex items-center gap-2 rounded-lg bg-[#f5c842] px-6 py-3.5 text-base font-semibold text-[#0d1b2a] hover:bg-[#e6b820]" href="/ai-planner">
-                <Sparkles className="size-4" />
-                Start with AI planner
-              </Link>
-              <Link className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-6 py-3.5 text-base font-semibold text-white hover:bg-white/15" href="/dashboard">
-                <Home className="size-4" />
-                View dashboard
-              </Link>
-            </div>
-            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#7a9eba]">
-              {["RERA registered", "GST compliant", "Bank approved", "Live cameras"].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2">
-                  <BadgeCheck className="size-4 text-[#5dcaa5]" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
+      <section className=" relative overflow-hidden  pt-6 md:pt-6">
+        {/* Background Gradients */}
+        <div className="absolute top-0 right-0 -z-10 h-[600px] w-[600px] rounded-full bg-gradient-to-br from-green-100/20 to-transparent blur-3xl" />
+        <div className="absolute bottom-0 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-gradient-to-br from-[#e1f5ee]/15 to-transparent blur-3xl" />
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.055] p-5 backdrop-blur">
-            <div className="mb-3 flex items-center justify-between text-sm font-medium text-[#9fe1cb]">
-              <span>Villa Ranchi · GRB-2026-0412</span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#4ade80]">
-                <span className="size-1.5 rounded-full bg-[#4ade80]" />
-                LIVE
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {["Front elevation", "GF column zone"].map((label) => (
-                <div key={label} className="relative grid aspect-video place-items-center overflow-hidden rounded-lg bg-[#0a2337]">
-                  <Camera className="size-8 text-white/15" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-black/60 px-2 py-1.5 text-[10px] text-[#9fe1cb]">
-                    <span className="size-1.5 rounded-full bg-[#4ade80]" />
-                    {label}
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-1.5">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+
+            {/* Left Column (Text contents) */}
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <div>
+
+                {/* Title */}
+                <h1 className="mt-6 font-serif text-3xl sm:text-[40px] md:text-[46px] font-bold leading-[1.15] text-[#0d1b2a] tracking-tight">
+                  From Empty Land <br className="hidden md:inline" />
+                  to <span className="text-[#0f6e56]">Happy Home</span> — <br className="hidden md:inline" />
+                  Everything Here.
+                </h1>
+
+                {/* Description */}
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-500 md:text-base">
+                  One platform. Every step. Architects, engineers, contractors, materials, finance — all managed for you with 24×7 live camera transparency.
+                </p>
+
+                {/* Buttons */}
+                <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full max-w-md sm:max-w-none">
+                  <Link
+                    href="/ai-planner"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6e56] px-6 py-2.5 text-base font-semibold text-white shadow-lg shadow-[#0f6e56]/10 transition hover:bg-[#0c5945] hover:shadow-xl w-full sm:w-auto"
+                  >
+                    <Sparkles className="h-5 w-5 text-green-200" />
+                    <span className="text-white">Start with AI planner</span>
+                  </Link>
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#0f6e56]/30 bg-white px-6 py-2.5 text-base font-semibold text-[#0f6e56] shadow-sm transition hover:bg-[#e6f6ed]/30 w-full sm:w-auto"
+                  >
+                    <LayoutDashboard className="h-5 w-5 text-[#0f6e56]" />
+                    <span>View dashboard</span>
+                  </Link>
+                </div>
+
+                {/* Highlights */}
+                <div className="mt-10  mb-4 sm:mb-10 relative flex flex-wrap items-center gap-y-3 gap-x-6 text-sm font-semibold text-slate-500">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0f6e56]/10 text-[#0f6e56]">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                    </div>
+                    <span>RERA registered</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0f6e56]/10 text-[#0f6e56]">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                    </div>
+                    <span>GST compliant</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0f6e56]/10 text-[#0f6e56]">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                    </div>
+                    <span>Bank approved</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0f6e56]/10 text-[#0f6e56]">
+                      <Check className="h-3.5 w-3.5 stroke-3" />
+                    </div>
+                    <span>Live cameras</span>
                   </div>
                 </div>
-              ))}
-            </div>
-            <div className="mt-4">
-              <div className="mb-1 flex justify-between text-xs text-[#7a9eba]">
-                <span>Construction progress</span>
-                <span className="font-semibold text-[#f5c842]">42%</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full w-[42%] rounded-full bg-[#1d9e75]" />
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-              {[
-                ["₹42L", "Paid"],
-                ["87", "Days on site"],
-                ["14", "Workers today"],
-              ].map(([value, label]) => (
-                <div key={label} className="rounded-lg bg-white/[0.06] p-3">
-                  <div className="text-lg font-semibold text-[#f5c842]">{value}</div>
-                  <div className="mt-1 text-[10px] text-[#7a9eba]">{label}</div>
+
+            {/* Right Column (Floating live card) */}
+            <div className="lg:col-span-6 lg:pl-4 -mt-4 sm:mt-6 mb-10 w-full max-w-lg mx-auto lg:max-w-none">
+              <div className="rounded-[32px] border border-slate-100 bg-white p-5 shadow-2xl shadow-[#0f6e56]/15 ring-1 ring-slate-100/50 md:p-7">
+                {/* Header */}
+                <div className="mb-6 flex flex-row items-center justify-between gap-2">
+                  <span className="text-base sm:text-lg font-bold text-slate-800 truncate" title="Villa Ranchi · GRB-2026-0412">Villa Ranchi · GRB-2026-0412</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f6e56] shrink-0">
+                    <span className="h-2 w-2 rounded-full bg-[#0f6e56] animate-pulse" />
+                    LIVE
+                  </span>
                 </div>
-              ))}
+
+                {/* Viewports */}
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Front elevation */}
+                  <div className="group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-2xl bg-[#eff3f0] p-2 sm:p-3 text-center transition hover:shadow-md border border-transparent hover:border-green-200">
+                    <div className="flex flex-1 items-center justify-center text-[#0f6e56]">
+                      <Camera className="h-8 w-8 sm:h-12 sm:w-12 stroke-[1.5]" />
+                    </div>
+                    <div className="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 flex items-center gap-1 sm:gap-1.5 rounded-lg bg-white/95 px-1.5 py-1 sm:px-2.5 sm:py-1.5 text-left text-xs sm:text-sm font-bold text-slate-700 shadow-sm">
+                      <span className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-[#0f6e56] shrink-0" />
+                      <span className="truncate">Front elevation</span>
+                    </div>
+                  </div>
+
+                  {/* GF column zone */}
+                  <div className="group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-2xl bg-[#eff3f0] p-2 sm:p-3 text-center transition hover:shadow-md border border-transparent hover:border-green-200">
+                    <div className="flex flex-1 items-center justify-center text-[#0f6e56]">
+                      <Camera className="h-8 w-8 sm:h-12 sm:w-12 stroke-[1.5]" />
+                    </div>
+                    <div className="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 flex items-center gap-1 sm:gap-1.5 rounded-lg bg-white/95 px-1.5 py-1 sm:px-2.5 sm:py-1.5 text-left text-xs sm:text-sm font-bold text-slate-700 shadow-sm">
+                      <span className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-[#0f6e56] shrink-0" />
+                      <span className="truncate">GF column zone</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Progress */}
+                <div className="mt-6">
+                  <div className="mb-2 flex items-center justify-between text-base font-semibold">
+                    <span className="text-slate-500">Construction progress</span>
+                    <span className="text-[#0f6e56] font-bold text-lg">56%</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-full w-[56%] rounded-full bg-[#0f6e56]" />
+                  </div>
+                </div>
+
+                {/* Metrics */}
+                <div className="mt-6 grid grid-cols-3 gap-1.5 sm:gap-3">
+                  {/* Paid */}
+                  <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 rounded-2xl border border-slate-300 bg-[#fcfdfc] p-2 sm:p-4 text-center sm:text-left min-w-0">
+                    <div className="flex h-8 w-8 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#e6f6ed] text-[#0f6e56]">
+                      <span className="text-base sm:text-xl font-bold">₹</span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-slate-800 leading-none truncate">₹42L</div>
+                      <div className="text-[9px] sm:text-xs font-semibold text-slate-400 mt-1 sm:mt-1.5 leading-none truncate">Paid</div>
+                    </div>
+                  </div>
+
+                  {/* Days on site */}
+                  <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 rounded-2xl border border-slate-300 bg-[#fcfdfc] p-2 sm:p-4 text-center sm:text-left min-w-0">
+                    <div className="flex h-8 w-8 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#e6f6ed] text-[#0f6e56]">
+                      <Calendar className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-slate-800 leading-none truncate">87</div>
+                      <div className="text-[9px] sm:text-xs font-semibold text-slate-400 mt-1 sm:mt-1.5 leading-none truncate">Days on site</div>
+                    </div>
+                  </div>
+
+                  {/* Workers today */}
+                  <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 rounded-2xl border border-slate-300 bg-[#fcfdfc] p-2 sm:p-4 text-center sm:text-left min-w-0">
+                    <div className="flex h-8 w-8 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#e6f6ed] text-[#0f6e56]">
+                      <Users className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-slate-800 leading-none truncate">14</div>
+                      <div className="text-[9px] sm:text-xs font-semibold text-slate-400 mt-1 sm:mt-1.5 leading-none truncate">Workers today</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
+          </div>
+        </div>
+
+        {/* Hero house image */}
+        <div className="relative z-0 -mt-16 sm:-mt-28 md:-mt-44">
+          <div
+            className="w-full max-w-[61.5rem]"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to right, #000 98%, transparent 100%), linear-gradient(to top, #000 92%, transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to right, #000 98%, transparent 100%), linear-gradient(to top, #000 92%, transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%)",
+              WebkitMaskComposite: "source-in, source-in",
+              maskComposite: "intersect, intersect",
+            }}
+          >
+            <Image
+              src="/hero-image.png"
+              alt="Modern villa built with Grihabandhu"
+              width={1536}
+              height={1024}
+              priority
+              className="h-[16rem] sm:h-[22rem] w-full select-none object-cover object-bottom md:h-[36rem]"
+            />
           </div>
         </div>
       </section>
 
       {/* STATS BAR */}
-      <section className="bg-[#0f6e56] py-6">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-6 text-center md:grid-cols-4">
-          {stats.map(([value, label], index) => (
-            <div key={label} className={`px-5 py-2 ${index < stats.length - 1 ? "md:border-r md:border-white/15" : ""}`}>
-              <div className="font-serif text-3xl font-bold text-white">{value}</div>
-              <div className="mt-1 text-sm text-[#9fe1cb]">{label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURES SECTION */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1d9e75]">What we offer</p>
-          <h2 className="mt-2 font-serif text-4xl font-bold">Everything under one roof</h2>
-          <p className="mt-3 text-[#718096]">Every stage of building your dream home managed professionally through one digital platform.</p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <Link key={feature.title} href={feature.href} className="rounded-2xl border border-[#e8edf2] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#5dcaa5] hover:shadow-md">
-                <span className="mb-4 grid size-12 place-items-center rounded-xl bg-[#e1f5ee] text-[#0f6e56]">
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#718096]">{feature.desc}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {feature.tags.map((tag) => (
-                    <span key={tag} className={`rounded-full px-3 py-1 text-xs font-medium ${tag.includes("entry") || tag.includes("500+") ? "bg-[#fffbeb] text-[#b8860b]" : "bg-[#e1f5ee] text-[#0f6e56]"}`}>
-                      {tag}
-                    </span>
-                  ))}
+      <div className="relative z-20 mx-auto -mt-20 sm:-mt-24 max-w-7xl px-4 sm:px-6">
+        <div className="rounded-[22px] sm:rounded-[28px] border border-slate-200 bg-white p-3 shadow-xl shadow-slate-100/50 md:p-5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4 md:gap-4">
+            {stats.map(([value, label], index) => {
+              const icons = [Briefcase, Building2, IndianRupee, Star];
+              const Icon = icons[index] ?? Briefcase;
+              return (
+                <div
+                  key={label}
+                  className={`flex items-center gap-2 sm:gap-4 px-1.5 sm:px-4 py-1.5 sm:py-1 min-w-0 ${index > 0 ? "md:border-l md:border-slate-100" : ""} ${index % 2 === 1 ? "border-l border-slate-100 max-sm:border-l-0" : ""}`}
+                >
+                  <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#e6f6ed] text-[#0f6e56]">
+                    <Icon className={`h-6 w-6 sm:h-8 sm:w-8 stroke-[1.75] ${index === 3 ? "fill-[#0f6e56]" : ""}`} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-lg sm:text-xl font-bold text-slate-900 md:text-2xl truncate">{value}</div>
+                    <div className="text-[10px] sm:text-xs font-medium text-slate-400 truncate sm:whitespace-normal">{label}</div>
+                  </div>
                 </div>
-              </Link>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* FEATURES */}
+      <section className="relative overflow-hidden bg-gradient py-16 mt-10">
+        <div className="relative mx-auto max-w-[1400px] px-6">
+          {/* Heading */}
+          <div className="mx-auto mb-8 max-w-3xl text-center">
+            <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#15936f]">
+              <span className="h-px w-10 bg-[#15936f]" />
+              WHAT WE OFFER
+              <span className="h-px w-10 bg-[#15936f]" />
+            </span>
+
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold leading-tight text-[#111827] md:text-5xl">
+              Everything under{" "}
+              <span className="relative text-[#12805b]">
+                one Roof
+                <svg
+                  className="absolute -bottom-2 left-0 w-full"
+                  viewBox="0 0 200 18"
+                  fill="none"
+                >
+                  <path
+                    d="M3 14C50 3 140 3 197 13"
+                    stroke="#12805b"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed md:leading-7 text-gray-500">
+              Every stage of building your dream home managed professionally
+              through one digital platform.
+            </p>
+          </div>
+
+          {/* Cards */}
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {features.map((feature) => {
+              const Icon = feature.icon;
+
+              return (
+                <Link
+                  key={feature.title}
+                  href={feature.href}
+                  className="group flex gap-3 rounded-xl border border-[#E8F0EC] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#65d1a9] hover:shadow-lg"
+                >
+                  {/* Icon */}
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#E3F8EF] text-[#0F6E56]">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </div>
+
+                  {/* Content */}
+                  <div className="min-w-0 flex-1">
+                    {/* Title */}
+                    <h3 className="text-base font-semibold text-[#111827]">
+                      {feature.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="mt-1 text-xs leading-5 text-[#6B7280]">
+                      {feature.desc}
+                    </p>
+
+                    {/* Tags */}
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {feature.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${tag.includes("entry") || tag.includes("500+")
+                            ? "bg-[#FFF6DD] text-[#C08A00]"
+                            : "bg-[#E7F9F2] text-[#11785C]"
+                            }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="bg-[#f0faf6] py-16 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1d9e75]">How it works</p>
-            <h2 className="mt-2 font-serif text-4xl font-bold">From land to handover — 10 simple steps</h2>
-            <p className="mt-4 max-w-lg text-[#718096]">You don't need to manage anyone. We manage everything. You just watch and approve.</p>
-            <Link className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#1d9e75] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0f6e56]" href="/ai-planner">
-              <Play className="size-4" />
-              Start your journey
-            </Link>
-          </div>
-          <div className="rounded-2xl border border-[#e0ede7] bg-white px-6 py-3">
-            {steps.map((step, index) => (
-              <div key={step.title} className="flex gap-4 border-b border-[#f0f4f8] py-4 last:border-b-0">
-                <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold ${index === 0 ? "bg-[#e1f5ee] text-[#0f6e56]" : index === 1 ? "bg-[#1d9e75] text-white" : "bg-[#f1f5f9] text-[#718096]"}`}>
-                  {index === 0 ? <Check className="size-4" /> : index + 1}
-                </span>
+      <section className="relative overflow-hidden py-12">
+        <div className="mx-auto  px-4 lg:px-6">
+          <div className="grid gap-6 lg:grid-cols-[1.55fr_0.85fr]">
+
+
+            {/* Left Hero Card */}
+            <div className="relative overflow-hidden rounded-3xl border border-gray-300 bg-gradient-to-br from-[#f8fffc] via-white to-[#eef8f5]">
+              <div className="relative flex h-full flex-col justify-between lg:flex-row">
+
+                {/* Content */}
+                <div className="relative z-20 flex w-full flex-1 flex-col justify-start p-6 sm:p-8 lg:pr-12 lg:pt-12">
+
+                  <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#15936f]">
+                    <span className="h-px w-10 bg-[#15936f]" />
+                    How It Works
+                    <span className="h-px w-10 bg-[#15936f]" />
+                  </span>
+
+                  <h2 className="mt-4 w-full font-serif text-3xl md:text-4xl font-bold leading-tight text-[#102a43]">
+                    From Land to{" "}
+                    <span className="text-[#1d9e75]">Handover</span>
+                    <span className="block">
+                      in 10 Simple Steps
+                    </span>
+                  </h2>
+
+                  <p className="mt-4 w-full max-w-2xl text-sm leading-7 text-slate-500">
+                    From planning and approvals to construction and handover, our experts
+                    manage everything while you monitor every milestone. Stay informed with
+                    complete transparency, expert guidance, quality assurance, and timely
+                    updates throughout your entire home-building journey.
+                  </p>
+
+                  <Button
+                    asChild
+                    className="mt-6 h-auto w-fit gap-2 rounded-xl bg-[#0f6e56] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0f6e56]/10 hover:bg-[#0c5945] hover:shadow-xl"
+                  >
+                    <Link href="/ai-planner">
+                      <Play className="h-4 w-4 text-green-200" />
+                      <span className="text-white">Start the Journey</span>
+                    </Link>
+                  </Button>
+
+                </div>
+
+                {/* House Image (Unchanged) */}
+                <div className="relative flex w-full flex-1 items-center justify-center lg:items-end lg:justify-end h-48 sm:h-64 lg:h-auto overflow-hidden lg:overflow-visible">
+
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:bottom-8 lg:right-8 lg:translate-x-0 h-10 w-60 rounded-full bg-black/10 blur-2xl" />
+
+                  <Image
+                    src="/hero2.png"
+                    alt="Modern House"
+                    width={1400}
+                    height={760}
+                    priority
+                    className="relative z-10 w-full object-contain object-bottom transition duration-500 mr-0 mb-4 scale-[1.1] lg:mr-44 lg:mb-24 lg:scale-[1.9]"
+                  />
+
+                </div>
+
+              </div>
+            </div>
+            {/* Right Section */}
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg">
+
+              <div className="mb-4 flex flex-row items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold">{step.title}</h3>
-                  <p className="mt-1 text-sm text-[#718096]">{step.desc}</p>
+                  <h3 className="text-xl font-bold text-[#102a43]">
+                    Construction Journey
+                  </h3>
+
+                  <p className="text-sm text-slate-500">
+                    Track every stage from registration to handover
+                  </p>
+                </div>
+
+                <div className="shrink-0 rounded-full bg-[#e8faf3] px-3 py-1 text-xs font-semibold text-[#1d9e75]">
+                  10 Steps
                 </div>
               </div>
-            ))}
+
+              <div className="space-y-2">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.title}
+                    className={`group flex gap-3 rounded-xl border p-3 transition ${index === 0
+                      ? "border-[#1d9e75] bg-[#f4fcf8]"
+                      : "border-slate-100 hover:border-[#1d9e75]/30"
+                      }`}
+                  >
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${index === 0
+                        ? "bg-[#1d9e75] text-white"
+                        : "bg-slate-100 text-slate-700 group-hover:bg-[#1d9e75] group-hover:text-white"
+                        }`}
+                    >
+                      {index + 1}
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-semibold text-[#102a43]">
+                        {step.title}
+                      </h4>
+
+                      <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1d9e75]">Customer stories</p>
-          <h2 className="mt-2 font-serif text-4xl font-bold">Families who trusted us</h2>
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <article key={t.name} className="rounded-2xl border border-[#e8edf2] bg-[#f7f8fa] p-6">
-              <div className="mb-3 flex text-[#f5c842]">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="size-4 fill-current" />)}</div>
-              <p className="text-sm leading-6 text-[#4a5568] italic">"{t.text}"</p>
-              <div className="mt-5 flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-full bg-[#1d9e75] text-sm font-semibold text-white">
-                  {t.avatar}
-                </span>
-                <div>
-                  <div className="text-sm font-semibold">{t.name}</div>
-                  <div className="text-xs text-[#718096]">{t.loc}</div>
+      <section className="py-16">
+        <div className="mx-auto max-w-7xl px-4 lg:px-6">
+
+          {/* Heading */}
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#15936f]">
+              <span className="h-px w-10 bg-[#15936f]" />
+              TESTIMONIAL
+              <span className="h-px w-10 bg-[#15936f]" />
+            </span>
+
+            <h2 className="mt-4 font-serif text-3xl md:text-4xl font-bold text-[#102A43]">
+              Families Who Trusted Us
+            </h2>
+
+            <p className="mt-3 text-sm md:text-base text-[#64748B]">
+              Real stories from homeowners who built their dream homes with
+              Grihabandhu.
+            </p>
+          </div>
+
+          {/* Cards */}
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {testimonials.map((t) => (
+              <article
+                key={t.name}
+                className="group relative overflow-hidden rounded-3xl border border-[#E8F0EC] bg-white p-5 sm:p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#1D9E75]/40 hover:shadow-2xl"
+              >
+                {/* Decorative Circle */}
+                <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#1D9E75]/5 transition group-hover:scale-125" />
+
+                {/* Quote */}
+                <div className="mb-4 sm:mb-5 text-4xl sm:text-5xl font-serif leading-none text-[#1D9E75]/20">
+                  "
                 </div>
-              </div>
-            </article>
-          ))}
+
+                {/* Rating */}
+                <div className="mb-4 flex gap-1 text-[#F4B400]">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star
+                      key={index}
+                      className="h-4 w-4 fill-current"
+                    />
+                  ))}
+                </div>
+
+                {/* Review */}
+                <p className="relative z-10 text-sm sm:text-[15px] leading-relaxed sm:leading-7 text-[#475569]">
+                  {t.text}
+                </p>
+
+                {/* Footer */}
+                <div className="mt-6 flex flex-row items-center justify-between gap-2">
+
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+
+                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1D9E75] to-[#34D399] text-xs sm:text-sm font-bold text-white shadow-lg">
+                      {t.avatar}
+                    </div>
+
+                    <div className="min-w-0">
+                      <h4 className="truncate text-sm sm:text-base font-semibold text-[#102A43]">
+                        {t.name}
+                      </h4>
+
+                      <p className="truncate text-xs sm:text-sm text-[#64748B]" title={t.loc}>
+                        {t.loc}
+                      </p>
+                    </div>
+
+                  </div>
+
+                  <div className="shrink-0 rounded-full bg-[#E8FAF3] px-2.5 py-1 sm:px-3 text-[10px] sm:text-xs font-semibold text-[#1D9E75]">
+                    Verified
+                  </div>
+
+                </div>
+              </article>
+            ))}
+          </div>
+
         </div>
       </section>
 
       {/* PRICING */}
-      <section className="bg-[#f0faf6] py-16">
+      {/* <section className="bg-[#f0faf6] py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-[#1d9e75]">Pricing</p>
@@ -332,17 +562,17 @@ export default function MarketingPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA BANNER */}
       <section className="bg-[#0f6e56] px-6 py-16 text-center text-white">
-        <h2 className="font-serif text-4xl font-bold">Ready to build your dream home?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-[#9fe1cb]">Join 500+ families who are building with Grihabandhu — transparent, tech-driven, and trusted.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link className="rounded-lg bg-[#f5c842] px-6 py-3 font-semibold text-[#0d1b2a]" href="/ai-planner">
+        <h2 className="font-serif text-3xl md:text-4xl font-bold">Ready to build your dream home?</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm md:text-base text-[#9fe1cb]">Join 500+ families who are building with Grihabandhu — transparent, tech-driven, and trusted.</p>
+        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3 w-full max-w-md sm:max-w-none mx-auto">
+          <Link className="rounded-lg bg-[#f5c842] px-6 py-3 font-semibold text-[#0d1b2a] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-[#f8d465] hover:shadow-xl w-full sm:w-auto text-center" href="/ai-planner">
             Start AI planner — free
           </Link>
-          <Link className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 font-semibold" href="/contact">
+          <Link className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 font-semibold transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/20 w-full sm:w-auto text-center" href="/contact">
             Talk to an expert
           </Link>
         </div>
