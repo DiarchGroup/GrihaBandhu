@@ -378,7 +378,7 @@ export default function MarketingPage() {
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:bottom-8 lg:right-8 lg:translate-x-0 h-10 w-60 rounded-full bg-black/10 blur-2xl" />
 
                   <Image
-                    src="/hero2.png"
+                    src="/hero-image-2.png"
                     alt="Modern House"
                     width={1400}
                     height={760}

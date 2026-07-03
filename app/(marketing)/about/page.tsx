@@ -81,7 +81,7 @@ const About = () => {
           {/* Left Image */}
           <div className="relative order-2 lg:order-1 px-6 lg:pl-10 lg:pr-0">
             <img
-              src="about-house.jpg"
+              src="/about-house.jpg"
               alt="Luxury House"
               className="w-full h-64 sm:h-80 lg:h-[500px] object-cover rounded-sm"
             />

@@ -63,7 +63,7 @@ export default function ContactPage() {
       {/* HERO SECTION */}
       <section className="relative w-full">
         <img
-          src="contact-banner.png"
+          src="/contact-banner.png"
           alt="Get in touch"
           className="w-full h-44 sm:h-52 md:h-60 object-cover"
         />
