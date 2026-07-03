@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 
+import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
 import { getPlannerMessages, savePlannerMessage, savePlannerSession } from "@/lib/server/repositories";
 
 type PlannerPreferences = {
@@ -30,17 +31,17 @@ export async function generateHomePlan(preferences: PlannerPreferences) {
 
   const rawText = response.output_text;
   const result = parsePlan(rawText);
-  const sessionId = savePlannerSession(preferences, result);
-  savePlannerMessage(sessionId, "bot", result.summary);
+  const sessionId = await savePlannerSession(DEFAULT_PROJECT_ID, preferences, result);
+  await savePlannerMessage(sessionId, "bot", result.summary);
 
   return { sessionId, result };
 }
 
 export async function chatWithPlanner(input: { sessionId?: string; message: string }) {
   const client = getClient();
-  const sessionId = input.sessionId ?? savePlannerSession({}, { summary: "Ad-hoc planner chat" });
-  savePlannerMessage(sessionId, "user", input.message);
-  const history = getPlannerMessages(sessionId);
+  const sessionId = input.sessionId ?? (await savePlannerSession(DEFAULT_PROJECT_ID, {}, { summary: "Ad-hoc planner chat" }));
+  await savePlannerMessage(sessionId, "user", input.message);
+  const history = await getPlannerMessages(sessionId);
   const response = await client.responses.create({
     model: process.env.OPENAI_MODEL ?? "gpt-5.2",
     input: [
@@ -55,7 +56,7 @@ export async function chatWithPlanner(input: { sessionId?: string; message: stri
     ],
   });
   const reply = response.output_text.trim();
-  savePlannerMessage(sessionId, "bot", reply);
+  await savePlannerMessage(sessionId, "bot", reply);
   return { sessionId, reply };
 }
 
