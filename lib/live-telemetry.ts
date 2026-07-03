@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 
+import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
 import { getLiveMonitor } from "@/lib/server/repositories";
 
 export type LiveTelemetry = {
@@ -10,7 +11,7 @@ export type LiveTelemetry = {
 
 export async function getLiveTelemetry(): Promise<LiveTelemetry> {
   await connection();
-  const monitor = getLiveMonitor();
+  const monitor = await getLiveMonitor(DEFAULT_PROJECT_ID);
 
   return {
     activeCameras: monitor.stats.activeCameras,

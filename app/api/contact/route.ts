@@ -5,7 +5,7 @@ import { contactSchema } from "@/lib/server/validation";
 export async function POST(request: Request) {
   try {
     const input = contactSchema.parse(await request.json());
-    return ok(saveContactMessage(input), { status: 201 });
+    return ok(await saveContactMessage(input), { status: 201 });
   } catch (error) {
     return handleApiError(error);
   }
