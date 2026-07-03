@@ -64,7 +64,7 @@ export default function FranchisePage() {
   };
 
   return (
-    <main className="bg-white pt-16 text-[#1a1a1a]">
+    <main className="bg-white pt-20 text-[#1a1a1a]">
       {/* TOAST SYSTEM */}
       {toastText && (
         <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
