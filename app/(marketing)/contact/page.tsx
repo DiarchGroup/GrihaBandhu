@@ -173,7 +173,7 @@ export default function ContactPage() {
                 {[
                   [MapPin, "Registered Office", "Diarch Group, Patna, Bihar — 800001"],
                   [Phone, "Customer helpline", "+91 98765 43210"],
-                  [Mail, "Email", "hello@grihabandhu.com"],
+                  [Mail, "Email", "info@grihabandhu.com"],
                   [MessageSquare, "WhatsApp support", "+91 98765 43210 · 9 AM to 9 PM"],
                   [Globe, "Website", "grihabandhu.com"],
                 ].map(([Icon, label, value]) => {
