@@ -5,7 +5,7 @@ test("portal layout renders the current project dashboard shell", async ({ page 
 
   await expect(page.getByText("Grihabandhu")).toBeVisible();
   await expect(page.getByText("Ranjan Ojha")).toBeVisible();
-  await expect(page.getByText("Villa Ranchi · GRB-2026-0412")).toBeVisible();
+  await expect(page.getByText("Villa Ranchi // GRB-2026-0412")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Construction milestones" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Live Monitor" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Material Hub" })).toBeVisible();

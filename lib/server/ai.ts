@@ -20,7 +20,7 @@ function getClient() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 }
 
-export async function generateHomePlan(preferences: PlannerPreferences) {
+export async function generateHomePlan(project_id: string, preferences: PlannerPreferences) {
   const client = getClient();
   const prompt = `Create a practical home concept for this Indian construction project. Return compact JSON with keys: summary, rooms [{name,size}], extraInfo, estimatedCost, vastuScore, nextStep. Preferences: ${JSON.stringify(preferences)}`;
   const response = await client.responses.create({
@@ -30,17 +30,17 @@ export async function generateHomePlan(preferences: PlannerPreferences) {
 
   const rawText = response.output_text;
   const result = parsePlan(rawText);
-  const sessionId = savePlannerSession(preferences, result);
-  savePlannerMessage(sessionId, "bot", result.summary);
+  const sessionId = savePlannerSession(project_id, preferences, result);
+  savePlannerMessage(project_id, sessionId, "bot", result.summary);
 
   return { sessionId, result };
 }
 
-export async function chatWithPlanner(input: { sessionId?: string; message: string }) {
+export async function chatWithPlanner(project_id: string, input: { sessionId?: string; message: string }) {
   const client = getClient();
-  const sessionId = input.sessionId ?? savePlannerSession({}, { summary: "Ad-hoc planner chat" });
-  savePlannerMessage(sessionId, "user", input.message);
-  const history = getPlannerMessages(sessionId);
+  const sessionId = input.sessionId ?? savePlannerSession(project_id, {}, { summary: "Ad-hoc planner chat" });
+  savePlannerMessage(project_id, sessionId, "user", input.message);
+  const history = getPlannerMessages(project_id, sessionId);
   const response = await client.responses.create({
     model: process.env.OPENAI_MODEL ?? "gpt-5.2",
     input: [
@@ -55,7 +55,7 @@ export async function chatWithPlanner(input: { sessionId?: string; message: stri
     ],
   });
   const reply = response.output_text.trim();
-  savePlannerMessage(sessionId, "bot", reply);
+  savePlannerMessage(project_id, sessionId, "bot", reply);
   return { sessionId, reply };
 }
 

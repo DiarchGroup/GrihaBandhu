@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { getMaterials } from "@/lib/server/repositories";
+import { DEFAULT_PROJECT_ID, getMaterials } from "@/lib/server/repositories";
 
 export type MaterialRate = {
   id: string;
@@ -16,7 +16,7 @@ export async function getMaterialCatalog(): Promise<MaterialRate[]> {
   cacheLife("days");
   cacheTag("material-catalog");
 
-  return getMaterials().map((material) => ({
+  return getMaterials(DEFAULT_PROJECT_ID).map((material) => ({
     id: material.id as string,
     name: material.name as string,
     category: material.category as MaterialRate["category"],

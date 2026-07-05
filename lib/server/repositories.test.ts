@@ -11,8 +11,8 @@ describe("server repositories", () => {
     process.env.DATABASE_PATH = path.join(mkdtempSync(path.join(os.tmpdir(), "grb-test-")), "test.sqlite");
     const { getBoq, getProjectSummary } = await import("@/lib/server/repositories");
 
-    const summary = getProjectSummary();
-    const boq = getBoq();
+    const summary = getProjectSummary("GRB-2026-0412");
+    const boq = getBoq("GRB-2026-0412");
 
     expect(summary.project.id).toBe("GRB-2026-0412");
     expect(boq.lines.length).toBeGreaterThan(0);
@@ -22,16 +22,16 @@ describe("server repositories", () => {
   it("persists BOQ quantity updates", async () => {
     const { getBoq, updateBoqLineQuantity } = await import("@/lib/server/repositories");
 
-    updateBoqLineQuantity("boq-opc-53", 11);
+    updateBoqLineQuantity("GRB-2026-0412", "boq-opc-53", 11);
 
-    expect(getBoq().lines.find((line) => line.id === "boq-opc-53")?.quantity).toBe(11);
+    expect(getBoq("GRB-2026-0412").lines.find((line) => line.id === "boq-opc-53")?.quantity).toBe(11);
   });
 
   it("creates and confirms a mock payment receipt", async () => {
     const { createPaymentIntent, confirmMockPayment } = await import("@/lib/server/repositories");
 
-    const intent = createPaymentIntent({ method: "upi" });
-    const confirmed = confirmMockPayment({ paymentIntentId: intent.id });
+    const intent = createPaymentIntent("GRB-2026-0412", { method: "upi" });
+    const confirmed = confirmMockPayment("GRB-2026-0412", { paymentIntentId: intent.id });
 
     expect(confirmed.intent.status).toBe("Paid");
     expect(confirmed.receipt).toMatchObject({ amountInr: intent.amountInr });
@@ -39,11 +39,29 @@ describe("server repositories", () => {
 
   it("decrements free design revisions", async () => {
     const { createDesignRevision, getDesigns } = await import("@/lib/server/repositories");
-    const before = getDesigns().revisions.remaining;
+    const before = getDesigns("GRB-2026-0412").revisions.remaining;
 
-    createDesignRevision({ drawingType: "2D floor plan", details: "Move master bedroom wall by 2ft" });
+    createDesignRevision("GRB-2026-0412", { drawingType: "2D floor plan", details: "Move master bedroom wall by 2ft" });
 
-    expect(getDesigns().revisions.remaining).toBe(before - 1);
+    expect(getDesigns("GRB-2026-0412").revisions.remaining).toBe(before - 1);
+  });
+
+  it("hashes and verifies passwords correctly", async () => {
+    const { hashPassword, verifyPassword } = await import("@/lib/server/auth");
+    const hash = hashPassword("secret123");
+    expect(verifyPassword("secret123", hash)).toBe(true);
+    expect(verifyPassword("wrongpass", hash)).toBe(false);
+  });
+
+  it("clones a template project successfully", async () => {
+    const { cloneDemoProject, getProjectSummary } = await import("@/lib/server/repositories");
+    const newId = "GRB-TEST-CLONE";
+    cloneDemoProject(newId, "Test Customer");
+
+    const summary = getProjectSummary(newId);
+    expect(summary.project.id).toBe(newId);
+    expect(summary.project.customerName).toBe("Test Customer");
+    expect(summary.project.projectName).toBe("Villa Test");
   });
 });
 

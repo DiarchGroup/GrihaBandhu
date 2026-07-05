@@ -1,4 +1,5 @@
 import Database from "better-sqlite3";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -185,10 +186,37 @@ export function initializeSchema(database: Database.Database) {
       city TEXT,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      phone TEXT,
+      project_id TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sessions (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id),
+      expires_at TEXT NOT NULL
+    );
   `);
 }
 
 function seedDemoData(database: Database.Database) {
+  const hasUser = database.prepare("SELECT 1 FROM users WHERE email = ?").get("ranjan@example.com");
+  if (!hasUser) {
+    const salt = crypto.randomBytes(16).toString("hex");
+    const hash = crypto.scryptSync("password123", salt, 64).toString("hex");
+    const passwordHash = `${salt}:${hash}`;
+    database.prepare(`
+      INSERT INTO users (id, name, email, password_hash, phone, project_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run("usr-ranjan", "Ranjan Ojha", "ranjan@example.com", passwordHash, "+91 98765 43210", "GRB-2026-0412", "2026-06-26T18:02:00+05:30");
+  }
+
   const hasProject = database.prepare("SELECT 1 FROM projects WHERE id = ?").get("GRB-2026-0412");
   if (hasProject) return;
 
