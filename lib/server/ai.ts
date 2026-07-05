@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 
+import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
 import { getPlannerMessages, savePlannerMessage, savePlannerSession } from "@/lib/server/repositories";
 
 type PlannerPreferences = {
@@ -20,7 +21,7 @@ function getClient() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 }
 
-export async function generateHomePlan(project_id: string, preferences: PlannerPreferences) {
+export async function generateHomePlan(preferences: PlannerPreferences) {
   const client = getClient();
   const prompt = `Create a practical home concept for this Indian construction project. Return compact JSON with keys: summary, rooms [{name,size}], extraInfo, estimatedCost, vastuScore, nextStep. Preferences: ${JSON.stringify(preferences)}`;
   const response = await client.responses.create({
@@ -30,17 +31,17 @@ export async function generateHomePlan(project_id: string, preferences: PlannerP
 
   const rawText = response.output_text;
   const result = parsePlan(rawText);
-  const sessionId = savePlannerSession(project_id, preferences, result);
-  savePlannerMessage(project_id, sessionId, "bot", result.summary);
+  const sessionId = await savePlannerSession(DEFAULT_PROJECT_ID, preferences, result);
+  await savePlannerMessage(sessionId, "bot", result.summary);
 
   return { sessionId, result };
 }
 
-export async function chatWithPlanner(project_id: string, input: { sessionId?: string; message: string }) {
+export async function chatWithPlanner(input: { sessionId?: string; message: string }) {
   const client = getClient();
-  const sessionId = input.sessionId ?? savePlannerSession(project_id, {}, { summary: "Ad-hoc planner chat" });
-  savePlannerMessage(project_id, sessionId, "user", input.message);
-  const history = getPlannerMessages(project_id, sessionId);
+  const sessionId = input.sessionId ?? (await savePlannerSession(DEFAULT_PROJECT_ID, {}, { summary: "Ad-hoc planner chat" }));
+  await savePlannerMessage(sessionId, "user", input.message);
+  const history = await getPlannerMessages(sessionId);
   const response = await client.responses.create({
     model: process.env.OPENAI_MODEL ?? "gpt-5.2",
     input: [
@@ -55,7 +56,7 @@ export async function chatWithPlanner(project_id: string, input: { sessionId?: s
     ],
   });
   const reply = response.output_text.trim();
-  savePlannerMessage(project_id, sessionId, "bot", reply);
+  await savePlannerMessage(sessionId, "bot", reply);
   return { sessionId, reply };
 }
 

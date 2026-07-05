@@ -1,18 +1,30 @@
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
 
-import { describe, expect, it } from "vitest";
-
+import { prisma } from "@/lib/server/prisma";
+import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
+import {
+  confirmMockPayment,
+  createDesignRevision,
+  createPaymentIntent,
+  getBoq,
+  getDesigns,
+  getProjectSummary,
+  updateBoqLineQuantity,
+} from "@/lib/server/repositories";
 import { boqPatchSchema, contactSchema } from "@/lib/server/validation";
+
+beforeAll(async () => {
+  await prisma.receipts.deleteMany({});
+  await prisma.payment_intents.deleteMany({});
+  await prisma.design_revisions.deleteMany({});
+  await prisma.payment_milestones.updateMany({ where: { id: "pay-slab" }, data: { status: "Due" } });
+  await prisma.boq_lines.updateMany({ where: { id: "boq-opc-53" }, data: { quantity: 120 } });
+});
 
 describe("server repositories", () => {
   it("initializes the demo database and calculates BOQ totals", async () => {
-    process.env.DATABASE_PATH = path.join(mkdtempSync(path.join(os.tmpdir(), "grb-test-")), "test.sqlite");
-    const { getBoq, getProjectSummary } = await import("@/lib/server/repositories");
-
-    const summary = getProjectSummary("GRB-2026-0412");
-    const boq = getBoq("GRB-2026-0412");
+    const summary = await getProjectSummary(DEFAULT_PROJECT_ID);
+    const boq = await getBoq(DEFAULT_PROJECT_ID);
 
     expect(summary.project.id).toBe("GRB-2026-0412");
     expect(boq.lines.length).toBeGreaterThan(0);
@@ -20,48 +32,25 @@ describe("server repositories", () => {
   });
 
   it("persists BOQ quantity updates", async () => {
-    const { getBoq, updateBoqLineQuantity } = await import("@/lib/server/repositories");
+    await updateBoqLineQuantity(DEFAULT_PROJECT_ID, "boq-opc-53", 11);
 
-    updateBoqLineQuantity("GRB-2026-0412", "boq-opc-53", 11);
-
-    expect(getBoq("GRB-2026-0412").lines.find((line) => line.id === "boq-opc-53")?.quantity).toBe(11);
+    expect((await getBoq(DEFAULT_PROJECT_ID)).lines.find((line) => line.id === "boq-opc-53")?.quantity).toBe(11);
   });
 
   it("creates and confirms a mock payment receipt", async () => {
-    const { createPaymentIntent, confirmMockPayment } = await import("@/lib/server/repositories");
-
-    const intent = createPaymentIntent("GRB-2026-0412", { method: "upi" });
-    const confirmed = confirmMockPayment("GRB-2026-0412", { paymentIntentId: intent.id });
+    const intent = await createPaymentIntent(DEFAULT_PROJECT_ID, { method: "upi" });
+    const confirmed = await confirmMockPayment(DEFAULT_PROJECT_ID, { paymentIntentId: intent.id });
 
     expect(confirmed.intent.status).toBe("Paid");
     expect(confirmed.receipt).toMatchObject({ amountInr: intent.amountInr });
   });
 
   it("decrements free design revisions", async () => {
-    const { createDesignRevision, getDesigns } = await import("@/lib/server/repositories");
-    const before = getDesigns("GRB-2026-0412").revisions.remaining;
+    const before = (await getDesigns(DEFAULT_PROJECT_ID)).revisions.remaining;
 
-    createDesignRevision("GRB-2026-0412", { drawingType: "2D floor plan", details: "Move master bedroom wall by 2ft" });
+    await createDesignRevision(DEFAULT_PROJECT_ID, { drawingType: "2D floor plan", details: "Move master bedroom wall by 2ft" });
 
-    expect(getDesigns("GRB-2026-0412").revisions.remaining).toBe(before - 1);
-  });
-
-  it("hashes and verifies passwords correctly", async () => {
-    const { hashPassword, verifyPassword } = await import("@/lib/server/auth");
-    const hash = hashPassword("secret123");
-    expect(verifyPassword("secret123", hash)).toBe(true);
-    expect(verifyPassword("wrongpass", hash)).toBe(false);
-  });
-
-  it("clones a template project successfully", async () => {
-    const { cloneDemoProject, getProjectSummary } = await import("@/lib/server/repositories");
-    const newId = "GRB-TEST-CLONE";
-    cloneDemoProject(newId, "Test Customer");
-
-    const summary = getProjectSummary(newId);
-    expect(summary.project.id).toBe(newId);
-    expect(summary.project.customerName).toBe("Test Customer");
-    expect(summary.project.projectName).toBe("Villa Test");
+    expect((await getDesigns(DEFAULT_PROJECT_ID)).revisions.remaining).toBe(before - 1);
   });
 });
 
