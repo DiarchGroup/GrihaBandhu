@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 
 type ProjectSummary = {
   project: {
@@ -300,7 +300,7 @@ export async function generatePDFReport(
     pm.certificationNote || "System certified"
   ]);
 
-  (doc as any).autoTable({
+  autoTable(doc, {
     startY: 147,
     margin: { left: 15, right: 15 },
     head: [["Milestone Stage", "Amount", "Target Date", "Status", "Inspections / Notes"]],
@@ -363,7 +363,7 @@ export async function generatePDFReport(
     ms.status === "Done" ? "COMPLETED" : ms.status === "Active" ? "IN PROGRESS" : "UPCOMING"
   ]);
 
-  (doc as any).autoTable({
+  autoTable(doc, {
     startY: 33,
     margin: { left: 15, right: 15 },
     head: [["Engineering Milestone Stage", "Target Date / Status Label", "Inspections Audit Status"]],
@@ -389,7 +389,7 @@ export async function generatePDFReport(
     log.description
   ]);
 
-  (doc as any).autoTable({
+  autoTable(doc, {
     startY: siteLogsY + 5,
     margin: { left: 15, right: 15 },
     head: [["Timestamp", "Classification", "Activity Log Description / Engineering Notes"]],
