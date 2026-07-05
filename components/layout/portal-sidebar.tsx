@@ -88,12 +88,18 @@ export function PortalSidebar({ user }: { user?: PortalUser }) {
   const strokeDashoffset = circumference - (completionPercentage / 100) * circumference;
 
   return (
-    <aside
+    <div
       className={cn(
-        "sticky top-0 flex h-screen shrink-0 flex-col bg-[#071A14] text-[#F8FAFC] transition-all duration-300 z-50 font-satoshi relative border-r border-emerald-950/20 shadow-2xl no-scrollbar",
-        collapsed ? "w-[72px]" : "w-[260px]",
+        "shrink-0 transition-all duration-300 z-50 relative",
+        collapsed ? "w-[72px]" : "w-[260px]"
       )}
     >
+      <aside
+        className={cn(
+          "fixed left-0 top-0 flex h-screen shrink-0 flex-col bg-[#071A14] text-[#F8FAFC] transition-all duration-300 z-50 font-satoshi border-r border-emerald-950/20 shadow-2xl no-scrollbar",
+          collapsed ? "w-[72px]" : "w-[260px]",
+        )}
+      >
       {/* 1. VISUAL BRANDING & VILLA BACKGROUND */}
       <div 
         className="absolute inset-0 bg-cover bg-center opacity-8 pointer-events-none transition-all" 
@@ -347,5 +353,6 @@ export function PortalSidebar({ user }: { user?: PortalUser }) {
         )}
       </div>
     </aside>
+    </div>
   );
 }
