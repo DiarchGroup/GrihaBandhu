@@ -21,7 +21,7 @@ function getClient() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 }
 
-export async function generateHomePlan(preferences: PlannerPreferences) {
+export async function generateHomePlan(projectId: string, preferences: PlannerPreferences) {
   const client = getClient();
   const prompt = `Create a practical home concept for this Indian construction project. Return compact JSON with keys: summary, rooms [{name,size}], extraInfo, estimatedCost, vastuScore, nextStep. Preferences: ${JSON.stringify(preferences)}`;
   const response = await client.responses.create({
@@ -31,15 +31,15 @@ export async function generateHomePlan(preferences: PlannerPreferences) {
 
   const rawText = response.output_text;
   const result = parsePlan(rawText);
-  const sessionId = await savePlannerSession(DEFAULT_PROJECT_ID, preferences, result);
+  const sessionId = await savePlannerSession(projectId, preferences, result);
   await savePlannerMessage(sessionId, "bot", result.summary);
 
   return { sessionId, result };
 }
 
-export async function chatWithPlanner(input: { sessionId?: string; message: string }) {
+export async function chatWithPlanner(projectId: string, input: { sessionId?: string; message: string }) {
   const client = getClient();
-  const sessionId = input.sessionId ?? (await savePlannerSession(DEFAULT_PROJECT_ID, {}, { summary: "Ad-hoc planner chat" }));
+  const sessionId = input.sessionId ?? (await savePlannerSession(projectId, {}, { summary: "Ad-hoc planner chat" }));
   await savePlannerMessage(sessionId, "user", input.message);
   const history = await getPlannerMessages(sessionId);
   const response = await client.responses.create({
