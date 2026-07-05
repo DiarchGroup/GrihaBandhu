@@ -3,7 +3,7 @@ import { authkitProxy } from "@workos-inc/authkit-nextjs";
 export default authkitProxy({
   redirectUri: process.env.WORKOS_REDIRECT_URI,
   middlewareAuth: {
-    enabled: true,
+    enabled: false,
     unauthenticatedPaths: [],
   },
 });
