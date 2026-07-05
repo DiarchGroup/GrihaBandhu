@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const user = await getAuthenticatedUser();
     const projectId = user?.project_id || DEFAULT_PROJECT_ID;
-    return ok(getProjectSummary(projectId));
+    return ok(await getProjectSummary(projectId));
   } catch (error) {
     return handleApiError(error);
   }
