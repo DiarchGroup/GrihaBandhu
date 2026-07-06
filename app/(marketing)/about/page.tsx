@@ -90,7 +90,7 @@ const About = () => {
 
             <div className="relative overflow-hidden rounded-3xl shadow-xl shadow-[#0f5b4d]/10">
               <img
-                src="about-house.jpg"
+                src="/about-house.jpg"
                 alt="Luxury House"
                 className="h-64 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-80 lg:h-[520px]"
               />

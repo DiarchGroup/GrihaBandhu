@@ -16,7 +16,9 @@ export async function getMaterialCatalog(): Promise<MaterialRate[]> {
   cacheLife("days");
   cacheTag("material-catalog");
 
-  return getMaterials().map((material) => ({
+  const materials = await getMaterials();
+
+  return materials.map((material) => ({
     id: material.id as string,
     name: material.name as string,
     category: material.category as MaterialRate["category"],

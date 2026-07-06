@@ -20,10 +20,11 @@ import {
 import Link from "next/link";
 
 import { getLiveTelemetry } from "@/lib/live-telemetry";
+import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
 import { getProjectSummary } from "@/lib/server/repositories";
 
-export default function DashboardPage() {
-  const summary = getProjectSummary();
+export default async function DashboardPage() {
+  const summary = await getProjectSummary(DEFAULT_PROJECT_ID);
 
   return (
     <div className="space-y-5 sm:space-y-6">

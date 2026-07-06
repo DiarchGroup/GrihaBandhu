@@ -53,7 +53,7 @@ export default function ContactPage() {
       {/* HERO SECTION */}
       <section className="relative w-full">
         <img
-          src="contact-banner.png"
+          src="/contact-banner.png"
           alt="Get in touch"
           className="w-full h-44 sm:h-52 md:h-60 object-cover"
         />
@@ -171,7 +171,7 @@ export default function ContactPage() {
                 {[
                   [MapPin, "Registered Office", "Diarch Group, Patna, Bihar — 800001"],
                   [Phone, "Customer helpline", "+91 98765 43210"],
-                  [Mail, "Email", "hello@grihabandhu.com"],
+                  [Mail, "Email", "info@grihabandhu.com"],
                   [MessageSquare, "WhatsApp support", "+91 98765 43210 · 9 AM to 9 PM"],
                   [Globe, "Website", "grihabandhu.com"],
                 ].map(([Icon, label, value]) => {

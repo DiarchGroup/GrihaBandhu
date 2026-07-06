@@ -6,5 +6,9 @@ playwright-report
 test-results
 .env
 .env*.local
-*.log 
+*.log
+
+/generated/prisma
+tsconfig.tsbuildinfo
+
 data
