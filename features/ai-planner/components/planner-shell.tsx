@@ -128,8 +128,8 @@ export function PlannerShell() {
   };
 
   return (
-    <section className="grid gap-5 lg:grid-cols-[1fr_0.9fr] text-[#1a1a1a]">
-      <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm space-y-5">
+    <section className="grid gap-4 text-[#1a1a1a] sm:gap-5 lg:grid-cols-[1fr_0.9fr]">
+      <div className="space-y-5 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
         <div className="flex items-center justify-between border-b border-[#f0f4f8] pb-3">
           <h2 className="text-sm font-semibold">Tell us about your home</h2>
           <span className="rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-xs font-semibold text-[#1d4ed8]">Step 1 of 2</span>
@@ -176,7 +176,7 @@ export function PlannerShell() {
         </button>
       </div>
 
-      <aside className="rounded-2xl border border-border bg-surface p-5 shadow-sm flex flex-col justify-between h-[560px]">
+      <aside className="flex h-[70vh] max-h-[620px] min-h-[440px] flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5 lg:h-[560px] lg:max-h-none lg:min-h-0">
         <div className="flex items-center justify-between border-b border-[#f0f4f8] pb-3 mb-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#0f6e56]">
             <Bot className="size-4" />

@@ -62,7 +62,7 @@ export function BoqPanel() {
   const grandTotal = useMemo(() => data?.totals.grandTotal ?? civilSubtotal + gst, [civilSubtotal, data?.totals.grandTotal, gst]);
 
   return (
-    <div className="space-y-6 text-[#1a1a1a]">
+    <div className="space-y-5 text-[#1a1a1a] sm:space-y-6">
       {/* TOAST SYSTEM */}
       {toastText && (
         <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
@@ -72,10 +72,10 @@ export function BoqPanel() {
       )}
 
       {/* TWO COLUMN GRID */}
-      <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        
+      <section className="grid gap-4 sm:gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+
         {/* COLUMN 1: QUANTITIES CUSTOMIZER */}
-        <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm space-y-4">
+        <div className="space-y-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
           <div className="mb-4 border-b border-[#f0f4f8] pb-3">
             <h2 className="text-sm font-semibold">Granular materials checklist</h2>
             <p className="text-xs text-muted-foreground mt-1">
@@ -85,14 +85,14 @@ export function BoqPanel() {
 
           <div className="space-y-4">
             {lines.map((line) => (
-              <div key={line.id} className="rounded-xl border border-border bg-[#f7f8fa] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-lg bg-[#e1f5ee] text-[#0f6e56] shrink-0">
+              <div key={line.id} className="flex flex-col gap-3 rounded-xl border border-border bg-[#f7f8fa] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#e1f5ee] text-[#0f6e56]">
                     <ShoppingBag className="size-4" />
                   </span>
-                  <div>
-                    <div className="font-semibold text-sm">{line.label}</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">Unit rate: ₹{line.unitRate} · GST extra</div>
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-semibold">{line.label}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">Unit rate: ₹{line.unitRate} · GST extra</div>
                   </div>
                 </div>
 
@@ -116,7 +116,7 @@ export function BoqPanel() {
         </div>
 
         {/* COLUMN 2: COST ESTIMATE SHEET */}
-        <aside className="rounded-2xl border border-border bg-surface p-5 shadow-sm h-fit space-y-4">
+        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
           <div className="mb-4 flex items-center justify-between border-b border-[#f0f4f8] pb-3">
             <h2 className="text-sm font-semibold">Calculator summary</h2>
             <button
@@ -140,12 +140,12 @@ export function BoqPanel() {
               <strong className="text-sm">₹{gst.toLocaleString("en-IN")}</strong>
             </div>
 
-            <div className="pt-2 flex justify-between items-center">
-              <div>
+            <div className="flex items-center justify-between gap-3 pt-2">
+              <div className="min-w-0">
                 <div className="text-xs font-semibold text-[#0f6e56] leading-none">Grand Total</div>
-                <div className="text-[10px] text-[#718096] mt-1.5">Includes raw materials + logistics</div>
+                <div className="mt-1.5 text-[10px] text-[#718096]">Includes raw materials + logistics</div>
               </div>
-              <div className="font-serif text-[26px] font-bold text-[#0f6e56] leading-none">
+              <div className="shrink-0 font-serif text-[22px] font-bold text-[#0f6e56] leading-none sm:text-[26px]">
                 ₹{grandTotal.toLocaleString("en-IN")}
               </div>
             </div>

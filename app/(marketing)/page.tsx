@@ -372,7 +372,7 @@ export default function MarketingPage() {
 
                 </div>
 
-                {/* House Image (Unchanged) */}
+                {/* House Image */}
                 <div className="relative flex w-full flex-1 items-center justify-center lg:items-end lg:justify-end h-48 sm:h-64 lg:h-auto overflow-hidden lg:overflow-visible">
 
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 lg:bottom-8 lg:right-8 lg:translate-x-0 h-10 w-60 rounded-full bg-black/10 blur-2xl" />

@@ -76,7 +76,7 @@ export default function PaymentsPage() {
   };
 
   return (
-    <div className="space-y-6 text-[#1a1a1a]">
+    <div className="space-y-5 text-[#1a1a1a] sm:space-y-6">
       {/* TOAST SYSTEM */}
       {toastText && (
         <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
@@ -86,11 +86,11 @@ export default function PaymentsPage() {
       )}
 
       {/* MAIN GRID */}
-      <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid gap-4 sm:gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         
         {/* COLUMN 1: ALL MILESTONES */}
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-          <div className="mb-4 flex items-center justify-between border-b border-[#f0f4f8] pb-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#f0f4f8] pb-3">
             <h2 className="text-sm font-semibold">All milestones</h2>
             <span className="text-xs text-muted-foreground">{data?.summary.paidTotalLabel ?? "₹0"} of {data?.summary.scheduleTotalLabel ?? "₹0"} paid</span>
           </div>
@@ -116,7 +116,7 @@ export default function PaymentsPage() {
 
                 {/* Info */}
                 <div className="min-w-0 flex-1">
-                  <div className={`text-sm font-medium ${milestone.status === "Locked" ? "text-[#718096]" : "text-[#1a1a1a]"}`}>
+                  <div className={`truncate text-sm font-medium ${milestone.status === "Locked" ? "text-[#718096]" : "text-[#1a1a1a]"}`}>
                     {milestone.label}
                   </div>
                   <div className={`text-xs ${milestone.status === "Due" ? "text-[#d97706] font-medium" : "text-muted-foreground"}`}>
@@ -125,7 +125,7 @@ export default function PaymentsPage() {
                 </div>
 
                 {/* Amount / Status */}
-                <div className="text-right shrink-0">
+                <div className="shrink-0 text-right">
                   <div className={`text-sm font-bold ${milestone.status === "Locked" ? "text-[#718096]" : "text-[#1a1a1a]"}`}>
                     {milestone.amount}
                   </div>
@@ -200,17 +200,17 @@ export default function PaymentsPage() {
                 { bank: "HDFC Ltd", desc: "Faster approval · NRI welcome", rate: "8.65% p.a." },
                 { bank: "Bajaj Finserv", desc: "EMI starts after construction", rate: "9.0% p.a." },
               ].map((loan) => (
-                <div key={loan.bank} className="flex items-center justify-between border-b border-[#f0f4f8] pb-3 last:border-b-0 last:pb-0 text-sm">
-                  <div className="flex gap-3">
+                <div key={loan.bank} className="flex items-center justify-between gap-2 border-b border-[#f0f4f8] pb-3 last:border-b-0 last:pb-0 text-sm">
+                  <div className="flex min-w-0 gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#e1f5ee] text-[#0f6e56]">
                       <Landmark className="size-4" />
                     </span>
-                    <div>
-                      <div className="font-semibold text-xs text-[#1a1a1a]">{loan.bank}</div>
-                      <div className="text-[10px] text-muted-foreground">{loan.desc}</div>
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold text-xs text-[#1a1a1a]">{loan.bank}</div>
+                      <div className="truncate text-[10px] text-muted-foreground">{loan.desc}</div>
                     </div>
                   </div>
-                  <strong className="text-sm font-bold text-[#0f6e56]">{loan.rate}</strong>
+                  <strong className="shrink-0 text-sm font-bold text-[#0f6e56]">{loan.rate}</strong>
                 </div>
               ))}
             </div>
