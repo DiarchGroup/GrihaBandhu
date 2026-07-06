@@ -1,4 +1,5 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { withAuth } from "@workos-inc/authkit-nextjs";
 
 import { prisma } from "@/lib/server/prisma";
 import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
@@ -12,6 +13,21 @@ import {
   updateBoqLineQuantity,
 } from "@/lib/server/repositories";
 import { boqPatchSchema, contactSchema } from "@/lib/server/validation";
+
+vi.mock("@workos-inc/authkit-nextjs", () => ({ withAuth: vi.fn() }));
+
+const mockedWithAuth = vi.mocked(withAuth);
+const TEST_ORGANIZATION_ID = "org_01KWMVQ4H1WXDWM1VHKF938QM7";
+
+beforeEach(() => {
+  mockedWithAuth.mockReset();
+  mockedWithAuth.mockResolvedValue({
+    user: { id: "user_test" },
+    sessionId: "session_test",
+    accessToken: "token_test",
+    organizationId: TEST_ORGANIZATION_ID,
+  } as Awaited<ReturnType<typeof withAuth>>);
+});
 
 beforeAll(async () => {
   await prisma.receipts.deleteMany({});
@@ -96,5 +112,97 @@ describe("api routes", () => {
 
     expect(response.status).toBe(400);
     expect(payload.error).toContain("OPENAI_API_KEY");
+  });
+});
+
+const PROTECTED_ROUTES = [
+  { name: "GET /api/boq", method: "GET", path: "/api/boq", loader: () => import("@/app/api/boq/route") },
+  { name: "PATCH /api/boq", method: "PATCH", path: "/api/boq", loader: () => import("@/app/api/boq/route") },
+  { name: "GET /api/designs", method: "GET", path: "/api/designs", loader: () => import("@/app/api/designs/route") },
+  {
+    name: "POST /api/designs/revisions",
+    method: "POST",
+    path: "/api/designs/revisions",
+    loader: () => import("@/app/api/designs/revisions/route"),
+  },
+  { name: "GET /api/payments", method: "GET", path: "/api/payments", loader: () => import("@/app/api/payments/route") },
+  {
+    name: "POST /api/payments/intents",
+    method: "POST",
+    path: "/api/payments/intents",
+    loader: () => import("@/app/api/payments/intents/route"),
+  },
+  {
+    name: "POST /api/payments/mock-confirm",
+    method: "POST",
+    path: "/api/payments/mock-confirm",
+    loader: () => import("@/app/api/payments/mock-confirm/route"),
+  },
+  {
+    name: "GET /api/live-monitor",
+    method: "GET",
+    path: "/api/live-monitor",
+    loader: () => import("@/app/api/live-monitor/route"),
+  },
+  { name: "GET /api/materials", method: "GET", path: "/api/materials", loader: () => import("@/app/api/materials/route") },
+  {
+    name: "GET /api/project/summary",
+    method: "GET",
+    path: "/api/project/summary",
+    loader: () => import("@/app/api/project/summary/route"),
+  },
+  {
+    name: "POST /api/ai-planner/chat",
+    method: "POST",
+    path: "/api/ai-planner/chat",
+    loader: () => import("@/app/api/ai-planner/chat/route"),
+  },
+  {
+    name: "POST /api/ai-planner/generate",
+    method: "POST",
+    path: "/api/ai-planner/generate",
+    loader: () => import("@/app/api/ai-planner/generate/route"),
+  },
+] as const;
+
+describe("authorization", () => {
+  it.each(PROTECTED_ROUTES)("returns 401 for $name when no session is present", async ({ method, path, loader }) => {
+    mockedWithAuth.mockResolvedValueOnce({ user: null } as Awaited<ReturnType<typeof withAuth>>);
+
+    const routeModule = (await loader()) as Record<string, (request: Request) => Promise<Response>>;
+    const response = await routeModule[method](new Request(`http://localhost${path}`, { method }));
+
+    expect(response.status).toBe(401);
+  });
+});
+
+const PROJECT_SCOPED_ROUTES = PROTECTED_ROUTES.filter((route) => route.path !== "/api/materials");
+
+describe("multi-tenancy", () => {
+  it.each(PROJECT_SCOPED_ROUTES)("returns 403 for $name when the session has no organization", async ({ method, path, loader }) => {
+    mockedWithAuth.mockResolvedValueOnce({
+      user: { id: "user_test" },
+      sessionId: "session_test",
+      accessToken: "token_test",
+    } as Awaited<ReturnType<typeof withAuth>>);
+
+    const routeModule = (await loader()) as Record<string, (request: Request) => Promise<Response>>;
+    const response = await routeModule[method](new Request(`http://localhost${path}`, { method }));
+
+    expect(response.status).toBe(403);
+  });
+
+  it.each(PROJECT_SCOPED_ROUTES)("returns 404 for $name when the organization has no project", async ({ method, path, loader }) => {
+    mockedWithAuth.mockResolvedValueOnce({
+      user: { id: "user_test" },
+      sessionId: "session_test",
+      accessToken: "token_test",
+      organizationId: "org_unknown_no_project",
+    } as Awaited<ReturnType<typeof withAuth>>);
+
+    const routeModule = (await loader()) as Record<string, (request: Request) => Promise<Response>>;
+    const response = await routeModule[method](new Request(`http://localhost${path}`, { method }));
+
+    expect(response.status).toBe(404);
   });
 });
