@@ -1,10 +1,13 @@
+import { requireUser } from "@/lib/server/auth";
 import { ok, handleApiError } from "@/lib/server/http";
-import { DEFAULT_PROJECT_ID } from "@/lib/server/project-context";
+import { resolveProjectId } from "@/lib/server/project-context";
 import { getProjectSummary } from "@/lib/server/repositories";
 
 export async function GET() {
   try {
-    return ok(await getProjectSummary(DEFAULT_PROJECT_ID));
+    const session = await requireUser();
+    const projectId = await resolveProjectId(session.organizationId);
+    return ok(await getProjectSummary(projectId));
   } catch (error) {
     return handleApiError(error);
   }

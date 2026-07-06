@@ -12,6 +12,7 @@ async function main() {
   await prisma.projects.create({
     data: {
       id: "GRB-2026-0412",
+      organization_id: "org_01KWMVQ4H1WXDWM1VHKF938QM7",
       customer_name: "Ranjan Ojha",
       project_name: "Villa Ranchi",
       location: "Ranchi",

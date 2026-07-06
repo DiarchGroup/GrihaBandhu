@@ -141,6 +141,7 @@ model project_team {
 
 model projects {
   id                 String               @id
+  organization_id    String
   customer_name      String
   project_name       String
   location           String
@@ -162,6 +163,8 @@ model projects {
   receipts           receipts[]
   site_activity_logs site_activity_logs[]
   site_cameras       site_cameras[]
+
+  @@index([organization_id])
 }
 
 model receipts {
