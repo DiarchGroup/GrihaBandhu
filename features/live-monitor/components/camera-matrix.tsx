@@ -44,7 +44,7 @@ export function CameraMatrix() {
   };
 
   return (
-    <div className="space-y-6 text-[#1a1a1a]">
+    <div className="space-y-5 text-[#1a1a1a] sm:space-y-6">
       {/* TOAST SYSTEM */}
       {toastText && (
         <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
@@ -77,12 +77,14 @@ export function CameraMatrix() {
         {/* LARGE VIEW CAMERA 1 */}
         <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#0a1a2a]">
           <Video className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-[60%] text-white/10" />
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/65 px-5 py-4">
-            <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
-              <span className="size-2 rounded-full bg-[#4ade80] animate-pulse" />
-              {primaryCamera ? `${primaryCamera.name} - ${primaryCamera.location}` : "Loading camera..."}
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-black/65 px-4 py-3 sm:px-5 sm:py-4">
+            <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-white sm:text-sm">
+              <span className="size-2 shrink-0 rounded-full bg-[#4ade80] animate-pulse" />
+              <span className="truncate">
+                {primaryCamera ? `${primaryCamera.name} - ${primaryCamera.location}` : "Loading camera..."}
+              </span>
             </span>
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-4">
               <span className="inline-flex items-center gap-1.5 text-xs text-[#9fe1cb]">
                 <Users className="size-3.5" />
                 {primaryCamera?.activeViewers ?? 0} viewers
@@ -100,17 +102,17 @@ export function CameraMatrix() {
         </div>
 
         {/* SMALL VIEWS GRID (CAMERAS 2, 3, 4) */}
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {secondaryCameras.map((camera, index) => (
             <div key={camera.id} className={`relative aspect-video overflow-hidden rounded-lg text-sidebar-foreground ${index === 0 ? "bg-[#0d2030]" : index === 1 ? "bg-[#0a1525]" : "bg-[#0d2538]"}`}>
               <Video className="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-[60%] text-white/10" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/60 px-3 py-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 text-[#9fe1cb] truncate">
-                  <span className="size-1.5 rounded-full bg-[#4ade80] animate-pulse shrink-0" />
-                  {camera.name} - {camera.location}
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-black/60 px-3 py-2 text-xs">
+                <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[#9fe1cb]">
+                  <span className="size-1.5 shrink-0 rounded-full bg-[#4ade80] animate-pulse" />
+                  <span className="truncate">{camera.name} - {camera.location}</span>
                 </span>
-                <Maximize2 
-                  className="size-3.5 text-[#9fe1cb] shrink-0 hover:text-white cursor-pointer"
+                <Maximize2
+                  className="size-3.5 shrink-0 cursor-pointer text-[#9fe1cb] hover:text-white"
                   onClick={() => showToast(`Opening ${camera.name} full-screen stream...`)}
                 />
               </div>
@@ -120,7 +122,7 @@ export function CameraMatrix() {
       </div>
 
       {/* BOTTOM DETAIL COLUMNS */}
-      <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid gap-4 sm:gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         {/* TODAY'S ACTIVITY LOG */}
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
           <h2 className="text-sm font-semibold border-b border-[#f0f4f8] pb-3 mb-4">Today's activity log — 26 Jun 2026</h2>
@@ -128,9 +130,9 @@ export function CameraMatrix() {
           <div className="space-y-4">
             {(data?.logs ?? []).map((log) => (
               <div key={log.id} className="flex items-start gap-3 border-b border-[#f0f4f8] pb-3.5 last:border-b-0 last:pb-0 text-sm">
-                <span className="text-[11px] font-semibold text-muted-foreground shrink-0 w-14 pt-0.5">{log.time}</span>
-                <span className="size-2 rounded-full bg-[#1d9e75] mt-1.5 shrink-0" />
-                <span className="flex-1 text-[#4a5568] leading-normal">{log.description}</span>
+                <span className="w-12 shrink-0 pt-0.5 text-[11px] font-semibold text-muted-foreground sm:w-14">{log.time}</span>
+                <span className="mt-1.5 size-2 shrink-0 rounded-full bg-[#1d9e75]" />
+                <span className="min-w-0 flex-1 leading-normal text-[#4a5568]">{log.description}</span>
                 <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold shrink-0 ${badgeColors[log.colorKey]}`}>
                   {log.badge}
                 </span>

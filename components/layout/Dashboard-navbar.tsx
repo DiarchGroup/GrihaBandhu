@@ -2,11 +2,16 @@
 
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Bell, Settings, Check } from "lucide-react";
+import { Bell, Settings, Check, Menu } from "lucide-react";
 import { PORTAL_METADATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-export default function DashboardNavbar() {
+interface DashboardNavbarProps {
+  /** Opens the sidebar drawer on mobile / tablet screens. */
+  onMenuClick?: () => void;
+}
+
+export default function DashboardNavbar({ onMenuClick }: DashboardNavbarProps) {
   const pathname = usePathname();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
@@ -20,14 +25,24 @@ export default function DashboardNavbar() {
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="flex h-16 items-center justify-between px-6">
         
-        {/* Left Side: Dynamic Header Title & Subtitle */}
-        <div className="flex flex-col justify-center animate-in fade-in slide-in-from-top-1 duration-300">
-          <h1 className="text-lg font-bold tracking-tight text-slate-900 md:text-xl">
-            {metadata.title}
-          </h1>
-          <p className="hidden text-xs font-medium text-slate-500 md:block mt-0.5">
-            {metadata.description}
-          </p>
+        {/* Left Side: Hamburger (mobile) + Dynamic Header Title & Subtitle */}
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            onClick={onMenuClick}
+            aria-label="Open menu"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0f6e56] lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+
+          <div className="flex min-w-0 flex-col justify-center animate-in fade-in slide-in-from-top-1 duration-300">
+            <h1 className="truncate text-lg font-bold tracking-tight text-slate-900 md:text-xl">
+              {metadata.title}
+            </h1>
+            <p className="hidden text-xs font-medium text-slate-500 md:block mt-0.5">
+              {metadata.description}
+            </p>
+          </div>
         </div>
 
         {/* Right Side: Notifications, Profile */}
@@ -42,7 +57,7 @@ export default function DashboardNavbar() {
               className="relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0f6e56]"
               title="Notifications"
             >
-              <Bell className="h-4.5 w-4.5" />
+              <Bell className="h-6.5 w-6.5" />
               {/* Notification Pulse Dot */}
               <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1d9e75] opacity-75"></span>

@@ -2,17 +2,7 @@
 
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Check, Mail, Phone, MapPin, Globe, MessageSquare, Send } from "lucide-react";
-import { Select } from "@/components/ui/select";
-
-const helpTypeOptions = [
-  { value: "Start a new home project", label: "Start a new home project" },
-  { value: "Ongoing project query", label: "Ongoing project query" },
-  { value: "Franchise enquiry", label: "Franchise enquiry" },
-  { value: "Home loan assistance", label: "Home loan assistance" },
-  { value: "Design or revision query", label: "Design or revision query" },
-  { value: "Other", label: "Other" },
-];
+import { Check, Mail, Phone, MapPin, Globe, MessageSquare, Send, ChevronDown } from "lucide-react";
 
 async function submitContact(formData: { name: string; phone: string; email: string; city: string; helpType: string; message: string }) {
   const response = await fetch("/api/contact", {
@@ -71,8 +61,8 @@ export default function ContactPage() {
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">
             Get in <span className="text-[#5dcaa5]">touch</span>
           </h1>
-          <p className="mt-3 text-[#9fe1cb] text-sm sm:text-base">
-            Talk to our team — we respond within <span className="text-[#5dcaa5]">4 hours</span>
+          <p className="mt-3  sm:text-[#5dcaa5] text-white text-sm sm:text-base">
+            Talk to our team — we respond within <span className="sm:text-[#5dcaa5] text-white">4 hours</span>
           </p>
           <div className="mt-4 h-1 w-16 rounded-full bg-[#5dcaa5]" />
         </div>
@@ -132,16 +122,24 @@ export default function ContactPage() {
                 />
               </label>
 
-              <div className="block text-sm font-medium text-gray-900 md:col-span-2">
+              <label className="block text-sm font-medium text-gray-900 md:col-span-2">
                 How can we help?
-                <Select
-                  aria-label="How can we help?"
-                  className="mt-2"
-                  options={helpTypeOptions}
-                  value={formData.helpType}
-                  onChange={(value) => setFormData({ ...formData, helpType: value })}
-                />
-              </div>
+                <div className="relative mt-2">
+                  <select
+                    className="h-11 w-full appearance-none truncate rounded-lg border border-[#e2e8f0] bg-white pl-3 pr-10 text-sm text-gray-900 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10"
+                    onChange={(e) => setFormData({ ...formData, helpType: e.target.value })}
+                    value={formData.helpType}
+                  >
+                    <option value="Start a new home project">Start a new home project</option>
+                    <option value="Ongoing project query">Ongoing project query</option>
+                    <option value="Franchise enquiry">Franchise enquiry</option>
+                    <option value="Home loan assistance">Home loan assistance</option>
+                    <option value="Design or revision query">Design or revision query</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-gray-500" />
+                </div>
+              </label>
 
               <label className="block text-sm font-medium text-gray-900 md:col-span-2">
                 Message
