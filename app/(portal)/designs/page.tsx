@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, Eye, FileText, Send, Check, PlayCircle, HardHat, Sparkles } from "lucide-react";
+import { Download, Eye, Send, Check, PlayCircle, HardHat, Loader2 } from "lucide-react";
 
 type DesignsResponse = {
   documents: Array<{ id: string; title: string; status: string; description: string; fileType: string; fileUrl: string }>;
@@ -28,11 +28,21 @@ async function submitRevision(input: { drawingType: string; details: string }) {
   return response.json();
 }
 
+const designImageUrls: Record<string, string> = {
+  "2d floor plans": "/images/floor_plan.png",
+  "3d elevation": "/images/villa_render.png",
+  "3d walkthrough": "/images/walkthrough_preview.png",
+  "electrical layout": "/images/electrical_layout.png",
+  "plumbing layout": "/images/plumbing_layout.png",
+  "vastu plan": "/images/vastu_plan.png",
+};
+
 export default function DesignsPage() {
   const [toastText, setToastText] = useState<string | null>(null);
   const [formData, setFormData] = useState({ drawingType: "2D floor plan", details: "" });
   const queryClient = useQueryClient();
-  const { data } = useQuery({ queryKey: ["designs"], queryFn: fetchDesigns });
+  const { data, isLoading } = useQuery({ queryKey: ["designs"], queryFn: fetchDesigns });
+  
   const revisionMutation = useMutation({
     mutationFn: submitRevision,
     onSuccess: () => {
@@ -58,138 +68,182 @@ export default function DesignsPage() {
   };
 
   return (
-    <div className="space-y-6 text-[#1a1a1a]">
+    <div className="space-y-8 font-sans pb-12 text-[#111111] animate-fadeIn">
       {/* TOAST SYSTEM */}
       {toastText && (
-        <div className="fixed top-20 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#0f6e56] text-white px-5 py-4 rounded-lg shadow-xl border border-[#5dcaa5]/30">
-          <Check className="size-4 shrink-0" />
-          <span className="text-[13px] font-medium leading-relaxed">{toastText}</span>
+        <div className="fixed top-6 right-6 z-[9999] flex max-w-[360px] items-center gap-3 bg-white text-[#111111] px-5 py-4 rounded-[16px] border border-[#E5E7EB] shadow-[0_20px_40px_rgba(0,0,0,0.08)] animate-fadeIn">
+          <span className="grid size-6 place-items-center rounded-full bg-[#22C55E]/10 text-[#22C55E]">
+            <Check className="size-3.5" />
+          </span>
+          <span className="font-inter text-sm font-semibold">{toastText}</span>
         </div>
       )}
 
-      {/* HEADER ACTIONS */}
-      <div className="flex justify-end">
+      {/* HEADER */}
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-[#E5E7EB] pb-6">
+        <div>
+          <span className="font-mono text-[9px] font-bold text-[#D6A34A] bg-[#D6A34A]/10 px-2.5 py-0.5 rounded-full border border-[#D6A34A]/20 uppercase tracking-widest">
+            PORTAL.INTERFACE.DESIGNS
+          </span>
+          <h1 className="font-sans text-[48px] font-extrabold tracking-[-0.04em] text-[#111111] mt-2 leading-none">
+            Designs and drawings
+          </h1>
+          <p className="mt-2 font-inter text-base text-[#6B7280]">
+            Villa Ranchi · Project GRB-2026-0412
+          </p>
+        </div>
         <button
-          className="inline-flex items-center gap-2 rounded-lg bg-[#1d9e75] hover:bg-[#0f6e56] text-white px-4 h-10 text-sm font-semibold transition-colors cursor-pointer border-none shadow-sm"
+          className="inline-flex items-center gap-2 rounded-[16px] bg-[#111111] text-white text-sm font-semibold font-inter px-5 py-3 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 transition-all cursor-pointer shadow-sm"
           onClick={() => showToast("Downloading all drawings as ZIP...")}
           type="button"
         >
           <Download className="size-4" />
-          Download all
+          Download ZIP
         </button>
       </div>
 
-      {/* DRAWINGS GRID */}
-      <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {(data?.documents ?? []).map((draw) => (
-          <div key={draw.title} className="rounded-2xl border border-border bg-surface p-5 shadow-sm flex flex-col justify-between">
-            <div>
-              {/* Card Thumbnail Area */}
-              <div className={`rounded-xl h-[110px] border border-[#5dcaa5]/20 flex items-center justify-center mb-4 ${
-                draw.fileType === "soon" ? "bg-gradient-to-br from-[#fffbeb] to-[#fef3c7]" :
-                draw.fileType === "jpg" ? "bg-gradient-to-br from-[#eff6ff] to-[#dbeafe]" :
-                "bg-gradient-to-br from-[#e1f5ee] to-[#f0faf6]"
-              }`}>
-                {draw.fileType === "soon" ? (
-                  <PlayCircle className="size-11 text-[#d97706]/70" />
-                ) : (
-                  <HardHat className="size-11 text-[#0f6e56]/60" />
-                )}
+      {isLoading ? (
+        <div className="flex h-[40vh] items-center justify-center text-xs uppercase tracking-widest text-[#6B7280]">
+          <div className="flex flex-col items-center gap-3">
+            <Loader2 className="size-6 animate-spin text-[#D6A34A]" />
+            <span>Retrieving blueprint vault...</span>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* DRAWINGS GRID */}
+          <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {(data?.documents ?? []).map((draw) => (
+              <div 
+                key={draw.title} 
+                className="bg-white border border-[#E5E7EB] rounded-[20px] shadow-[0_8px_30px_rgba(0,0,0,0.02)] p-6 hover:-translate-y-1.5 transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] flex flex-col justify-between min-h-[340px] group"
+              >
+                <div>
+                  {/* Card Thumbnail Area */}
+                  <div className="rounded-xl h-[130px] border border-[#E5E7EB] flex items-center justify-center mb-4 relative overflow-hidden bg-[#FAFAF8] shadow-inner">
+                    {designImageUrls[draw.title.toLowerCase()] ? (
+                      <img 
+                        src={designImageUrls[draw.title.toLowerCase()]} 
+                        alt={draw.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <>
+                        <div className="absolute size-24 rounded-full border border-dashed border-[#D6A34A]/10 animate-[spin_60s_linear_infinite]" />
+                        {draw.fileType === "soon" ? (
+                          <PlayCircle className="size-10 text-[#D6A34A]/50 z-10" />
+                        ) : (
+                          <HardHat className="size-10 text-[#6B7280]/40 z-10" />
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h3 className="font-sans text-sm font-bold text-[#111111] truncate">{draw.title}</h3>
+                    <span className={`px-2 py-0.5 text-[9px] font-bold font-mono uppercase tracking-wider rounded-full border ${
+                      draw.status === "Approved" 
+                        ? "bg-[#22C55E]/10 border-[#22C55E]/20 text-[#22C55E]" 
+                        : "bg-[#D6A34A]/10 border-[#D6A34A]/20 text-[#D6A34A]"
+                    }`}>
+                      {draw.status}
+                    </span>
+                  </div>
+                  <p className="font-inter text-xs text-[#6B7280] leading-relaxed mb-4">{draw.description}</p>
+                </div>
+
+                <div className="flex gap-2 border-t border-[#E5E7EB] pt-4 mt-auto">
+                  {draw.fileType === "soon" ? (
+                    <button
+                      className="flex-grow inline-flex items-center justify-center rounded-[14px] border border-[#E5E7EB] bg-white text-xs font-semibold font-inter text-[#6B7280] h-10 hover:bg-neutral-50 transition-all cursor-pointer"
+                      onClick={() => showToast("Walkthrough in production — ready 5 Jul 2026")}
+                      type="button"
+                    >
+                      Coming soon
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        className="flex-1 inline-flex items-center justify-center rounded-[14px] border border-[#E5E7EB] bg-white text-xs font-semibold font-inter text-[#111111] h-10 hover:bg-neutral-50 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-sm"
+                        onClick={() => showToast(`Opening ${draw.title} viewer...`)}
+                        type="button"
+                      >
+                        <Eye className="size-3.5 text-[#6B7280] mr-1.5" />
+                        View
+                      </button>
+                      <button
+                        className="flex-1 inline-flex items-center justify-center rounded-[14px] bg-[#111111] text-white text-xs font-semibold font-inter h-10 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-sm"
+                        onClick={() => showToast(`Downloading ${draw.title} ${draw.fileType.toUpperCase()} from ${draw.fileUrl}...`)}
+                        type="button"
+                      >
+                        <Download className="size-3.5 mr-1.5" />
+                        {draw.fileType.toUpperCase()}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* REVISION REQUEST CARD */}
+          <section className="bg-white border border-[#E5E7EB] rounded-[20px] p-6 md:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+            <div className="mb-6 flex flex-wrap items-center justify-between border-b border-[#E5E7EB] pb-4 gap-4">
+              <h2 className="font-sans text-[24px] font-extrabold tracking-[-0.02em] text-[#111111]">Request a revision</h2>
+              <span className="px-3.5 py-1.5 bg-[#D6A34A]/10 border border-[#D6A34A]/20 text-[#D6A34A] font-mono text-xs font-bold rounded-full">
+                {data?.revisions.remaining ?? 3} of {data?.revisions.freeLimit ?? 3} free revisions remaining
+              </span>
+            </div>
+
+            <form onSubmit={handleRevisionSubmit} className="space-y-6">
+              <div className="grid gap-6 md:grid-cols-2">
+                <div>
+                  <label className="block font-inter text-[11px] font-bold uppercase tracking-wider text-[#6B7280] mb-2">
+                    01 // Drawing type
+                  </label>
+                  <select
+                    className="h-11 w-full rounded-[16px] border border-[#E5E7EB] bg-white px-4 font-inter text-xs text-[#111111] outline-none focus:border-[#D6A34A] transition-all shadow-sm"
+                    onChange={(e) => setFormData({ ...formData, drawingType: e.target.value })}
+                    value={formData.drawingType}
+                  >
+                    <option value="2D floor plan">2D floor plan</option>
+                    <option value="3D elevation">3D elevation</option>
+                    <option value="Electrical layout">Electrical layout</option>
+                    <option value="Vastu plan">Vastu plan</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-inter text-[11px] font-bold uppercase tracking-wider text-[#6B7280] mb-2">
+                    02 // Revision request details
+                  </label>
+                  <input
+                    className="h-11 w-full rounded-[16px] border border-[#E5E7EB] bg-white px-4 font-inter text-xs text-[#111111] outline-none focus:border-[#D6A34A] transition-all placeholder-[#6B7280] shadow-sm"
+                    onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                    placeholder="e.g. MASTER BEDROOM LARGER BY 2FT"
+                    type="text"
+                    value={formData.details}
+                  />
+                </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <h3 className="font-semibold text-sm leading-none">{draw.title}</h3>
-                <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                  draw.status === "Approved" ? "bg-[#e1f5ee] text-[#0f6e56]" : "bg-[#fffbeb] text-[#92400e]"
-                }`}>
-                  {draw.status}
+              <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-[#E5E7EB]">
+                <button
+                  className="inline-flex items-center gap-2 rounded-[16px] bg-[#111111] text-white text-sm font-semibold font-inter px-6 py-3 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 transition-all cursor-pointer shadow-sm"
+                  disabled={revisionMutation.isPending}
+                  type="submit"
+                >
+                  <Send className="size-4" />
+                  Submit revision request
+                </button>
+                <span className="font-inter text-xs text-[#6B7280] font-medium leading-relaxed">
+                  Turnaround: 3 working days. Additional revisions: ₹5,000 each.
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground mb-4">{draw.description}</p>
-            </div>
-
-            <div className="flex gap-2">
-              {draw.fileType === "soon" ? (
-                <button
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-white text-xs font-semibold text-[#718096] h-9 hover:bg-[#f7f8fa] border-solid"
-                  onClick={() => showToast("Walkthrough in production — ready 5 Jul 2026")}
-                  type="button"
-                >
-                  Coming soon
-                </button>
-              ) : (
-                <>
-                  <button
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-white text-xs font-semibold text-[#4a5568] h-9 hover:bg-[#f7f8fa] border-solid"
-                    onClick={() => showToast(`Opening ${draw.title} viewer...`)}
-                    type="button"
-                  >
-                    <Eye className="size-3.5" />
-                    View
-                  </button>
-                  <button
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1d9e75] text-white text-xs font-semibold h-9 hover:bg-[#0f6e56] border-none"
-                    onClick={() => showToast(`Downloading ${draw.title} ${draw.fileType.toUpperCase()} from ${draw.fileUrl}...`)}
-                    type="button"
-                  >
-                    <Download className="size-3.5" />
-                    {draw.fileType.toUpperCase()}
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* REVISION REQUEST CARD */}
-      <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-        <div className="mb-4 flex items-center justify-between border-b border-[#f0f4f8] pb-3">
-          <h2 className="text-sm font-semibold">Request a revision</h2>
-          <span className="rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-xs font-semibold text-[#1d4ed8]">{data?.revisions.remaining ?? 3} of {data?.revisions.freeLimit ?? 3} free revisions remaining</span>
-        </div>
-
-        <form onSubmit={handleRevisionSubmit} className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="block text-xs font-medium text-[#4a5568]">
-              Drawing type
-              <select
-                className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10 text-sm"
-                onChange={(e) => setFormData({ ...formData, drawingType: e.target.value })}
-                value={formData.drawingType}
-              >
-                <option value="2D floor plan">2D floor plan</option>
-                <option value="3D elevation">3D elevation</option>
-                <option value="Electrical layout">Electrical layout</option>
-                <option value="Vastu plan">Vastu plan</option>
-              </select>
-            </label>
-
-            <label className="block text-xs font-medium text-[#4a5568]">
-              Revision request details
-              <input
-                className="mt-2 h-11 w-full rounded-lg border border-[#e2e8f0] px-3 outline-none focus:border-[#1d9e75] focus:ring-4 focus:ring-[#1d9e75]/10 text-sm"
-                onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                placeholder="Describe the change needed (e.g. master bedroom larger by 2ft)"
-                type="text"
-                value={formData.details}
-              />
-            </label>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1d9e75] hover:bg-[#0f6e56] text-white px-5 h-11 text-xs font-semibold transition-colors cursor-pointer border-none shadow-sm"
-              disabled={revisionMutation.isPending}
-              type="submit"
-            >
-              <Send className="size-3.5" />
-              Submit revision request
-            </button>
-            <span className="text-xs text-muted-foreground">Turnaround: 3 working days. Additional revisions: ₹5,000 each.</span>
-          </div>
-        </form>
-      </section>
+            </form>
+          </section>
+        </>
+      )}
     </div>
   );
 }

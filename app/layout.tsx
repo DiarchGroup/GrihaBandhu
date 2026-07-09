@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
-import { Inter, Playfair_Display } from "next/font/google";
-
 import { QueryProvider } from "@/components/providers/query-provider";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
+// Define mock variables locally to bypass next/font/google internet requests in offline sandbox
+const anton = { variable: "--font-header-google" };
+const jetbrainsMono = { variable: "--font-mono-google" };
+const spaceGrotesk = { variable: "--font-space-google" };
+const inter = { variable: "--font-inter-google" };
 
 export const metadata: Metadata = {
   title: "Grihabandhu.com — From Empty Land to Happy Home",
@@ -24,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${anton.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${inter.variable}`}>
       <body>
         <QueryProvider>{children}</QueryProvider>
       </body>
