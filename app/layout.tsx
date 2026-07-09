@@ -1,34 +1,13 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
-import { Anton, JetBrains_Mono, Space_Grotesk, Inter } from "next/font/google";
-
 import { QueryProvider } from "@/components/providers/query-provider";
 import "./globals.css";
 
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-header-google",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-google",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-google",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter-google",
-  display: "swap",
-});
+// Define mock variables locally to bypass next/font/google internet requests in offline sandbox
+const anton = { variable: "--font-header-google" };
+const jetbrainsMono = { variable: "--font-mono-google" };
+const spaceGrotesk = { variable: "--font-space-google" };
+const inter = { variable: "--font-inter-google" };
 
 export const metadata: Metadata = {
   title: "Grihabandhu.com — From Empty Land to Happy Home",

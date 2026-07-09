@@ -3,153 +3,127 @@ import { Quote, ShieldCheck, Building2, Users } from "lucide-react";
 
 const About = () => {
   return (
-    <div className="mt-16">
+    <div className="bg-[#F7F7F5] min-h-screen pt-16 text-[#111111] font-satoshi">
       {/* Hero */}
+      <section className="w-full px-6 md:px-12 lg:px-20 py-24 text-center bg-white border-b border-[#ECECEC]">
+        <span className="inline-flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#D6A34A]">
+          <span className="h-px w-6 sm:w-10 bg-[#D6A34A]" />
+          About Us
+          <span className="h-px w-6 sm:w-10 bg-[#D6A34A]" />
+        </span>
 
-<section className="w-full px-6 md:px-12 lg:px-20 py-8 sm:py-10 text-center bg-white">
-  <span className="inline-flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#15936f]">
-    <span className="h-px w-6 sm:w-10 bg-[#15936f]" />
-    About Us
-    <span className="h-px w-6 sm:w-10 bg-[#15936f]" />
-  </span>
+        <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black text-[#111111] tracking-[-0.03em] leading-tight">
+          Built on Trust,<br className="sm:hidden" /> Driven by Innovation
+        </h1>
 
-  <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0f5b4d]">
-    Built on Trust,
-
-    Driven by Innovation
-  </h1>
-
-  <p className="mt-6 max-w-4xl mx-auto text-base md:text-lg leading-8 text-gray-600">
-    We simplify the real estate journey by connecting buyers, sellers, and
-    trusted developers through verified listings, complete transparency, and
-    innovative technology—making every property decision easier and more
-    confident.
-  </p>
-</section>
+        <p className="mt-6 max-w-4xl mx-auto text-base md:text-lg leading-8 text-[#757575] font-semibold">
+          We simplify the home construction journey by connecting landowners and homeowners with certified architects, engineers, contractors, and secure milestone payments—making every building decision transparent, easy, and confident.
+        </p>
+      </section>
 
       {/* CEO Section */}
-      <section className="max-w-7xl mx-auto px-6 pt-8 pb-10 grid lg:grid-cols-2 gap-10 items-center">
-
+      <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
         {/* Quote */}
-        <div className="order-2 lg:order-1">
+        <div className="order-2 lg:order-1 space-y-6">
           <Quote
             size={80}
             strokeWidth={1.5}
-            className="text-[#0f5b4d] mb-6 size-14 sm:size-20"
+            className="text-[#D6A34A] mb-2 size-14 sm:size-20"
           />
 
-          <h2 className="text-lg sm:text-xl font-bold leading-tight text-gray-800">
-            At the heart of our vision is a commitment to making real estate simple,
-            transparent, and accessible for everyone. We believe that finding the perfect
-            home should be an exciting journey, not a complicated process. By combining
-            innovation, trust, and customer-first values, we strive to create a platform
-            where every property is verified, every decision is informed, and every customer
-            feels confident in building their future with us.
+          <h2 className="text-lg sm:text-xl font-bold leading-relaxed text-[#4B4B4B] italic">
+            "At the heart of our vision is a commitment to making home construction simple, transparent, and secure. We believe that building your dream home should be an exciting journey, not a chaotic process. By combining AI planning, secure escrow, and customer-first values, we strive to build confidence at every milestone."
           </h2>
 
-          <div className="w-20 h-1  bg-[#0f5b4d]  mt-10 mb-8 rounded-full" />
+          <div className="w-20 h-1 bg-[#D6A34A] mt-8 mb-6 rounded-full" />
 
-          <h3 className="text-2xl font-semibold text-gray-900">
-            Ranjan Kumar Ojha
-          </h3>
-
-          <p className="text-gray-500 text-lg">
-            Managing Director
-          </p>
+          <div>
+            <h3 className="text-2xl font-black text-[#111111]">
+              Ranjan Kumar Ojha
+            </h3>
+            <p className="text-[#757575] text-sm uppercase tracking-wider font-bold mt-1">
+              Founder & Managing Director
+            </p>
+          </div>
         </div>
 
         {/* Image */}
-
         <div className="flex justify-center order-1 lg:order-2">
-          <div className="p-[10px] rounded-xl border-2 border-[#0f5b4d] bg-transparent w-full max-w-[420px]">
-            <div className="w-full aspect-42/47 overflow-hidden rounded-lg">
+          <div className="p-2.5 rounded-2xl border border-[#D6A34A]/30 bg-white shadow-lg w-full max-w-[420px] hover:scale-[1.02] transition-transform duration-300">
+            <div className="w-full aspect-[42/47] overflow-hidden rounded-xl border border-[#ECECEC]">
               <img
                 src="/ranjan-sir-image.webp"
-                alt="CEO"
-                className="w-full h-full object-cover"
+                alt="Ranjan Kumar Ojha, Managing Director"
+                className="w-full h-full object-cover grayscale"
               />
             </div>
           </div>
         </div>
       </section>
 
-
-      {/* About Project */}
-      <section className="bg-white rounded-t-[40px] sm:rounded-t-[70px] overflow-hidden mt-4 py-6">
-        <div className="grid lg:grid-cols-2 items-center gap-8">
-
+      {/* About Project Section */}
+      <section className="bg-white rounded-t-[40px] sm:rounded-t-[60px] overflow-hidden border-t border-[#ECECEC] py-16">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 items-center gap-12">
           {/* Left Image */}
-          <div className="relative order-2 lg:order-1 px-6 lg:pl-10 lg:pr-0">
+          <div className="relative order-2 lg:order-1 px-4 lg:pl-10">
             <img
               src="/about-house.jpg"
-              alt="Luxury House"
-              className="w-full h-64 sm:h-80 lg:h-[500px] object-cover rounded-sm"
+              alt="Premium luxury home architecture concept"
+              className="w-full h-64 sm:h-90 lg:h-[480px] object-cover rounded-2xl shadow-md border border-[#ECECEC]"
             />
           </div>
 
           {/* Right Content */}
-          <div className="max-w-lg mx-auto px-5 lg:px-8 pt-2 pb-8 order-1 lg:order-2">
-
-            <h2 className="text-2xl lg:text-3xl font-bold text-[#0f5b4d] leading-tight">
-              Building Trust Through
-              <br />
-              Every Property
-            </h2>
-
-            <div className="w-16 h-1 bg-[#0f5b4d] rounded-full mt-3" />
-
-            <p className="mt-4 text-gray-600 leading-7 text-sm">
-              Our platform was created to bridge the gap between buyers,
-              sellers, and trusted developers. Every listing is verified,
-              every interaction is transparent, and every feature is designed
-              to simplify your real estate journey.
-            </p>
-
-            <div className="space-y-4 mt-6">
-
-              <div className="flex gap-3 items-start">
-                <div className="w-10 h-10 rounded-xl bg-[#0f5b4d]/10 flex items-center justify-center shrink-0">
-                  <ShieldCheck size={20} className="text-[#0f5b4d]" />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-base">Trusted Listings</h4>
-                  <p className="text-gray-500 text-sm mt-1 leading-6">
-                    Every property undergoes a strict verification process.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3 items-start">
-                <div className="w-10 h-10 rounded-xl bg-[#0f5b4d]/10 flex items-center justify-center shrink-0">
-                  <Users size={20} className="text-[#0f5b4d]" />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-base">Customer First</h4>
-                  <p className="text-gray-500 text-sm mt-1 leading-6">
-                    Designed to deliver a seamless buying and selling experience.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3 items-start">
-                <div className="w-10 h-10 rounded-xl bg-[#0f5b4d]/10 flex items-center justify-center shrink-0">
-                  <Building2 size={20} className="text-[#0f5b4d]" />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-base">Future Ready</h4>
-                  <p className="text-gray-500 text-sm mt-1 leading-6">
-                    Built with modern technologies for a secure platform.
-                  </p>
-                </div>
-              </div>
-
+          <div className="max-w-lg mx-auto px-5 pt-2 pb-8 order-1 lg:order-2 space-y-6">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-black text-[#111111] leading-tight tracking-[-0.03em]">
+                Building Trust Through<br />Every Single Milestone
+              </h2>
+              <div className="w-16 h-1 bg-[#D6A34A] rounded-full mt-3" />
             </div>
 
-          </div>
+            <p className="text-[#757575] leading-relaxed text-sm font-semibold">
+              Our platform was created to bridge the trust gap between homeowners, local vendors, and logistics. Every blueprint is verified, every payment is protected in escrow, and every activity is live-streamed directly to you.
+            </p>
 
+            <div className="space-y-5 pt-2">
+              <div className="flex gap-4 items-start">
+                <div className="w-10 h-10 rounded-xl bg-[#D6A34A]/10 border border-[#D6A34A]/20 flex items-center justify-center shrink-0">
+                  <ShieldCheck size={20} className="text-[#D6A34A]" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-[#111111]">100% Certified Listings</h4>
+                  <p className="text-[#757575] text-xs mt-1 leading-relaxed">
+                    Every general contractor and vendor undergoes a strict compliance audit.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="w-10 h-10 rounded-xl bg-[#D6A34A]/10 border border-[#D6A34A]/20 flex items-center justify-center shrink-0">
+                  <Users size={20} className="text-[#D6A34A]" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-[#111111]">Customer Centric Design</h4>
+                  <p className="text-[#757575] text-xs mt-1 leading-relaxed">
+                    Formulated to ensure a stress-free, cost-efficient house construction experience.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="w-10 h-10 rounded-xl bg-[#D6A34A]/10 border border-[#D6A34A]/20 flex items-center justify-center shrink-0">
+                  <Building2 size={20} className="text-[#D6A34A]" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-[#111111]">Future-Ready Telemetry</h4>
+                  <p className="text-[#757575] text-xs mt-1 leading-relaxed">
+                    Engineered with AI surveillance networks and digital ledger disbursements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

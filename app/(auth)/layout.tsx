@@ -3,26 +3,26 @@ import { Home } from "lucide-react";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-[#f8f9fa] font-sans antialiased text-[#171e19]">
+    <div className="flex min-h-screen bg-[#F7F7F5] font-satoshi antialiased text-[#111111]">
       {/* Left Column: Premium Brand Showcase */}
-      <div className="relative hidden w-1/2 flex-col justify-between bg-[#101311] p-12 text-[#b7c6c2] lg:flex overflow-hidden border-r border-white/5">
+      <div className="relative hidden w-1/2 flex-col justify-between bg-[#111111] p-12 text-[#D9D9D9] lg:flex overflow-hidden border-r border-white/5">
         {/* Soft decorative ambient glow */}
-        <div className="absolute -top-40 -left-40 size-96 rounded-full bg-emerald-500/5 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[-10%] size-96 rounded-full bg-[#ffe17c]/5 blur-3xl pointer-events-none" />
+        <div className="absolute -top-40 -left-40 size-96 rounded-full bg-[#D6A34A]/5 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-[-10%] right-[-10%] size-96 rounded-full bg-[#D6A34A]/5 blur-3xl pointer-events-none" />
         
         {/* Architectural mesh overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
         {/* Brand Header */}
         <div className="flex items-center gap-3 relative z-10">
-          <div className="grid size-10 place-items-center rounded-xl bg-[#ffe17c] text-[#171e19] shadow-lg">
+          <div className="grid size-10 place-items-center rounded-xl bg-[#D6A34A] text-[#111111] shadow-lg">
             <Home className="size-5" />
           </div>
           <div>
-            <h1 className="font-space text-lg font-bold uppercase tracking-tight text-white leading-tight">
-              Grihabandhu<span className="text-[#ffe17c]">.</span>
+            <h1 className="font-satoshi font-black text-lg uppercase tracking-tight text-white leading-tight">
+              Grihabandhu<span className="text-[#D6A34A]">.</span>
             </h1>
-            <p className="font-mono text-[8px] text-[#ffe17c] uppercase tracking-widest font-bold">
+            <p className="font-mono text-[8px] text-[#D6A34A] uppercase tracking-widest font-bold">
               CONSTRUCTION OPERATING SYSTEM
             </p>
           </div>
@@ -31,18 +31,18 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         {/* Dynamic Telemetry / Selling Points */}
         <div className="my-auto space-y-8 relative z-10 max-w-md">
           <div className="space-y-3">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffe17c] bg-[#ffe17c]/10 px-3 py-1 rounded-full border border-[#ffe17c]/15">
+            <span className="font-satoshi text-[10px] font-bold uppercase tracking-widest text-[#D6A34A] bg-[#D6A34A]/10 px-3 py-1 rounded-full border border-[#D6A34A]/15">
               Premium Builder Access
             </span>
-            <h2 className="text-[36px] font-bold tracking-tight font-space leading-tight text-white">
+            <h2 className="text-[36px] font-black tracking-tight leading-tight text-white">
               Watch your dream home build itself.
             </h2>
-            <p className="text-sm leading-relaxed text-white/50">
+            <p className="text-sm leading-relaxed text-white/50 font-medium">
               India's first completely transparent home construction ecosystem. Zero surprises, 100% engineering compliance.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-8 font-inter">
+          <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-8 font-satoshi">
             <div className="space-y-1">
               <h4 className="text-white text-xs font-bold uppercase tracking-wider">Live Sourcing</h4>
               <p className="text-[11px] text-white/40">Real-time camera access & drone audits 24x7</p>
@@ -70,7 +70,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Right Column: Dynamic Form Space */}
-      <div className="flex w-full flex-col justify-center px-6 py-12 lg:w-1/2 lg:px-12 xl:px-24">
+      <div className="flex w-full flex-col justify-center px-6 py-12 lg:w-1/2 lg:px-12 xl:px-24 bg-white">
         <div className="mx-auto w-full max-w-md">
           {children}
         </div>

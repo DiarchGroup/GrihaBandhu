@@ -86,20 +86,20 @@ export default function LoginPage() {
     <div className="space-y-8 font-satoshi">
       {/* Headings */}
       <div className="space-y-2">
-        <span className="font-mono text-[9px] font-bold text-[#ffe17c] bg-[#171e19] px-2 py-0.5 rounded uppercase tracking-widest">
+        <span className="font-mono text-[9px] font-bold text-[#D6A34A] bg-[#111111] px-2.5 py-1 rounded-full uppercase tracking-widest">
           Auth.Interface.Access
         </span>
-        <h2 className="text-[32px] font-bold tracking-tight font-space leading-tight text-[#171e19]">
+        <h2 className="text-[32px] font-black tracking-tight leading-tight text-[#111111]">
           Client Sign In
         </h2>
-        <p className="text-xs text-[#171e19]/60 font-inter font-normal">
+        <p className="text-xs text-[#757575] font-medium">
           Manage your home construction project dashboard
         </p>
       </div>
 
       {/* Error Alert */}
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/10 bg-red-500/5 p-4 text-xs font-medium text-red-500 font-inter">
+        <div className="flex items-center gap-2.5 rounded-xl border border-red-500/10 bg-red-500/5 p-4 text-xs font-semibold text-red-500">
           <ShieldAlert className="size-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -108,16 +108,16 @@ export default function LoginPage() {
       {/* Login Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#171e19]/50 block">
+          <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#757575] block">
             Email Address
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-[#171e19]/30" />
+            <Mail className="absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-[#111111]/30" />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#171e19]/10 bg-white pl-11 pr-4 py-3 text-sm transition-all focus:border-[#171e19] focus:outline-none placeholder:text-gray-300"
+              className="w-full rounded-xl border border-[#D9D9D9] bg-white pl-11 pr-4 py-3 text-sm transition-all focus:border-[#D6A34A] focus:outline-none placeholder:text-gray-300"
               placeholder="e.g. ranjan@example.com"
               disabled={loading}
               required
@@ -127,17 +127,17 @@ export default function LoginPage() {
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#171e19]/50 block">
+            <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#757575] block">
               Security Password
             </label>
           </div>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-[#171e19]/30" />
+            <Lock className="absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-[#111111]/30" />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-[#171e19]/10 bg-white pl-11 pr-4 py-3 text-sm transition-all focus:border-[#171e19] focus:outline-none placeholder:text-gray-300"
+              className="w-full rounded-xl border border-[#D9D9D9] bg-white pl-11 pr-4 py-3 text-sm transition-all focus:border-[#D6A34A] focus:outline-none placeholder:text-gray-300"
               placeholder="••••••••••••"
               disabled={loading}
               required
@@ -147,7 +147,7 @@ export default function LoginPage() {
 
         <Button
           type="submit"
-          className="w-full rounded-xl bg-[#171e19] text-[#ffffff] font-bold hover:bg-[#ffe17c] hover:text-[#171e19] transition-all py-3 flex items-center justify-center gap-2 text-sm shadow-md mt-6 cursor-pointer"
+          className="w-full rounded-xl bg-[#111111] hover:bg-[#2E2E2E] text-[#ffffff] font-bold transition-all py-3 flex items-center justify-center gap-2 text-sm shadow-md mt-6 cursor-pointer"
           style={{ color: "#ffffff", height: "48px" }}
           disabled={loading}
         >
@@ -158,31 +158,31 @@ export default function LoginPage() {
 
       {/* Divider */}
       <div className="relative flex py-2 items-center">
-        <div className="flex-grow border-t border-[#171e19]/5"></div>
-        <span className="flex-shrink mx-4 text-[9px] font-mono font-bold uppercase text-[#171e19]/30">
+        <div className="flex-grow border-t border-[#ECECEC]"></div>
+        <span className="flex-shrink mx-4 text-[9px] font-mono font-bold uppercase text-[#757575]">
           Demo Testing Sandbox
         </span>
-        <div className="flex-grow border-t border-[#171e19]/5"></div>
+        <div className="flex-grow border-t border-[#ECECEC]"></div>
       </div>
 
       {/* Demo Quick login button */}
       <button
         type="button"
         onClick={handleDemoLogin}
-        className="w-full rounded-xl border border-[#ffe17c] bg-[#ffe17c]/10 text-[#171e19] font-bold hover:bg-[#ffe17c] hover:text-[#171e19] transition-all py-3 flex items-center justify-center gap-2.5 text-xs shadow-sm cursor-pointer border-dashed"
+        className="w-full rounded-xl border border-[#D6A34A] bg-[#F5EBD8]/35 text-[#111111] font-bold hover:bg-[#F5EBD8] transition-all py-3 flex items-center justify-center gap-2.5 text-xs shadow-sm cursor-pointer border-dashed"
         style={{ height: "48px" }}
         disabled={loading}
       >
-        <Sparkles className="size-4.5 text-[#171e19]" />
+        <Sparkles className="size-4.5 text-[#D6A34A]" />
         <span>1-Click Demo Login (Ranjan Ojha)</span>
       </button>
 
       {/* Toggle to Signup */}
-      <div className="text-center font-inter text-xs text-[#171e19]/60">
+      <div className="text-center text-xs text-[#757575] font-semibold">
         <span>Don't have a project profile yet? </span>
         <Link
           href="/signup"
-          className="font-bold text-[#171e19] hover:underline"
+          className="font-bold text-[#111111] hover:underline"
         >
           Get Started ↗
         </Link>

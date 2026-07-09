@@ -1,34 +1,96 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  Check, 
-  X, 
-  Star, 
-  Camera, 
-  Code, 
-  User, 
-  Lock, 
-  Sparkles, 
-  ArrowRight, 
-  Layers, 
+import { useMutation } from "@tanstack/react-query";
+import {
+  Check,
+  X,
+  Star,
+  Camera,
+  User,
+  Lock,
+  Sparkles,
+  ArrowRight,
   CheckCircle,
-  Eye
+  Eye,
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  MessageSquare,
+  Send,
+  Shield,
+  Landmark,
+  BarChart3,
+  BadgeIndianRupee,
+  Truck
 } from "lucide-react";
 import Link from "next/link";
+
+const cities = [
+  { name: "Patna", status: "live", label: "Taken" },
+  { name: "Ranchi", status: "live", label: "Taken" },
+  { name: "Dhanbad", status: "live", label: "Taken" },
+  { name: "Lucknow", status: "new", label: "Activating" },
+  { name: "Bhopal", status: "new", label: "Activating" },
+  { name: "Varanasi", status: "open", label: "Available", desc: "Varanasi franchise: Market ₹18,000 Cr/yr · 0 organised competition · High PMAY demand · ₹50L+ revenue potential in Year 1" },
+  { name: "Agra", status: "open", label: "Available", desc: "Agra franchise: Market ₹14,000 Cr/yr · Heritage + industrial belt · Yamuna corridor growth" },
+  { name: "Raipur", status: "open", label: "Available", desc: "Raipur franchise: Market ₹12,000 Cr/yr · Mining belt urbanisation · Industrial worker housing demand" },
+  { name: "Prayagraj", status: "open", label: "Available", desc: "Prayagraj franchise: Market ₹16,000 Cr/yr · Smart city · High government employee base" },
+  { name: "Guwahati", status: "open", label: "Available", desc: "Guwahati franchise: Market ₹10,000 Cr/yr · Northeast hub · Zero organised competition" },
+  { name: "Jodhpur", status: "open", label: "Available", desc: "Jodhpur franchise: Market ₹12,000 Cr/yr · Premium Rajasthan market · NRI and tourism-linked demand" },
+  { name: "Bhubaneswar", status: "open", label: "Available", desc: "Bhubaneswar franchise: Market ₹14,000 Cr/yr · Smart city · IT hub growth" },
+];
 
 export default function MarketingPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [toastText, setToastText] = useState<string | null>(null);
 
-  // Stateful interactive mockup controls
-  const [activeTab, setActiveTab] = useState<"planner" | "monitor" | "escrow" | "directory">("planner");
-  const [mockLayoutGrid, setMockLayoutGrid] = useState("CENTER");
-  const [mockActiveCam, setMockActiveCam] = useState("CAMERA 1");
-  const [mockNightVision, setMockNightVision] = useState("AUTO");
-  const [mockAutoRelease, setMockAutoRelease] = useState(true);
-  const [mockPrimaryContact, setMockPrimaryContact] = useState("AMIT KUMAR");
+  // Forms state
+  const [contactData, setContactData] = useState({ name: "", phone: "", email: "", city: "", helpType: "Start a new home project", message: "" });
+  const [franchiseData, setFranchiseData] = useState({ name: "", phone: "", city: "" });
+
+  // Mutations
+  const contactMutation = useMutation({
+    mutationFn: async (payload: typeof contactData) => {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Failed to send message");
+      return res.json() as Promise<{ id: string }>;
+    },
+    onSuccess: ({ id }) => {
+      showToast(`Message sent! Reference ${id}. We'll respond within 4 hours.`);
+      setContactData({ name: "", phone: "", email: "", city: "", helpType: "Start a new home project", message: "" });
+    },
+    onError: () => showToast("Could not send your message. Please try again."),
+  });
+
+  const franchiseMutation = useMutation({
+    mutationFn: async (payload: typeof franchiseData) => {
+      const res = await fetch("/api/franchise/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Failed to submit franchise");
+      return res.json() as Promise<{ id: string }>;
+    },
+    onSuccess: ({ id }) => {
+      showToast(`Application submitted! ID: ${id}. We'll contact you in 24 hours.`);
+      setFranchiseData({ name: "", phone: "", city: "" });
+    },
+    onError: () => showToast("Could not submit application. Please try again."),
+  });
+
+  const showToast = (msg: string) => {
+    setToastText(msg);
+    setTimeout(() => setToastText(null), 3500);
+  };
 
   const handleWaitlistSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,1102 +100,1095 @@ export default function MarketingPage() {
     } else {
       setSubmitted(true);
       setErrorMsg("");
-      // Clear input after a short delay
+      showToast("Successfully joined waitlist!");
       setTimeout(() => {
         setEmail("");
       }, 2000);
     }
   };
 
-  const steps = [
-    {
-      num: "01",
-      title: "AI DESIGN STUDIO",
-      desc: "Configure your budget, plot dimensions, and spatial preferences. Our system instantly compiles architect-grade 2D layouts and Vastu-compliant structures."
-    },
-    {
-      num: "02",
-      title: "ESCROWED MILESTONES",
-      desc: "Lock construction capital in secure digital escrow. Funding is released automatically only when our field engineers verify physical site progress."
-    },
-    {
-      num: "03",
-      title: "STREAMED SITE DELIVERY",
-      desc: "Watch your dream home rise. Monitor raw material checks, soil testing logs, and daily progress via dual-camera HD live feeds."
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactData.name || !contactData.phone) {
+      showToast("Please enter your name and mobile number.");
+      return;
     }
-  ];
+    contactMutation.mutate(contactData);
+  };
+
+  const handleFranchiseSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!franchiseData.name || !franchiseData.phone || !franchiseData.city) {
+      showToast("Please complete all franchise fields.");
+      return;
+    }
+    franchiseMutation.mutate(franchiseData);
+  };
+
+  const handleCityClick = (city: typeof cities[0]) => {
+    if (city.status === "live") {
+      showToast(`${city.name} territory is already active.`);
+    } else if (city.status === "new") {
+      showToast(`${city.name} territory is activating.`);
+    } else {
+      showToast(city.desc || `${city.name} is available for franchise allocation.`);
+    }
+  };
+
+
 
   return (
-    <main className="bg-[#ffffff] text-[#171e19] overflow-x-hidden pt-20">
-      
-      {/* HERO SECTION WITH WAITLIST CAPTURE */}
-      <section id="hero" className="w-full min-h-[85vh] flex flex-col items-center justify-center text-center px-4 md:px-8 relative border-b border-[#171e19]/10 py-20 overflow-hidden">
-        
-        {/* Hero Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center pointer-events-none brightness-[0.98]"
-          style={{ backgroundImage: "url('/images/villa_render.png')" }}
-        />
-        
-        {/* Modern premium glassmorphism overlay for text readability */}
-        <div className="absolute inset-0 bg-white/85 backdrop-blur-[2.5px] pointer-events-none" />
+    <main className="bg-[#ffffff] text-[#111111] overflow-x-hidden pt-[96px] font-satoshi">
+      {/* TOAST SYSTEM */}
+      {toastText && (
+        <div className="fixed top-24 right-5 z-[9999] flex max-w-[320px] items-center gap-2.5 bg-[#111111] text-white px-5 py-4 rounded-xl border border-[#E0E0E0] shadow-2xl animate-fadeIn">
+          <Check className="size-4 shrink-0 text-[#111111]" />
+          <span className="text-xs font-bold uppercase tracking-wider">{toastText}</span>
+        </div>
+      )}
 
-        {/* Graph Paper Background Style */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#171e1906_1px,transparent_1px),linear-gradient(to_bottom,#171e1906_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
-        
-        <div className="w-full max-w-4xl flex flex-col items-center z-10">
-          <span className="font-satoshi text-xs font-bold text-[#ffe17c] bg-[#171e19] px-3.5 py-1 rounded-full uppercase tracking-widest mb-6 animate-pulse">
-            THE NEW SYSTEM IS READY
-          </span>
+      {/* HERO SECTION */}
+      <section id="hero" className="w-full bg-[#ffffff] relative pt-12 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-20 min-h-[640px] flex items-center" style={{ background: "radial-gradient(circle at 30% 30%, #ffffff 0%, #fafafa 100%)" }}>
+        <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          <h1 className="font-anton text-6xl md:text-8xl uppercase tracking-tight text-[#171e19] leading-none mb-6">
-            BUILD YOUR HOME.<br/>
-            WITHOUT THE ANARCHY.
-          </h1>
-          
-          <p className="font-satoshi text-base md:text-xl text-[#171e19]/80 max-w-2xl mb-10 font-medium">
-            AI designs, secure milestone escrows, and direct site camera feeds. Grihabandhu unifies your entire construction journey into a single premium interface.
-          </p>
+          <div className="lg:col-span-6 flex flex-col items-start text-left z-10 animate-fadeIn">
+            <h1 className="font-satoshi font-black text-5xl md:text-6xl lg:text-[72px] tracking-[-0.04em] text-[#111111] leading-[0.98] mb-6 uppercase">
+              BUILD YOUR HOME.<br />
+              <span className="text-[#111111]/45 block mt-2">WITHOUT THE CHAOS.</span>
+            </h1>
 
-          {/* Waitlist Box */}
-          <div className="w-full max-w-md bg-white border-2 border-[#171e19] p-6 shadow-[4px_4px_0px_#171e19] hover:shadow-[6px_6px_0px_#171e19] transition-all rounded-xl">
-            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-3">
-              <input 
-                type="email" 
-                placeholder="Enter your email address" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow border-2 border-[#171e19] px-4 py-3 rounded-lg font-satoshi text-sm focus:outline-none focus:bg-[#ffe17c]/5 font-semibold placeholder:text-[#171e19]/30"
-              />
-              <button 
-                type="submit" 
-                className="bg-[#ffe17c] text-[#171e19] font-anton border-2 border-[#171e19] px-6 py-3 rounded-lg uppercase tracking-wider text-sm hover:bg-[#171e19] hover:text-white transition-colors duration-200 cursor-pointer"
+            <p className="text-base md:text-lg text-[#555555] max-w-[550px] leading-[1.7] mb-12 font-normal">
+              Design, manage and monitor your construction project with AI-powered planning, secure milestone payments, and live site updates — all from one intelligent platform.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 w-full max-w-[500px]">
+              <Link
+                href="/dashboard"
+                className="group relative flex items-center justify-between bg-[#111111] hover:bg-[#1C1C1C] text-white border border-[#2A2A2A] hover:border-white h-[60px] px-8 py-3.5 rounded-full text-[16px] font-bold uppercase tracking-[0.02em] shadow-[0_10px_30px_rgba(0,0,0,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.22)] hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.97] active:duration-150 transition-all duration-300 ease-out w-full sm:w-[320px] select-none overflow-hidden shrink-0"
               >
-                JOIN WAITLIST
-              </button>
-            </form>
-            
-            {/* Interactive Feedback */}
-            {submitted && (
-              <p className="font-anton text-sm uppercase text-[#171e19] mt-4 tracking-wider bg-[#ffe17c]/20 py-2 px-4 rounded border border-[#ffe17c]">
-                ✔ YOU'RE ON THE LIST. PREPARE FOR SEAMLESS CONSTRUCTION.
-              </p>
-            )}
-            {errorMsg && (
-              <p className="font-satoshi text-sm font-semibold text-red-600 mt-4">
-                ⚠ {errorMsg}
-              </p>
-            )}
-          </div>
-
-          {/* Abstract UI Mockup */}
-          <div className="w-full max-w-5xl mt-16 border border-[#171e19]/10 rounded-xl overflow-hidden bg-white shadow-2xl card-transition hover:translate-y-[-4px] text-left">
-            
-            {/* Browser Header Bar */}
-            <div className="bg-[#f8f9fa] border-b border-[#171e19]/10 px-6 py-4 flex items-center justify-between">
-              <div className="flex gap-2">
-                <span className="size-3.5 rounded-full bg-[#ff5f56]" />
-                <span className="size-3.5 rounded-full bg-[#ffbd2e]" />
-                <span className="size-3.5 rounded-full bg-[#27c93f]" />
-              </div>
-              <div className="font-satoshi text-xs font-bold uppercase tracking-wider text-[#171e19]/40 select-none">
-                grihabandhu-core-planner-v1.4.2
-              </div>
-              <div className="w-10 h-3.5" />
+                {/* Shine Sweep Effect */}
+                <div className="absolute inset-0 z-0 w-[40%] h-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent -skew-x-12 -translate-x-full transition-transform duration-[700ms] ease-out group-hover:translate-x-[400%] pointer-events-none" />
+                
+                <span className="relative z-20 text-white">Explore Dashboard</span>
+                
+                <span className="flex size-9 items-center justify-center rounded-full bg-white/10 group-hover:bg-white text-white group-hover:text-[#111111] group-hover:rotate-6 transition-all duration-300 ease-out shrink-0 relative z-10">
+                  <ArrowRight className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
+                </span>
+              </Link>
             </div>
 
-            {/* Browser Body Workspace Grid */}
-            <div className="grid grid-cols-12 h-[450px]">
-              
-              {/* Sidebar */}
-              <div className="col-span-3 bg-[#f8f9fa] border-r border-[#171e19]/10 p-4 hidden md:flex flex-col gap-3 font-satoshi text-xs font-semibold text-[#171e19]/80">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("planner")}
-                  className={`w-full text-left px-3 py-2 flex items-center gap-2 rounded transition-colors cursor-pointer ${
-                    activeTab === "planner" ? "bg-[#ffe17c]/20 border border-[#ffe17c] text-[#171e19]" : "hover:bg-[#171e19]/5 border border-transparent text-[#171e19]/60"
-                  }`}
-                >
-                  <Layers className="size-4" /> AI Planner
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("monitor")}
-                  className={`w-full text-left px-3 py-2 flex items-center gap-2 rounded transition-colors cursor-pointer ${
-                    activeTab === "monitor" ? "bg-[#ffe17c]/20 border border-[#ffe17c] text-[#171e19]" : "hover:bg-[#171e19]/5 border border-transparent text-[#171e19]/60"
-                  }`}
-                >
-                  <Camera className="size-4" /> Live Site Monitor
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("escrow")}
-                  className={`w-full text-left px-3 py-2 flex items-center gap-2 rounded transition-colors cursor-pointer ${
-                    activeTab === "escrow" ? "bg-[#ffe17c]/20 border border-[#ffe17c] text-[#171e19]" : "hover:bg-[#171e19]/5 border border-transparent text-[#171e19]/60"
-                  }`}
-                >
-                  <Code className="size-4" /> Escrow Contracts
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("directory")}
-                  className={`w-full text-left px-3 py-2 flex items-center gap-2 rounded transition-colors cursor-pointer ${
-                    activeTab === "directory" ? "bg-[#ffe17c]/20 border border-[#ffe17c] text-[#171e19]" : "hover:bg-[#171e19]/5 border border-transparent text-[#171e19]/60"
-                  }`}
-                >
-                  <User className="size-4" /> Team Directory
-                </button>
-                
-                <div className="mt-auto border-t border-[#171e19]/10 pt-4">
-                  <div className="text-[10px] text-[#171e19]/40 uppercase tracking-wider mb-2">SYSTEM CLOUD STATE</div>
-                  <div className="flex items-center gap-1.5 text-emerald-600 font-mono text-[10px]">
-                    <span className="size-2 bg-emerald-500 rounded-full animate-pulse" />
-                    SECURE_STREAM_CONNECTED
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 mt-12 w-full max-w-[500px] border-t border-[#EAEAEA] pt-8">
+              {[
+                { icon: Sparkles, text: "AI-Powered Planning" },
+                { icon: Lock, text: "Secure Escrow Payments" },
+                { icon: Eye, text: "Live Site Monitoring" },
+                { icon: CheckCircle, text: "Verified Contractors" }
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.text} className="flex items-center gap-3">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#EBEBEB] text-[#111111] shrink-0">
+                      <Check className="size-3" />
+                    </span>
+                    <Icon className="size-4 text-[#5F6368] shrink-0" />
+                    <span className="text-[13px] font-medium text-[#5F6368] font-sans">{item.text}</span>
                   </div>
-                </div>
-              </div>
+                );
+              })}
+            </div>
+          </div>
 
-              {/* Main Canvas Area */}
-              <div className="col-span-12 md:col-span-6 bg-[#f1f3f5] p-8 flex items-center justify-center relative overflow-hidden">
-                {/* Canvas grid helper */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#b7c6c215_1px,transparent_1px),linear-gradient(to_bottom,#b7c6c215_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
-                
-                {activeTab === "planner" && (
-                  <>
-                    {/* Centered Software Card */}
-                    <div className={`bg-white p-6 rounded-lg shadow-xl border border-[#171e19]/5 max-w-sm w-full relative z-10 transition-all duration-300 transform scale-100 flex flex-col ${
-                      mockLayoutGrid === "LEFT" ? "mr-auto" : mockLayoutGrid === "RIGHT" ? "ml-auto" : "mx-auto"
-                    }`}>
-                      <div className="flex justify-between items-start mb-4">
-                        <span className="font-anton text-xs tracking-wider bg-[#ffe17c] text-[#171e19] px-2 py-0.5 rounded">
-                          PATNA_VILLA
-                        </span>
-                        <span className="text-[10px] font-mono text-[#171e19]/40">GRB-9021-V</span>
-                      </div>
-                      
-                      <div className="h-6 w-3/4 bg-[#171e19] rounded mb-3" />
-                      <div className="h-4 w-1/2 bg-[#ffe17c]/50 rounded mb-4" />
-                      
-                      <div className="space-y-2 mt-6">
-                        <div className="flex justify-between text-xs font-semibold">
-                          <span>Soil Testing</span>
-                          <span className="text-emerald-600">PASSED</span>
-                        </div>
-                        <div className="h-2 w-full bg-[#f1f3f5] rounded-full overflow-hidden">
-                          <div className="h-full w-full bg-emerald-500" />
-                        </div>
-
-                        <div className="flex justify-between text-xs font-semibold mt-3">
-                          <span>Foundation Plinth</span>
-                          <span className="text-[#ffe17c] font-bold">IN_PROGRESS</span>
-                        </div>
-                        <div className="h-2 w-full bg-[#f1f3f5] rounded-full overflow-hidden">
-                          <div className="h-full w-[45%] bg-[#171e19]" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Floating cursor icon with label */}
-                    <div className="absolute top-[35%] left-[55%] flex items-center gap-2 pointer-events-none select-none z-20 animate-bounce">
-                      <svg className="size-6 text-[#171e19] fill-[#171e19]" viewBox="0 0 24 24">
-                        <path d="M4 2v18l5-5h8l-13-13z" />
-                      </svg>
-                      <span className="bg-[#171e19] text-white text-[10px] font-bold px-2 py-1 rounded shadow-md font-satoshi uppercase tracking-wider">
-                        RANJAN_O (PM)
-                      </span>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "monitor" && (
-                  <>
-                    {/* Live Stream Viewfinder Mockup */}
-                    <div className="bg-[#101311] border-2 border-[#ffe17c] rounded-lg shadow-xl max-w-sm w-full h-[300px] relative z-10 flex flex-col justify-between p-4 overflow-hidden text-white font-mono">
-                      {/* Grid lines inside monitor */}
-                      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0c_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0c_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-                      
-                      {/* Viewfinder corners */}
-                      <div className="absolute top-2 left-2 w-3 h-3 border-l-2 border-t-2 border-[#ffe17c]" />
-                      <div className="absolute top-2 right-2 w-3 h-3 border-r-2 border-t-2 border-[#ffe17c]" />
-                      <div className="absolute bottom-2 left-2 w-3 h-3 border-l-2 border-b-2 border-[#ffe17c]" />
-                      <div className="absolute bottom-2 right-2 w-3 h-3 border-r-2 border-b-2 border-[#ffe17c]" />
-
-                      {/* Header row */}
-                      <div className="flex justify-between items-center relative z-20">
-                        <div className="flex items-center gap-1.5 text-xs text-red-500 font-bold">
-                          <span className="size-2 bg-red-600 rounded-full animate-ping" />
-                          <span>REC</span>
-                        </div>
-                        <span className="text-[9px] bg-white/10 px-2 py-0.5 rounded text-[#ffe17c] font-bold uppercase tracking-wider">
-                          {mockActiveCam}
-                        </span>
-                      </div>
-
-                      {/* Center Crosshair */}
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-8 flex items-center justify-center pointer-events-none z-10">
-                        <div className="w-4 h-0.5 bg-[#ffe17c]/50" />
-                        <div className="h-4 w-0.5 bg-[#ffe17c]/50 absolute" />
-                        <div className="size-2 rounded-full border border-[#ffe17c]/50 absolute" />
-                      </div>
-
-                      {/* Schematic building overlay */}
-                      <div className="w-2/3 h-1/2 border border-dashed border-[#ffe17c]/20 absolute top-1/4 left-[16.6%] flex flex-col justify-end p-2 z-0 mx-auto opacity-70">
-                        <div className="h-6 w-full border-t border-[#ffe17c]/30 flex justify-around">
-                          <div className="w-3 h-4 border-l border-r border-[#ffe17c]/20" />
-                          <div className="w-3 h-4 border-l border-r border-[#ffe17c]/20" />
-                        </div>
-                        <div className="text-[7px] text-center text-[#ffe17c]/40 font-mono">FACADE SCHEMATIC // OVERLAY</div>
-                      </div>
-
-                      {/* Footer Row */}
-                      <div className="flex justify-between items-end relative z-20 text-[8px] tracking-wider text-white/60">
-                        <div className="flex flex-col">
-                          <span>1080P // 30 FPS</span>
-                          <span className="text-[#ffe17c] font-bold">NIGHT_VISION: {mockNightVision}</span>
-                        </div>
-                        <div className="text-right">
-                          <span>2 VIEWERS</span>
-                          <br />
-                          <span>02-JUL-26</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Floating cursor */}
-                    <div className="absolute top-[28%] left-[24%] flex items-center gap-2 pointer-events-none select-none z-20 animate-bounce">
-                      <svg className="size-6 text-white fill-white" viewBox="0 0 24 24">
-                        <path d="M4 2v18l5-5h8l-13-13z" />
-                      </svg>
-                      <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md font-satoshi uppercase tracking-wider">
-                        SURESH_R (ENG)
-                      </span>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "escrow" && (
-                  <>
-                    {/* Escrow Contract Card */}
-                    <div className="bg-white p-6 rounded-lg shadow-xl border border-[#171e19]/5 max-w-sm w-full relative z-10">
-                      <div className="flex justify-between items-start mb-4">
-                        <span className="font-anton text-xs tracking-wider bg-[#171e19] text-white px-2 py-0.5 rounded">
-                          ESCROW_WALLET
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[8px] bg-emerald-500/10 text-emerald-600 px-1.5 py-0.5 rounded font-bold">
-                          <Lock className="size-2" /> SECURED
-                        </span>
-                      </div>
-
-                      <div className="text-center bg-[#f8f9fa] py-3 rounded border border-[#171e19]/5 mb-4">
-                        <div className="text-[9px] text-[#171e19]/50 font-bold uppercase">Total Project Escrow Balance</div>
-                        <div className="font-anton text-2xl text-[#171e19] mt-0.5">₹1,20,00,000</div>
-                      </div>
-
-                      <div className="space-y-2.5 font-satoshi">
-                        <div className="flex items-center justify-between text-[10px] border-b border-[#f1f3f5] pb-1.5">
-                          <span className="font-bold text-[#171e19]">1. Booking Amount</span>
-                          <span className="font-semibold text-emerald-600 bg-emerald-100/60 px-1.5 py-0.5 rounded">Released (₹5L)</span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10px] border-b border-[#f1f3f5] pb-1.5">
-                          <span className="font-bold text-[#171e19]">2. Foundation Plinth</span>
-                          <span className="font-semibold text-amber-600 bg-amber-100/60 px-1.5 py-0.5 rounded flex items-center gap-1">
-                            <Lock className="size-2.5" /> Funded (₹12L)
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10px]">
-                          <span className="font-bold text-[#171e19]/40">3. GF Slab Casting</span>
-                          <span className="font-semibold text-[#171e19]/30 bg-[#f1f3f5] px-1.5 py-0.5 rounded">Pending</span>
-                        </div>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-[#171e19]/10 flex justify-between items-center text-[8px]">
-                        <span className="text-[#171e19]/50 font-bold uppercase">Milestone Auto-Release</span>
-                        <span className={`px-2 py-0.5 rounded font-bold ${
-                          mockAutoRelease ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
-                        }`}>
-                          {mockAutoRelease ? "ENABLED" : "DISABLED"}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Floating cursor */}
-                    <div className="absolute bottom-[28%] left-[62%] flex items-center gap-2 pointer-events-none select-none z-20 animate-bounce">
-                      <svg className="size-6 text-[#171e19] fill-[#171e19]" viewBox="0 0 24 24">
-                        <path d="M4 2v18l5-5h8l-13-13z" />
-                      </svg>
-                      <span className="bg-[#ffe17c] text-[#171e19] text-[10px] font-bold px-2 py-1 rounded shadow-md border border-[#171e19] font-satoshi uppercase tracking-wider">
-                        AMIT_K (PM)
-                      </span>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "directory" && (
-                  <>
-                    {/* Team Directory Card */}
-                    <div className="bg-white p-5 rounded-lg shadow-xl border border-[#171e19]/5 max-w-sm w-full relative z-10">
-                      <div className="flex justify-between items-center mb-4 border-b border-[#171e19]/10 pb-2">
-                        <span className="font-anton text-xs tracking-wider text-[#171e19]">
-                          PROJECT_TEAM
-                        </span>
-                        <span className="text-[9px] font-mono font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded uppercase">
-                          4 Members Active
-                        </span>
-                      </div>
-
-                      <div className="space-y-3 font-satoshi">
-                        {[
-                          { initials: "RO", name: "Ranjan Ojha", role: "Client / Owner", status: "ONLINE", color: "emerald", key: "RANJAN" },
-                          { initials: "AK", name: "Amit Kumar", role: "Project Manager", status: "ON SITE", color: "amber", key: "AMIT KUMAR" },
-                          { initials: "SR", name: "Suresh Rao", role: "Site Engineer", status: "ON SITE", color: "amber", key: "SURESH RAO" },
-                          { initials: "PM", name: "Priya Mehta", role: "Lead Architect", status: "ONLINE", color: "emerald", key: "PRIYA MEHTA" }
-                        ].map((member) => (
-                          <div 
-                            key={member.name} 
-                            className={`flex items-center gap-3 p-1.5 rounded transition-colors ${
-                              mockPrimaryContact === member.key ? "bg-[#ffe17c]/20 border border-[#ffe17c]/40" : "border border-transparent"
-                            }`}
-                          >
-                            <span className="grid size-7 place-items-center rounded bg-[#ffe17c] text-xs font-bold text-[#171e19]">
-                              {member.initials}
-                            </span>
-                            <div className="flex-1 min-w-0">
-                              <div className="text-[11px] font-bold text-[#171e19] truncate">{member.name}</div>
-                              <div className="text-[8px] text-[#171e19]/50 uppercase font-semibold">{member.role}</div>
-                            </div>
-                            <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded ${
-                              member.color === "emerald" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
-                            }`}>
-                              {member.status}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Floating cursor */}
-                    <div className="absolute top-[48%] left-[70%] flex items-center gap-2 pointer-events-none select-none z-20 animate-bounce">
-                      <svg className="size-6 text-[#171e19] fill-[#171e19]" viewBox="0 0 24 24">
-                        <path d="M4 2v18l5-5h8l-13-13z" />
-                      </svg>
-                      <span className="bg-[#171e19] text-white text-[10px] font-bold px-2 py-1 rounded shadow-md font-satoshi uppercase tracking-wider">
-                        PRIYA_M (ARCH)
-                      </span>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Properties Panel */}
-              <div className="col-span-3 bg-[#f8f9fa] border-l border-[#171e19]/10 p-6 hidden md:flex flex-col gap-6 font-satoshi">
-                
-                {activeTab === "planner" && (
-                  <>
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Display Font</label>
-                      <div className="font-anton text-xl border border-[#171e19]/10 bg-white p-2.5 rounded uppercase tracking-wider select-none">
-                        Anton Display
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Layout Grid</label>
-                      <div className="flex gap-1.5">
-                        {["LEFT", "CENTER", "RIGHT"].map((align) => (
-                          <button 
-                            key={align} 
-                            type="button"
-                            onClick={() => setMockLayoutGrid(align)}
-                            className={`flex-1 border text-[9px] font-bold py-1.5 rounded transition-colors cursor-pointer ${
-                              align === mockLayoutGrid ? "bg-[#171e19] text-white border-[#171e19]" : "border-[#171e19]/10 bg-white hover:bg-[#171e19]/5 text-[#171e19]"
-                            }`}
-                          >
-                            {align}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Accent Hex Color</label>
-                      <div className="flex items-center gap-3">
-                        <span className="size-8 rounded border border-[#171e19]/15 bg-[#ffe17c] shrink-0" />
-                        <span className="font-mono text-sm font-bold text-[#171e19]/80">#FFE17C</span>
-                      </div>
-                    </div>
-
-                    <div className="mt-auto border-t border-[#171e19]/10 pt-4 text-center">
-                      <Link 
-                        href="/dashboard" 
-                        className="inline-flex items-center gap-1.5 font-anton text-xs bg-[#ffe17c] text-[#171e19] border border-[#171e19] py-2.5 px-4 rounded-md w-full justify-center hover:bg-[#171e19] hover:text-white transition-colors"
-                      >
-                        DEPLOY SYSTEM <ArrowRight className="size-3.5" />
-                      </Link>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "monitor" && (
-                  <>
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Selected Camera</label>
-                      <div className="flex flex-col gap-1.5">
-                        {["CAMERA 1", "CAMERA 2", "CAMERA 3"].map((cam) => (
-                          <button 
-                            key={cam} 
-                            type="button"
-                            onClick={() => setMockActiveCam(cam)}
-                            className={`border text-[9px] font-bold py-2 rounded transition-colors text-left px-3 cursor-pointer ${
-                              cam === mockActiveCam ? "bg-[#171e19] text-white border-[#171e19]" : "border-[#171e19]/10 bg-white hover:bg-[#171e19]/5 text-[#171e19]"
-                            }`}
-                          >
-                            {cam}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Night Vision Mode</label>
-                      <div className="flex gap-1">
-                        {["AUTO", "ON", "OFF"].map((nv) => (
-                          <button 
-                            key={nv} 
-                            type="button"
-                            onClick={() => setMockNightVision(nv)}
-                            className={`flex-1 border text-[9px] font-bold py-1.5 rounded transition-colors cursor-pointer ${
-                              nv === mockNightVision ? "bg-[#171e19] text-white border-[#171e19]" : "border-[#171e19]/10 bg-white hover:bg-[#171e19]/5 text-[#171e19]"
-                            }`}
-                          >
-                            {nv}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-auto border-t border-[#171e19]/10 pt-4 text-center">
-                      <Link 
-                        href="/live-monitor" 
-                        className="inline-flex items-center gap-1.5 font-anton text-xs bg-[#ffe17c] text-[#171e19] border border-[#171e19] py-2.5 px-4 rounded-md w-full justify-center hover:bg-[#171e19] hover:text-white transition-colors"
-                      >
-                        OPEN FULL SCREEN HD <ArrowRight className="size-3.5" />
-                      </Link>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "escrow" && (
-                  <>
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Escrow Wallet Agent</label>
-                      <div className="font-anton text-base border border-[#171e19]/10 bg-white p-2.5 rounded uppercase tracking-wider select-none">
-                        ICICI Bank Corp
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Milestone Auto-Release</label>
-                      <div className="flex gap-1.5">
-                        {[
-                          { label: "ENABLED", value: true },
-                          { label: "DISABLED", value: false }
-                        ].map((item) => (
-                          <button 
-                            key={item.label} 
-                            type="button"
-                            onClick={() => setMockAutoRelease(item.value)}
-                            className={`flex-1 border text-[9px] font-bold py-2 rounded transition-colors cursor-pointer ${
-                              item.value === mockAutoRelease ? "bg-emerald-600 text-white border-emerald-600 font-bold" : "border-[#171e19]/10 bg-white hover:bg-[#171e19]/5 text-[#171e19]"
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">RERA Compliance Key</label>
-                      <div className="font-mono text-[9px] text-[#171e19]/60 bg-white border border-[#171e19]/10 p-2 rounded truncate">
-                        GRB-BIHAR-2026-REG-9021
-                      </div>
-                    </div>
-
-                    <div className="mt-auto border-t border-[#171e19]/10 pt-4 text-center">
-                      <Link 
-                        href="/payments" 
-                        className="inline-flex items-center gap-1.5 font-anton text-xs bg-[#ffe17c] text-[#171e19] border border-[#171e19] py-2.5 px-4 rounded-md w-full justify-center hover:bg-[#171e19] hover:text-white transition-colors"
-                      >
-                        MANAGE PROJECT CAPITAL <ArrowRight className="size-3.5" />
-                      </Link>
-                    </div>
-                  </>
-                )}
-
-                {activeTab === "directory" && (
-                  <>
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Primary Contact</label>
-                      <div className="flex flex-col gap-1.5">
-                        {["AMIT KUMAR", "SURESH RAO", "PRIYA MEHTA"].map((contact) => (
-                          <button 
-                            key={contact} 
-                            type="button"
-                            onClick={() => setMockPrimaryContact(contact)}
-                            className={`border text-[9px] font-bold py-2 rounded transition-colors text-left px-3 cursor-pointer ${
-                              contact === mockPrimaryContact ? "bg-[#171e19] text-white border-[#171e19]" : "border-[#171e19]/10 bg-white hover:bg-[#171e19]/5 text-[#171e19]"
-                            }`}
-                          >
-                            {contact} (PM/ENG/ARCH)
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#171e19]/40 uppercase tracking-widest mb-2">Directory Scope</label>
-                      <div className="text-[10px] font-semibold text-[#171e19]/60 select-none leading-relaxed">
-                        All project contractors, safety leads, and legal consults are verified on dashboard.
-                      </div>
-                    </div>
-
-                    <div className="mt-auto border-t border-[#171e19]/10 pt-4 text-center">
-                      <Link 
-                        href="/dashboard" 
-                        className="inline-flex items-center gap-1.5 font-anton text-xs bg-[#ffe17c] text-[#171e19] border border-[#171e19] py-2.5 px-4 rounded-md w-full justify-center hover:bg-[#171e19] hover:text-white transition-colors"
-                      >
-                        DIAL TEAM DIRECTORY <ArrowRight className="size-3.5" />
-                      </Link>
-                    </div>
-                  </>
-                )}
-
-              </div>
+          <div className="lg:col-span-6 relative w-full z-10 flex flex-col items-center justify-center">
+            <div className="lg:hidden relative w-full h-[320px] sm:h-[440px] overflow-hidden rounded-[24px] border border-[#EAEAEA] shadow-lg bg-[#FFFFFF] mt-8">
+              <img
+                src="/images/villa_render.png"
+                alt="Modern luxury villa render"
+                className="w-full h-full object-cover select-none pointer-events-none"
+              />
             </div>
           </div>
 
         </div>
+
+        <div className="absolute right-0 top-[-96px] bottom-0 w-1/2 hidden lg:block z-0 overflow-hidden select-none pointer-events-none animate-fadeIn">
+          <img
+            src="/images/villa_render.png"
+            alt="Modern luxury villa background"
+            className="w-full h-full object-cover select-none pointer-events-none"
+          />
+          <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-white via-white/50 to-transparent pointer-events-none" />
+        </div>
       </section>
 
-      {/* PROBLEM-SOLUTION CONTRAST SECTION */}
-      <section id="contrast" className="w-full flex flex-col lg:flex-row border-b border-[#171e19]/10">
-        
-        {/* The Old Way (Problem) */}
-        <div className="flex-1 bg-[#171e19] text-[#b7c6c2] py-12 px-6 md:px-12 flex flex-col items-start justify-start">
-          <span className="font-anton text-sm tracking-widest text-[#ffe17c] bg-[#ffe17c]/10 px-2.5 py-0.5 mb-4">
-            THE ANARCHY
-          </span>
-          <h2 className="font-anton text-3xl md:text-5xl uppercase text-white leading-none mb-6">
-            THE OLD WAY.
-          </h2>
-          
-          <ul className="space-y-5 w-full max-w-lg font-satoshi">
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-red-500 rounded-full shrink-0 mt-0.5">
-                <X className="size-3.5 text-red-500" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">Hidden Vendor Kickbacks</h4>
-                <p className="text-xs text-[#b7c6c2]/75 mt-0.5 leading-relaxed">
-                  Contractors markup structural materials by 15-25% without passing wholesale rates directly to you.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <img src="/images/cement_bag.png" alt="Cement bag markup" className="size-10 object-cover rounded border border-white/10 shrink-0 brightness-[0.8] saturate-[0.8]" />
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-red-400 font-bold tracking-wider">CONTRACTOR PRICE</span>
-                    <div className="font-mono text-xs text-red-400 font-bold mt-0.5 line-through">₹450 / bag</div>
-                    <span className="text-[7.5px] text-white/50 block">Includes 25% contractor middleman markup</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-red-500 rounded-full shrink-0 mt-0.5">
-                <X className="size-3.5 text-red-500" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">Ghost Milestones & Lies</h4>
-                <p className="text-xs text-[#b7c6c2]/75 mt-0.5 leading-relaxed">
-                  Demands for payment based on "estimated completion" without physical confirmation or engineering audits.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <img src="/images/floor_plan.png" alt="Ghost milestones" className="size-10 object-cover rounded border border-white/10 shrink-0 brightness-[0.7] contrast-[1.2]" />
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-red-400 font-bold tracking-wider">UNVERIFIED MILESTONE</span>
-                    <div className="font-mono text-[10px] text-red-400 font-bold mt-0.5">❌ Foundation Plinth Certified</div>
-                    <span className="text-[7.5px] text-white/50 block font-medium">No physical evidence or engineering audit upload</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-red-500 rounded-full shrink-0 mt-0.5">
-                <X className="size-3.5 text-red-500" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">Zero Real-Time Visibility</h4>
-                <p className="text-xs text-[#b7c6c2]/75 mt-0.5 leading-relaxed">
-                  No camera tracking, forcing you to travel in traffic to verify if labor is active or brickwork is completed.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <div className="size-10 rounded border border-white/10 bg-black/40 flex items-center justify-center shrink-0 text-white/40 font-mono text-[7px] tracking-wider relative overflow-hidden">
-                    SIGNAL LOST
-                    <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.1),rgba(0,0,0,0.1)_1px,transparent_1px,transparent_2px)] pointer-events-none" />
-                  </div>
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-red-400 font-bold tracking-wider">MONITORING SYSTEM</span>
-                    <div className="font-mono text-[10px] text-white/70 font-bold mt-0.5">No Site Camera Tracking</div>
-                    <span className="text-[7.5px] text-white/50 block">Client must travel to site in traffic to inspect progress</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ul>
+      {/* FEATURES GRID */}
+      <section id="features" className="w-full relative z-10 bg-[#F8F8F6] border-b border-[#E5E7EB] pt-44 pb-44 overflow-hidden">
+        {/* Faded background typography behind the header */}
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 font-satoshi font-black text-[180px] md:text-[240px] text-[#111111]/[0.02] tracking-normal select-none pointer-events-none uppercase leading-none z-0 text-center w-full">
+          SYSTEM
         </div>
 
-        {/* The Flux Way (Solution) */}
-        <div className="flex-1 bg-[#272727] text-white py-12 px-6 md:px-12 flex flex-col items-start justify-start border-t-8 lg:border-t-0 lg:border-l-8 border-[#ffe17c] relative">
-          <span className="font-anton text-sm tracking-widest text-[#ffe17c] bg-[#ffe17c]/10 px-2.5 py-0.5 mb-4">
-            THE PROTOCOL
-          </span>
-          <h2 className="font-anton text-3xl md:text-5xl uppercase text-[#ffe17c] leading-none mb-6">
-            THE FLUX WAY.
-          </h2>
+        {/* Blueprint grid overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ECECEC_1px,transparent_1px),linear-gradient(to_bottom,#ECECEC_1px,transparent_1px)] bg-[size:48px_48px] opacity-[0.03] pointer-events-none z-0" />
 
-          <ul className="space-y-5 w-full max-w-lg font-satoshi">
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-[#ffe17c] rounded-full shrink-0 mt-0.5">
-                <Check className="size-3.5" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">Direct Material Auditing</h4>
-                <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                  Raw steel, aggregate, and cement are cataloged and passed at direct factory wholesale rates with zero markup.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <img src="/images/cement_bag.png" alt="Direct wholesale" className="size-10 object-cover rounded border border-white/10 shrink-0" style={{ filter: "saturate(1.4) contrast(1.1) hue-rotate(85deg)" }} />
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-teal-400 font-bold tracking-wider">FACTORY DIRECT</span>
-                    <div className="font-mono text-xs text-teal-400 font-bold mt-0.5">₹310 / bag</div>
-                    <span className="text-[7.5px] text-white/50 block">Passed directly to you at wholesale cost with zero markups</span>
-                  </div>
-                </div>
-              </div>
-            </li>
+        {/* Radial light gradients */}
+        <div className="absolute top-1/3 right-[5%] w-[450px] h-[450px] rounded-full bg-[#111111]/[0.01] blur-[150px] pointer-events-none z-0" />
+        <div className="absolute bottom-10 left-[5%] w-[450px] h-[450px] rounded-full bg-[#111111]/[0.01] blur-[150px] pointer-events-none z-0" />
 
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-[#ffe17c] rounded-full shrink-0 mt-0.5">
-                <Check className="size-3.5" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">Escrow Locked Milestones</h4>
-                <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                  Your funds are secured digitally. Payment triggers automatically only when field engineers verify progress logs.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <img src="/images/floor_plan_3d.png" alt="Escrow locked" className="size-10 object-cover rounded border border-white/10 shrink-0" />
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-teal-400 font-bold tracking-wider">ESCROW SECURED</span>
-                    <div className="font-mono text-[10px] text-teal-400 font-bold mt-0.5">🔒 ₹12,00,000 Plinth Funded</div>
-                    <span className="text-[7.5px] text-white/50 block font-medium">Funds released auto-trigger on engineer certification log</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li className="flex items-start gap-3">
-              <span className="grid size-6 place-items-center bg-[#ffe17c]/10 text-[#ffe17c] rounded-full shrink-0 mt-0.5">
-                <Check className="size-3.5" />
-              </span>
-              <div>
-                <h4 className="font-bold text-white text-base">24/7 Live Stream Audit</h4>
-                <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
-                  Continuous dual camera feeds at your site. Run time-lapses and track active work hours from anywhere globally.
-                </p>
-                {/* Visual comparative block */}
-                <div className="mt-2 flex items-center gap-2.5 bg-white/5 border border-white/5 p-2 rounded-lg max-w-sm">
-                  <img src="/images/construction_site.png" alt="Live monitor stream" className="size-10 object-cover rounded border border-white/10 shrink-0" />
-                  <div>
-                    <span className="text-[8px] font-mono uppercase text-teal-400 font-bold tracking-wider">LIVE HD CAMERA 01</span>
-                    <div className="font-mono text-[10px] text-teal-400 font-bold mt-0.5">🟢 Column Casting Work Active</div>
-                    <span className="text-[7.5px] text-white/50 block">Dual streams with automated daily time-lapse generation</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-      </section>
-
-      {/* BENTO FEATURE GRID */}
-      <section id="features" className="py-24 px-6 bg-white border-b border-[#171e19]/10">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto w-full px-6 relative z-10">
           
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="font-anton text-5xl md:text-6xl uppercase text-[#171e19] select-none">
-              ENGINEERED FOR ABSOLUTE CONTROL
+          {/* Header */}
+          <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-24">
+            <span className="inline-flex items-center gap-2 border border-[#E0E0E0] bg-[#F5F5F5] px-3.5 py-1.5 rounded-full select-none text-[10px] font-bold uppercase tracking-wider text-[#111111] mb-6">
+              <span className="size-1.5 bg-[#111111] rounded-full" />
+              PRODUCT ECOSYSTEM
+            </span>
+            <h2 className="font-satoshi font-black text-5xl md:text-[80px] tracking-[-0.04em] text-[#111111] leading-[0.95] mb-6 uppercase select-none">
+              ENGINEERED FOR<br />COMPLETE CONTROL.
             </h2>
-            <p className="font-satoshi text-base text-[#171e19]/60 mt-4 leading-relaxed font-semibold">
-              Skip contractor phone-tag. Run your entire house build like a modern tech operation.
+            <div className="w-16 h-[2px] bg-[#111111] rounded-full mx-auto my-2" />
+            <p className="text-base md:text-lg text-[#555555] max-w-[650px] leading-relaxed mx-auto font-normal mt-4">
+              Skip contractor phone-tag. Run your entire house build like a modern technology operation with complete financial and engineering telemetry.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[400px] font-satoshi">
+          {/* 12-Column Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* Feature 1 - Spans 2 cols */}
-            <div className="md:col-span-2 bg-[#f8f9fa] border border-[#171e19]/10 p-8 rounded-xl flex flex-col justify-between overflow-hidden relative group card-transition hover:shadow-lg">
+            {/* CARD 1: AI DESIGN STUDIO (FEATURED CARD - 7 COLS) */}
+            <div className="lg:col-span-7 bg-white border border-[#ECECEC] p-8 lg:p-10 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.035)] relative group overflow-hidden">
               <div>
-                <h3 className="font-anton text-3xl uppercase text-[#171e19] mb-3">
-                  Live Stream Auditing
-                </h3>
-                <p className="text-sm text-[#171e19]/70 max-w-md leading-relaxed font-medium">
-                  We install heavy-duty, weather-resistant cameras on site. View high-definition feeds, check daily logs, and capture automated construction time-lapses.
-                </p>
-              </div>
-
-              {/* Abstract UI representation */}
-              <div className="absolute right-6 bottom-6 w-72 h-44 bg-[#171e19] rounded-lg border border-[#ffe17c]/20 overflow-hidden shadow-lg flex flex-col justify-between select-none relative">
-                <img src="/images/construction_site.png" alt="Live stream feed" className="absolute inset-0 w-full h-full object-cover brightness-[0.4] saturate-[0.8]" />
-                <div className="p-3 absolute inset-0 flex flex-col justify-between z-10 font-mono text-[9px]">
-                  <div className="flex justify-between items-center text-white/50">
-                    <span className="flex items-center gap-1 text-[#ffe17c] font-bold">
-                      <span className="size-2 bg-[#ffe17c] rounded-full animate-pulse" />
-                      CAM_02 // PLINTH_STAGE
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#F0F0F0] border border-[#E0E0E0] text-[#111111] transition-colors duration-300 group-hover:bg-[#111111] group-hover:text-white">
+                      <Sparkles className="size-5 transition-transform duration-300 group-hover:rotate-12" />
                     </span>
-                    <span className="flex items-center gap-1 font-bold"><Eye className="size-3" /> 1080P</span>
-                  </div>
-                  <div className="h-2 w-full bg-white/10 rounded overflow-hidden">
-                    <div className="h-full w-2/3 bg-[#ffe17c] animate-[pulse_1.5s_infinite]" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Feature 2 - Spans 1 col */}
-            <div className="bg-[#171e19] text-white p-8 rounded-xl flex flex-col justify-between overflow-hidden relative group card-transition hover:shadow-lg border border-[#b7c6c2]/10">
-              <div>
-                <h3 className="font-anton text-3xl uppercase text-white mb-3">
-                  AI Design Studio
-                </h3>
-                <p className="text-sm text-[#b7c6c2]/70 leading-relaxed font-medium">
-                  Tailor house shapes, size options, and Vastu criteria. AI configures optimized designs and compiles bills of quantity in seconds.
-                </p>
-              </div>
-
-              {/* Floating 3D concept card */}
-              <div className="absolute right-4 bottom-4 w-44 aspect-[1.3] rounded-lg overflow-hidden border border-white/10 shadow-lg select-none group-hover:scale-105 transition-transform duration-500">
-                <img src="/images/floor_plan_3d.png" alt="AI design concept" className="w-full h-full object-cover" />
-                <div className="absolute bottom-1.5 left-2 bg-[#171e19]/90 text-[7px] text-[#ffe17c] font-mono px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
-                  3D PLAN GENERATED
-                </div>
-              </div>
-
-              {/* Abstract avatar stack */}
-              <div className="flex items-center gap-[-8px] mt-6 select-none relative z-10">
-                {[
-                  { name: "VASTU", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" },
-                  { name: "ENGINEER", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" },
-                  { name: "ARCHITECT", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" }
-                ].map((agent, i) => (
-                  <div key={i} className="relative group/avatar" style={{ marginLeft: i > 0 ? "-12px" : "0" }}>
-                    <img 
-                      src={agent.img} 
-                      alt={agent.name} 
-                      className="size-12 rounded-full border-2 border-[#171e19] object-cover filter-none" 
-                    />
-                    <div className="absolute bottom-[-24px] left-1/2 -translate-x-1/2 hidden group-hover/avatar:block bg-[#ffe17c] text-[#171e19] text-[8px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap z-20 font-mono">
-                      {agent.name}
+                    <div>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-[#757575] block">Studio Suite</span>
+                      <h3 className="font-satoshi font-bold text-xl text-[#111111] uppercase tracking-wide">AI Design Studio</h3>
                     </div>
                   </div>
-                ))}
-                <div className="size-12 rounded-full bg-[#ffe17c] border-2 border-[#171e19] flex items-center justify-center font-anton text-xs text-[#171e19] shadow-sm ml-[-12px]">
-                  +AI
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#111111] text-white text-[9px] font-bold rounded-full uppercase tracking-wider">
+                    <span className="size-1 bg-[#111111] rounded-full animate-ping" />
+                    AI Powered
+                  </span>
                 </div>
+
+                <p className="text-sm text-[#757575] leading-relaxed mb-6 font-medium">
+                  Tailor room requirements, dimensional specifications, and local Vastu parameters. Our studio renders certified layouts and structural designs instantly.
+                </p>
+
+                <ul className="grid grid-cols-2 gap-3 text-xs text-[#4B4B4B] font-bold">
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Instant Floor Plans
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Vastu-Oriented Layouts
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Certified BOQ Estimations
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Local Contractor Matches
+                  </li>
+                </ul>
+              </div>
+
+              {/* Graphic Asset area */}
+              <div className="relative mt-8 h-64 w-full rounded-2xl overflow-hidden border border-[#ECECEC] bg-neutral-50 shrink-0">
+                <img
+                  src="/images/floor_plan_3d.png"
+                  alt="AI Design Studio"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/30 via-transparent to-transparent" />
+
+                {/* Floating metrics glass overlays */}
+                <div className="absolute bottom-4 left-4 right-4 flex justify-between gap-3">
+                  <div className="backdrop-blur-md bg-white/75 border border-white/20 rounded-xl p-3 shadow-sm flex flex-col justify-center flex-1">
+                    <span className="text-[18px] font-black text-[#111111] leading-none">12 SEC</span>
+                    <span className="text-[9px] text-[#757575] font-bold uppercase tracking-wider mt-1">Plan Generation</span>
+                  </div>
+                  <div className="backdrop-blur-md bg-white/75 border border-white/20 rounded-xl p-3 shadow-sm flex flex-col justify-center flex-1">
+                    <span className="text-[18px] font-black text-[#111111] leading-none">98%</span>
+                    <span className="text-[9px] text-[#757575] font-bold uppercase tracking-wider mt-1">Vastu Accuracy</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex justify-between items-center">
+                <Link href="/designs" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] uppercase tracking-wider group/cta relative pb-0.5">
+                  <span>Explore AI designs</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-[#111111] transition-all duration-300 group-hover/cta:w-full" />
+                </Link>
               </div>
             </div>
 
-            {/* Feature 3 - Spans 1 col */}
-            <div className="bg-[#f8f9fa] border border-[#171e19]/10 p-8 rounded-xl flex flex-col justify-between overflow-hidden relative group card-transition hover:shadow-lg">
+            {/* CARD 2: LIVE SITE MONITORING (5 COLS) */}
+            <div className="lg:col-span-5 bg-white border border-[#ECECEC] p-8 lg:p-10 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.035)] relative group overflow-hidden">
               <div>
-                <h3 className="font-anton text-3xl uppercase text-[#171e19] mb-3">
-                  Escrow Protections
-                </h3>
-                <p className="text-sm text-[#171e19]/70 leading-relaxed font-medium">
-                  We lock construction capital. Release allocations to suppliers only when concrete tests pass and work milestones are verified.
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0F0F0] border border-[#E0E0E0] text-[#111111] transition-colors duration-300 group-hover:bg-[#111111] group-hover:text-white">
+                    <Camera className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                  </span>
+                  <div>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#757575] block">Telemetry Site</span>
+                    <h3 className="font-satoshi font-bold text-xl text-[#111111] uppercase tracking-wide">Live Site Monitoring</h3>
+                  </div>
+                </div>
+
+                <p className="text-sm text-[#757575] leading-relaxed mb-6 font-medium">
+                  Verify raw material testing, structural steel checks, and concrete mixes. Stay connected to your construction site through dual-camera feeds and daily progress reports.
                 </p>
+
+                <ul className="space-y-2 text-xs text-[#4B4B4B] font-bold">
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Real-time AI Camera Feeds
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Automated Daily Site Logs
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Engineer Physical Inspections
+                  </li>
+                </ul>
               </div>
 
-              {/* Abstract escrow status logs */}
-              <div className="w-full mt-4 bg-[#171e19] rounded-lg border border-[#ffe17c]/20 overflow-hidden font-mono text-[9px] text-[#b7c6c2] select-none relative h-28 flex flex-col justify-between shadow-lg">
-                <img src="/images/floor_plan.png" alt="Escrow blueprint" className="absolute inset-0 w-full h-full object-cover brightness-[0.25] saturate-[0.5]" />
-                <div className="p-3.5 absolute inset-0 flex flex-col justify-between z-10">
-                  <div className="border-b border-[#b7c6c2]/10 pb-2 mb-2 flex justify-between text-[#ffe17c] font-bold">
-                    <span>TX: ESCROW_ACTIVE</span>
-                    <span>VERIFIED</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between font-semibold"><span>PLINTH FOUNDATION</span> <span>₹3,80,000</span></div>
-                    <div className="flex justify-between text-emerald-400 font-bold"><span>Released on audit</span> <span>24-JUN</span></div>
+              {/* Graphic area */}
+              <div className="relative mt-8 h-48 w-full rounded-2xl overflow-hidden border border-[#ECECEC] bg-neutral-50 shrink-0">
+                <img
+                  src="/images/construction_site.png"
+                  alt="Live Site Monitoring"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/30 via-transparent to-transparent" />
+
+                {/* Floating status metric */}
+                <div className="absolute bottom-4 left-4">
+                  <div className="backdrop-blur-md bg-white/75 border border-white/20 rounded-xl px-3 py-2 shadow-sm flex items-center gap-2">
+                    <span className="size-2 bg-emerald-500 rounded-full animate-pulse" />
+                    <span className="text-[9px] text-[#111111] font-bold uppercase tracking-widest">24/7 ACTIVE CAM</span>
                   </div>
                 </div>
               </div>
+
+              <div className="mt-8 flex justify-between items-center">
+                <Link href="/live-monitor" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] uppercase tracking-wider group/cta relative pb-0.5">
+                  <span>Verify raw feeds</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-[#111111] transition-all duration-300 group-hover/cta:w-full" />
+                </Link>
+              </div>
             </div>
 
-            {/* Feature 4 - Spans 2 cols */}
-            <div className="md:col-span-2 bg-[#171e19] text-white border border-[#b7c6c2]/10 p-8 rounded-xl flex flex-col justify-between overflow-hidden relative group card-transition hover:shadow-lg">
+            {/* CARD 3: SECURE ESCROW (6 COLS) */}
+            <div className="lg:col-span-6 bg-white border border-[#ECECEC] p-8 lg:p-10 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.035)] relative group overflow-hidden">
               <div>
-                <h3 className="font-anton text-3xl uppercase text-white mb-3">
-                  Supply Logistics Engine
-                </h3>
-                <p className="text-sm text-[#b7c6c2]/70 max-w-md leading-relaxed font-medium">
-                  Integrates directly with tier-1 steel mills and cement manufacturers. Bypass local retailer markup margins and guarantee quality testing for structural materials.
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0F0F0] border border-[#E0E0E0] text-[#111111] transition-colors duration-300 group-hover:bg-[#111111] group-hover:text-white">
+                    <Lock className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                  </span>
+                  <div>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#757575] block">Capital Protection</span>
+                    <h3 className="font-satoshi font-bold text-xl text-[#111111] uppercase tracking-wide">Secure Escrow</h3>
+                  </div>
+                </div>
+
+                <p className="text-sm text-[#757575] leading-relaxed mb-6 font-medium">
+                  Release funds to builders only when quality checks pass and work milestones are verified. Lock structural markups to keep your build secure.
                 </p>
+
+                <ul className="space-y-2 text-xs text-[#4B4B4B] font-bold">
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Milestone-Linked Escrow releases
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Locked Rate Escalation guarantees
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Verified material cost disbursements
+                  </li>
+                </ul>
               </div>
 
-              {/* Grid of logistics materials renders on the right */}
-              <div className="absolute right-8 bottom-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 select-none pointer-events-none group-hover:scale-[1.03] transition-transform duration-500 z-10">
-                {[
-                  { name: "TMT STEEL", img: "/images/steel_rebar.png" },
-                  { name: "CEMENT", img: "/images/cement_bag.png" },
-                  { name: "RIVER SAND", img: "/images/river_sand.png" },
-                  { name: "AAC BLOCKS", img: "/images/concrete_block.png" },
-                  { name: "TILE SLABS", img: "/images/vitrified_tile.png" },
-                  { name: "PAINTS", img: "/images/paint_bucket.png" }
-                ].map((mat) => (
-                  <div key={mat.name} className="w-[100px] h-[72px] rounded-xl overflow-hidden border border-white/10 bg-[#272727] relative shadow-lg">
-                    <img src={mat.img} alt={mat.name} className="w-full h-full object-cover" />
-                    <div className="absolute bottom-1 left-1.5 bg-[#171e19]/95 text-[6.5px] text-teal-400 px-1.5 py-0.5 rounded font-mono font-bold uppercase tracking-wider">
-                      {mat.name}
+              {/* Graphic area */}
+              <div className="relative mt-8 h-48 w-full rounded-2xl overflow-hidden border border-[#ECECEC] bg-neutral-50 shrink-0">
+                <img
+                  src="/images/floor_plan.png"
+                  alt="Secure Escrow"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/30 via-transparent to-transparent" />
+
+                {/* Floating metric */}
+                <div className="absolute bottom-4 right-4">
+                  <div className="backdrop-blur-md bg-white/75 border border-white/20 rounded-xl p-3 shadow-sm flex flex-col justify-center">
+                    <span className="text-[16px] font-black text-[#111111] leading-none">₹0</span>
+                    <span className="text-[9px] text-[#757575] font-bold uppercase tracking-wider mt-1">Hidden Markups</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex justify-between items-center">
+                <Link href="/payments" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] uppercase tracking-wider group/cta relative pb-0.5">
+                  <span>How payments work</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-[#111111] transition-all duration-300 group-hover/cta:w-full" />
+                </Link>
+              </div>
+            </div>
+
+            {/* CARD 4: SMART MATERIAL LOGISTICS (6 COLS) */}
+            <div className="lg:col-span-6 bg-white border border-[#ECECEC] p-8 lg:p-10 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.035)] relative group overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0F0F0] border border-[#E0E0E0] text-[#111111] transition-colors duration-300 group-hover:bg-[#111111] group-hover:text-white">
+                    <Truck className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                  </span>
+                  <div>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#757575] block">Supply Logistics</span>
+                    <h3 className="font-satoshi font-bold text-xl text-[#111111] uppercase tracking-wide">Smart Materials</h3>
+                  </div>
+                </div>
+
+                <p className="text-sm text-[#757575] leading-relaxed mb-6 font-medium">
+                  Order steel and cement direct from verified manufacturers. Skip dealer middleman markups and verify testing certifications before dispatch.
+                </p>
+
+                <ul className="space-y-2 text-xs text-[#4B4B4B] font-bold">
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Factory-Direct manufacturer rates
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Standard laboratory quality testing
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-4 text-[#111111] shrink-0" />
+                    Real-time dispatch tracking logistics
+                  </li>
+                </ul>
+              </div>
+
+              {/* Graphic area: Materials grid */}
+              <div className="relative mt-8 h-48 w-full rounded-2xl overflow-hidden border border-[#ECECEC] bg-neutral-50 p-4 shrink-0 flex items-center justify-center">
+                <div className="grid grid-cols-4 gap-3 w-full h-full text-center">
+                  {[
+                    { n: "Steel", img: "/images/steel_rebar.png" },
+                    { n: "Cement", img: "/images/cement_bag.png" },
+                    { n: "AAC Blocks", img: "/images/concrete_block.png" },
+                    { n: "Sand", img: "/images/river_sand.png" }
+                  ].map((item) => (
+                    <div key={item.n} className="bg-white border border-[#ECECEC] rounded-xl p-2 flex flex-col items-center justify-center group-hover:scale-[1.02] transition-transform duration-350 shadow-sm">
+                      <img src={item.img} alt={item.n} className="h-12 object-contain grayscale opacity-80" />
+                      <span className="text-[9px] font-bold text-[#757575] mt-1.5 uppercase tracking-wider">{item.n}</span>
                     </div>
+                  ))}
+                </div>
+
+                {/* Floating status */}
+                <div className="absolute bottom-2 right-2">
+                  <div className="backdrop-blur-md bg-white/70 border border-[#ECECEC] rounded-xl px-2.5 py-1 shadow-sm flex items-center gap-1.5">
+                    <span className="text-[8px] text-[#111111] font-bold uppercase tracking-widest">3D VERIFIED SUPPLY</span>
                   </div>
-                ))}
+                </div>
+              </div>
+
+              <div className="mt-8 flex justify-between items-center">
+                <Link href="/materials" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] uppercase tracking-wider group/cta relative pb-0.5">
+                  <span>Browse materials</span>
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                  <span className="absolute bottom-0 left-0 w-0 h-px bg-[#111111] transition-all duration-300 group-hover/cta:w-full" />
+                </Link>
               </div>
             </div>
 
           </div>
-
         </div>
       </section>
 
-      {/* HOW IT WORKS SECTION */}
-      <section id="how-it-works" className="py-28 px-6 bg-white border-b border-[#171e19]/10">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
+
+
+      {/* PRICING SECTION */}
+      <section id="pricing" className="bg-[#F8F8F6] pt-40 pb-44 border-b border-[#ECECEC] relative overflow-hidden">
+        {/* Faded background typography behind the cards */}
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 font-satoshi font-black text-[180px] md:text-[260px] text-[#111111]/[0.02] tracking-normal select-none pointer-events-none uppercase leading-none z-0">
+          VALUE
+        </div>
+
+        {/* Blueprint grid overlay */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ECECEC_1px,transparent_1px),linear-gradient(to_bottom,#ECECEC_1px,transparent_1px)] bg-[size:48px_48px] opacity-[0.03] pointer-events-none z-0" />
+
+        {/* Soft radial gradients behind the cards */}
+        <div className="absolute top-[35%] left-[15%] w-[500px] h-[500px] rounded-full bg-[#111111]/[0.01] blur-[150px] pointer-events-none z-0" />
+        <div className="absolute bottom-[25%] right-[15%] w-[500px] h-[500px] rounded-full bg-[#111111]/[0.01] blur-[150px] pointer-events-none z-0" />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           
-          {/* Sticky left column */}
-          <div className="lg:w-1/3 flex flex-col items-start">
-            <div className="lg:sticky lg:top-28">
-              <span className="font-anton text-lg tracking-widest text-[#171e19] bg-[#ffe17c] px-3 py-1 mb-6 inline-block uppercase">
-                Step-by-step
-              </span>
-              <h2 className="font-anton text-6xl uppercase text-[#171e19] leading-none select-none">
-                THE ROAD TO SEAMLESS BUILDING.
-              </h2>
-              <p className="font-satoshi text-base text-[#171e19]/60 mt-4 leading-relaxed font-semibold">
-                An absolute checklist structured to keep your construction completely on schedule.
-              </p>
-            </div>
+          {/* Section Header */}
+          <div className="text-center max-w-4xl mx-auto mb-28">
+            <span className="inline-flex items-center gap-2 border border-[#E0E0E0] bg-[#F5F5F5] px-4 py-1.5 rounded-full select-none text-[12px] font-medium uppercase tracking-wider text-[#111111] mb-6">
+              <span className="size-1.5 bg-[#111111] rounded-full" />
+              PRICING PLANS
+            </span>
+            <h2 className="font-satoshi font-black text-6xl md:text-[80px] leading-[0.95] text-[#111111] uppercase tracking-[-0.04em] select-none max-w-3xl mx-auto">
+              Transparent Pricing.<br />Built for Every Stage.
+            </h2>
+            <div className="w-16 h-[2px] bg-[#111111] rounded-full mx-auto mt-6 mb-4" />
+            <p className="text-base text-[#555555] font-semibold max-w-xl mx-auto mt-4">
+              Choose the level of construction management that matches your project—from AI planning to end-to-end execution.
+            </p>
           </div>
 
-          {/* Right column vertical stack */}
-          <div className="lg:w-2/3 flex flex-col gap-12">
-            {steps.map((step) => (
-              <div 
-                key={step.num} 
-                className="group relative flex flex-col sm:flex-row items-start gap-6 border-b border-[#171e19]/10 pb-10 last:border-0"
-              >
-                {/* Numeric indicator with hover transitions */}
-                <div className="font-anton text-[90px] leading-none text-[#ffe17c]/20 group-hover:text-[#ffe17c] transition-colors duration-300 select-none mr-4">
-                  {step.num}
+          {/* Pricing Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-stretch pt-8">
+            
+            {/* Plan 1: AI Blueprint */}
+            <div className="bg-white border border-[#ECECEC] p-10 lg:p-12 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:-translate-y-3 hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] relative group">
+              {/* Giant faded card number background */}
+              <div className="absolute top-6 right-8 font-satoshi font-black text-[90px] text-[#111111]/[0.02] leading-none select-none pointer-events-none uppercase">
+                01
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#757575]">Planning Only</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 bg-[#F0F0F0] border border-[#E0E0E0] rounded text-[#111111] uppercase tracking-wider">Fastest Setup</span>
                 </div>
+
+                <h3 className="font-satoshi font-black text-2xl uppercase tracking-wider text-[#111111] mb-4">AI Blueprint</h3>
                 
-                <div className="flex-1 mt-3">
-                  <h3 className="font-anton text-2xl uppercase tracking-wider text-[#171e19] mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="font-satoshi text-base text-[#171e19]/70 leading-relaxed font-medium">
-                    {step.desc}
-                  </p>
+                <div className="mt-4 mb-8">
+                  <span className="font-satoshi font-black text-[72px] leading-none text-[#111111] tracking-tighter">₹9,999</span>
+                  <span className="text-xs text-[#757575] font-bold uppercase tracking-wider block mt-2">One-time payment</span>
+                </div>
+
+                <div className="w-16 h-px bg-[#111111]/30 mb-8" />
+
+                {/* Features list grouped */}
+                <div className="space-y-6">
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-[#757575] mb-2.5">Included</h5>
+                    <ul className="space-y-2 text-xs text-[#4B4B4B] font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        AI 2D/3D Floor Plan Generator
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Vastu-Compliance Validation
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Material Estimate / BOQ Report
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-[#757575] mb-2.5">Project Tools</h5>
+                    <ul className="space-y-2 text-xs text-[#4B4B4B] font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Contractor Selection Directory
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Interactive Material Calculator
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            ))}
+
+              <a 
+                href="#contact" 
+                className="mt-12 h-14 w-full flex items-center justify-center bg-white border border-[#111111] hover:bg-[#F0F0F0] text-[#111111] rounded-2xl text-xs font-bold uppercase tracking-wider transition-colors duration-300 shadow-sm relative overflow-hidden group/btn"
+              >
+                <span className="relative z-10 flex items-center gap-1.5">
+                  Get blueprint plan
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </span>
+              </a>
+            </div>
+
+            {/* Plan 2: Construction OS (Featured Plan - Raised) */}
+            <div className="bg-[#111111] border border-[#CCCCCC] p-10 lg:p-12 rounded-[32px] shadow-[0_25px_60px_rgba(214,163,74,0.1)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.03] lg:-translate-y-6 hover:lg:-translate-y-8 hover:shadow-[0_30px_70px_rgba(214,163,74,0.18)] relative z-10 group">
+              
+              {/* Floating Popular Badge */}
+              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-[#111111] text-[#111111] text-[10px] font-black uppercase tracking-widest rounded-full shadow-md z-20 transition-transform duration-300 group-hover:scale-105">
+                Most Popular
+              </span>
+
+              {/* Giant faded card number background */}
+              <div className="absolute top-6 right-8 font-satoshi font-black text-[90px] text-white/[0.02] leading-none select-none pointer-events-none uppercase">
+                02
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#111111]">Monitored Build</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 bg-[#EBEBEB] border border-[#CCCCCC] rounded text-[#111111] uppercase tracking-wider">Best ROI</span>
+                </div>
+
+                <h3 className="font-satoshi font-black text-2xl uppercase tracking-wider text-white mb-4">Construction OS</h3>
+                
+                <div className="mt-4 mb-8">
+                  <span className="font-satoshi font-black text-[72px] leading-none text-white tracking-tighter">1.5%</span>
+                  <span className="text-xs text-white/50 font-bold uppercase tracking-wider block mt-2">Of total project budget</span>
+                </div>
+
+                <div className="w-16 h-px bg-[#111111]/30 mb-8" />
+
+                {/* Features list grouped */}
+                <div className="space-y-6">
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-white/40 mb-2.5">Included</h5>
+                    <ul className="space-y-2 text-xs text-white/80 font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Escrow Milestone Protect System
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        24/7 Live Site Camera Streaming
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Weekly Physical Engineering Audit
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-white/40 mb-2.5">Project Tools</h5>
+                    <ul className="space-y-2 text-xs text-white/80 font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Rate Escalation Locking Guarantees
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Factory-Direct Material Discounts
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <a 
+                href="#contact" 
+                className="mt-12 h-14 w-full flex items-center justify-center bg-[#111111] hover:bg-white text-[#111111] rounded-2xl text-xs font-bold uppercase tracking-wider transition-colors duration-300 shadow-md relative overflow-hidden group/btn"
+              >
+                <span className="relative z-10 flex items-center gap-1.5">
+                  Get started today
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </span>
+              </a>
+            </div>
+
+            {/* Plan 3: Turnkey Studio */}
+            <div className="bg-white border border-[#ECECEC] p-10 lg:p-12 rounded-[32px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:-translate-y-3 hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] relative group">
+              {/* Giant faded card number background */}
+              <div className="absolute top-6 right-8 font-satoshi font-black text-[90px] text-[#111111]/[0.02] leading-none select-none pointer-events-none uppercase">
+                03
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#757575]">Full Studio</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 bg-[#F0F0F0] border border-[#E0E0E0] rounded text-[#111111] uppercase tracking-wider">Enterprise Ready</span>
+                </div>
+
+                <h3 className="font-satoshi font-black text-2xl uppercase tracking-wider text-[#111111] mb-4">Turnkey Studio</h3>
+                
+                <div className="mt-4 mb-8">
+                  <span className="font-satoshi font-black text-[60px] leading-none text-[#111111] tracking-tighter">Custom</span>
+                  <span className="text-xs text-[#757575] font-bold uppercase tracking-wider block mt-2">Based on site parameters</span>
+                </div>
+
+                <div className="w-16 h-px bg-[#111111]/30 mb-8" />
+
+                {/* Features list grouped */}
+                <div className="space-y-6">
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-[#757575] mb-2.5">Included</h5>
+                    <ul className="space-y-2 text-xs text-[#4B4B4B] font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Premium Architecture Blueprinting
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Dedicated Site Project Manager
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Factory-Direct Supply Logistics
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h5 className="text-[9px] font-bold uppercase tracking-widest text-[#757575] mb-2.5">Project Tools</h5>
+                    <ul className="space-y-2 text-xs text-[#4B4B4B] font-semibold">
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        RERA & Town Authority Assurances
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <Check className="size-4 text-[#111111] shrink-0" />
+                        Custom Interior Renders
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <a 
+                href="#contact" 
+                className="mt-12 h-14 w-full flex items-center justify-center bg-white border border-[#111111] hover:bg-[#F0F0F0] text-[#111111] rounded-2xl text-xs font-bold uppercase tracking-wider transition-colors duration-300 shadow-sm relative overflow-hidden group/btn"
+              >
+                <span className="relative z-10 flex items-center gap-1.5">
+                  Request a quote
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                </span>
+              </a>
+            </div>
+
+          </div>
+
+          {/* Horizontal Trust Indicators */}
+          <div className="mt-20 border-t border-[#ECECEC] pt-10 max-w-5xl mx-auto">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-8 md:gap-16 text-center text-xs font-bold uppercase tracking-wider text-[#555555]">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="size-4 text-[#111111] drop-shadow-[0_0_4px_rgba(214,163,74,0.3)]" />
+                <span>No Hidden Charges</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="size-4 text-[#111111] drop-shadow-[0_0_4px_rgba(214,163,74,0.3)]" />
+                <span>Escrow Protected</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="size-4 text-[#111111] drop-shadow-[0_0_4px_rgba(214,163,74,0.3)]" />
+                <span>Transparent Billing</span>
+              </div>
+            </div>
           </div>
 
         </div>
       </section>
 
-      {/* TESTIMONIAL HIGH-CONTRAST CARDS */}
-      <section id="testimonials" className="bg-[#f8f9fa] py-28 border-b border-[#171e19]/10">
+
+
+      {/* FRANCHISE SECTION */}
+      <section id="franchise" className="bg-[#F7F7F5] py-28 border-b border-[#ECECEC]">
         <div className="max-w-7xl mx-auto px-6">
-          
           <div className="text-center max-w-2xl mx-auto mb-20">
-            <h2 className="font-anton text-5xl md:text-6xl uppercase text-[#171e19]">
+            <span className="text-[10px] font-bold tracking-widest text-[#111111] bg-[#F0F0F0] border border-[#E0E0E0] px-3 py-1 mb-4 inline-block uppercase rounded-md">
+              Expansion
+            </span>
+            <h2 className="font-satoshi font-black text-5xl md:text-6xl uppercase text-[#111111] tracking-[-0.03em]">
+              PARTNER TIERS & EXPANSION
+            </h2>
+            <p className="text-base text-[#757575] mt-4 font-semibold">
+              Exclusive territory setups, proven logistics, and 70% partner revenue share.
+            </p>
+          </div>
+
+          <div className="grid gap-12 lg:grid-cols-2">
+            {/* Left side: Tiers & Benefits */}
+            <div className="space-y-6">
+              <div className="bg-white border border-[#ECECEC] p-6 rounded-2xl relative shadow-sm">
+                <h3 className="font-bold text-lg uppercase tracking-wider text-[#111111] mb-4 pb-2.5 border-b border-[#ECECEC]">
+                  Franchise Investment Details
+                </h3>
+                <div className="space-y-3">
+                  {[
+                    [BadgeIndianRupee, "Franchise fee (one-time)", "₹25 Lakh + GST"],
+                    [Shield, "Security deposit (refundable)", "₹15 Lakh"],
+                    [Landmark, "Annual brand fee", "₹2 Lakh/year"],
+                    [MapPin, "Territory exclusion", "50 km radius"],
+                  ].map(([Icon, label, value]) => {
+                    const IconComp = Icon as typeof MapPin;
+                    return (
+                      <div key={label as string} className="flex items-center justify-between border-b border-[#ECECEC] pb-2.5 last:border-b-0 last:pb-0 font-satoshi text-xs font-semibold text-[#4B4B4B]">
+                        <div className="flex items-center gap-2">
+                          <IconComp className="size-4 text-[#111111]" />
+                          <span>{label as string}</span>
+                        </div>
+                        <strong className="text-right font-bold text-[#111111]">{value as string}</strong>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Tiers summary */}
+              <div className="bg-white border border-[#ECECEC] p-6 rounded-2xl shadow-sm">
+                <h3 className="font-bold text-lg uppercase tracking-wider text-[#111111] mb-4 pb-2.5 border-b border-[#ECECEC]">
+                  Franchise Tiers
+                </h3>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-[#F7F7F5] border border-[#ECECEC] p-3 rounded-lg text-center">
+                    <div className="font-bold text-[#111111] text-xs">Silver</div>
+                    <div className="text-[9px] text-[#757575] font-bold mt-1">₹0-49L/mo</div>
+                  </div>
+                  <div className="bg-[#F0F0F0] border border-[#E0E0E0] p-3 rounded-lg text-center">
+                    <div className="font-bold text-[#111111] text-xs">Gold</div>
+                    <div className="text-[9px] text-[#757575] font-bold mt-1">₹50L-1.5Cr/mo</div>
+                  </div>
+                  <div className="bg-[#111111] text-white p-3 rounded-lg text-center">
+                    <div className="font-bold text-white text-xs">Platinum</div>
+                    <div className="text-[9px] text-white/50 font-bold mt-1">₹1.5Cr+/mo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right side: Opportunity Form */}
+            <div className="bg-white border border-[#ECECEC] p-6 md:p-8 rounded-2xl relative shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="mb-6 pb-2.5 border-b border-[#ECECEC] flex items-center justify-between">
+                  <h3 className="font-bold text-lg uppercase tracking-wider text-[#111111]">
+                    Apply for Territory
+                  </h3>
+                  <span className="text-[9px] font-bold px-2 py-0.5 bg-[#111111] text-white rounded">
+                    Phase 2 — 2027
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {cities.slice(5, 12).map((city) => (
+                    <button
+                      key={city.name}
+                      onClick={() => handleCityClick(city)}
+                      type="button"
+                      className="inline-flex items-center gap-1 rounded bg-[#F7F7F5] border border-neutral-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-neutral-600 hover:border-[#111111] transition-all cursor-pointer"
+                    >
+                      <span className="size-1 bg-[#111111] rounded-full" />
+                      {city.name}
+                    </button>
+                  ))}
+                </div>
+
+                <form onSubmit={handleFranchiseSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                      placeholder="Full Name"
+                      value={franchiseData.name}
+                      onChange={(e) => setFranchiseData({ ...franchiseData, name: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                      placeholder="+91 98765 43210"
+                      value={franchiseData.phone}
+                      onChange={(e) => setFranchiseData({ ...franchiseData, phone: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                      Preferred City
+                    </label>
+                    <select
+                      className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                      value={franchiseData.city}
+                      onChange={(e) => setFranchiseData({ ...franchiseData, city: e.target.value })}
+                      required
+                    >
+                      <option value="">Select territory city</option>
+                      <option value="Varanasi">Varanasi</option>
+                      <option value="Agra">Agra</option>
+                      <option value="Raipur">Raipur</option>
+                      <option value="Prayagraj">Prayagraj</option>
+                      <option value="Guwahati">Guwahati</option>
+                      <option value="Jodhpur">Jodhpur</option>
+                      <option value="Bhubaneswar">Bhubaneswar</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#2E2E2E] text-white h-11 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-sm"
+                    disabled={franchiseMutation.isPending}
+                  >
+                    <Send className="size-3.5" />
+                    Submit Application
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="bg-[#F8F8F6] pt-64 pb-44 border-b border-[#ECECEC] relative overflow-hidden">
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 font-satoshi font-black text-[180px] md:text-[260px] text-[#111111]/[0.02] tracking-normal select-none pointer-events-none uppercase leading-none z-0">
+          REVIEWS
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ECECEC_1px,transparent_1px),linear-gradient(to_bottom,#ECECEC_1px,transparent_1px)] bg-[size:48px_48px] opacity-[0.03] pointer-events-none z-0" />
+        <div className="absolute top-[40%] left-[20%] w-96 h-96 rounded-full bg-[#111111]/[0.01] blur-[120px] pointer-events-none z-0" />
+        <div className="absolute bottom-[20%] right-[20%] w-96 h-96 rounded-full bg-[#111111]/[0.01] blur-[120px] pointer-events-none z-0" />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center max-w-4xl mx-auto mb-28">
+            <h2 className="font-satoshi font-black text-6xl md:text-[80px] leading-[0.95] text-[#111111] uppercase tracking-[-0.04em] select-none max-w-3xl mx-auto">
               REAL REVIEWS FROM REAL HOMES
             </h2>
-            <p className="font-satoshi text-base text-[#171e19]/60 mt-4 font-semibold">
+            <div className="w-16 h-[2px] bg-[#111111] rounded-full mx-auto mt-6 mb-4" />
+            <p className="text-base text-[#757575] font-semibold max-w-md mx-auto">
               Read how homeowners took control of their construction budgets.
             </p>
           </div>
 
-          {/* Card grid with center offset */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-4 pb-12 font-satoshi">
-            
-            {/* Card 1 - Light */}
-            <div className="bg-white border border-[#171e19]/10 p-8 rounded-xl flex flex-col justify-between card-transition hover:-translate-y-1 shadow-sm">
+          <div className="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-x-visible snap-x snap-mandatory gap-12 pt-4 pb-16 scrollbar-none">
+            <div className="w-[310px] sm:w-[380px] lg:w-auto shrink-0 snap-center bg-white border border-[#ECECEC] p-10 lg:p-12 rounded-[28px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] lg:translate-y-4 hover:lg:translate-y-1.5 hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] relative group">
+              <span className="absolute top-4 left-6 font-serif text-[120px] leading-none text-[#111111]/10 select-none pointer-events-none transition-opacity duration-300 group-hover:opacity-20">"</span>
               <div>
-                <div className="flex gap-1 mb-6 text-[#ffe17c]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-5 fill-current" />
-                  ))}
-                </div>
-                <p className="font-medium text-lg text-[#171e19] leading-relaxed italic mb-8">
+                <p className="font-satoshi font-medium italic text-lg leading-relaxed text-[#111111] max-w-[85%] relative z-10">
                   "I was building my parents' house from Dubai. The live monitor feed gave me complete peace of mind. I could see the concrete pours in real-time."
                 </p>
-              </div>
-
-              <div className="flex items-center gap-4 border-t border-[#171e19]/10 pt-6">
-                <img 
-                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" 
-                  alt="Amit Sharma" 
-                  className="size-12 rounded-full object-cover filter grayscale border border-[#171e19]/10" 
-                />
-                <div>
-                  <h5 className="font-anton text-sm tracking-wider uppercase text-[#171e19]">
-                    AMIT SHARMA
-                  </h5>
-                  <p className="text-xs text-[#171e19]/50 font-bold uppercase tracking-wider">
-                    DUBAI / PATNA HOMEOWNER
-                  </p>
+                <div className="flex flex-col gap-1 items-start mt-8 relative z-10">
+                  <div className="flex gap-0.5 text-[#111111]">
+                    {[...Array(5)].map((_, i) => (<Star key={i} className="size-3.5 fill-current drop-shadow-[0_0_6px_rgba(214,163,74,0.3)] transition-transform duration-300 group-hover:scale-110" />))}
+                  </div>
+                  <span className="text-[10px] text-[#757575] font-bold uppercase tracking-wider mt-0.5">Verified Homeowner</span>
                 </div>
+              </div>
+              <div className="flex flex-col items-center text-center mt-10 pt-6 border-t border-[#ECECEC] w-full relative z-10">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt="Amit Sharma" className="size-16 rounded-full border-2 border-white shadow-sm object-cover filter grayscale mb-3 transition-transform duration-300 group-hover:scale-[1.05]" />
+                <h5 className="font-satoshi font-bold text-sm text-[#111111]">AMIT SHARMA</h5>
+                <p className="text-xs text-[#757575] mt-0.5 font-medium">Dubai Expat / Patna Builder</p>
+                <span className="text-[9px] font-bold text-[#111111] uppercase tracking-wider mt-1">Patna, Bihar</span>
               </div>
             </div>
 
-            {/* Card 2 - Dark (Offset Center Card) */}
-            <div className="bg-[#171e19] text-white p-8 rounded-xl flex flex-col justify-between card-transition translate-y-4 hover:translate-y-2 shadow-xl border border-[#ffe17c]/10">
+            <div className="w-[310px] sm:w-[380px] lg:w-auto shrink-0 snap-center bg-[#111111] border border-[#E0E0E0] p-10 lg:p-12 rounded-[28px] shadow-[0_25px_60px_rgba(214,163,74,0.08)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.03] lg:-translate-y-4 hover:lg:-translate-y-6.5 hover:shadow-[0_30px_70px_rgba(214,163,74,0.15)] relative lg:scale-[1.05] z-10 group">
+              <span className="absolute top-4 left-6 font-serif text-[120px] leading-none text-[#111111]/10 select-none pointer-events-none transition-opacity duration-300 group-hover:opacity-20">"</span>
               <div>
-                <div className="flex gap-1 mb-6 text-[#ffe17c]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-5 fill-current" />
-                  ))}
-                </div>
-                <p className="font-medium text-lg text-white/95 leading-relaxed italic mb-8">
+                <p className="font-satoshi font-medium italic text-lg leading-relaxed text-white/95 max-w-[85%] relative z-10">
                   "No contractor lies, and zero kickback markups. The escrow release system aligns builder incentives perfectly. Easily the best con-tech service out there."
                 </p>
-              </div>
-
-              <div className="flex items-center gap-4 border-t border-white/10 pt-6">
-                <img 
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" 
-                  alt="Neha Singh" 
-                  className="size-12 rounded-full object-cover filter grayscale border border-white/10" 
-                />
-                <div>
-                  <h5 className="font-anton text-sm tracking-wider uppercase text-[#ffe17c]">
-                    NEHA SINGH
-                  </h5>
-                  <p className="text-xs text-white/50 font-bold uppercase tracking-wider">
-                    RANCHI DEV VILLA
-                  </p>
+                <div className="flex flex-col gap-1 items-start mt-8 relative z-10">
+                  <div className="flex gap-0.5 text-[#111111]">
+                    {[...Array(5)].map((_, i) => (<Star key={i} className="size-3.5 fill-current drop-shadow-[0_0_8px_rgba(214,163,74,0.5)] transition-transform duration-300 group-hover:scale-110" />))}
+                  </div>
+                  <span className="text-[10px] text-white/40 font-bold uppercase tracking-wider mt-0.5">Verified Homeowner</span>
                 </div>
+              </div>
+              <div className="flex flex-col items-center text-center mt-10 pt-6 border-t border-white/10 w-full relative z-10">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Neha Singh" className="size-16 rounded-full border-2 border-white/10 shadow-sm object-cover filter grayscale mb-3 transition-transform duration-300 group-hover:scale-[1.05]" />
+                <h5 className="font-satoshi font-bold text-sm text-white">NEHA SINGH</h5>
+                <p className="text-xs text-white/50 mt-0.5 font-medium">Bespoke Residential Villa</p>
+                <span className="text-[9px] font-bold text-[#111111] uppercase tracking-wider mt-1">Ranchi, Jharkhand</span>
               </div>
             </div>
 
-            {/* Card 3 - Light */}
-            <div className="bg-white border border-[#171e19]/10 p-8 rounded-xl flex flex-col justify-between card-transition hover:-translate-y-1 shadow-sm">
+            <div className="w-[310px] sm:w-[380px] lg:w-auto shrink-0 snap-center bg-white border border-[#ECECEC] p-10 lg:p-12 rounded-[28px] shadow-[0_15px_45px_rgba(0,0,0,0.015)] flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] lg:translate-y-8 hover:lg:translate-y-6 hover:border-[#111111]/30 hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] relative group">
+              <span className="absolute top-4 left-6 font-serif text-[120px] leading-none text-[#111111]/10 select-none pointer-events-none transition-opacity duration-300 group-hover:opacity-20">"</span>
               <div>
-                <div className="flex gap-1 mb-6 text-[#ffe17c]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-5 fill-current" />
-                  ))}
-                </div>
-                <p className="font-medium text-lg text-[#171e19] leading-relaxed italic mb-8">
+                <p className="font-satoshi font-medium italic text-lg leading-relaxed text-[#111111] max-w-[85%] relative z-10">
                   "The AI Planner saved us weeks of back-and-forth. The structural blueprints generated were certified by a town architect and completed on schedule."
                 </p>
-              </div>
-
-              <div className="flex items-center gap-4 border-t border-[#171e19]/10 pt-6">
-                <img 
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" 
-                  alt="Rajesh Verma" 
-                  className="size-12 rounded-full object-cover filter grayscale border border-[#171e19]/10" 
-                />
-                <div>
-                  <h5 className="font-anton text-sm tracking-wider uppercase text-[#171e19]">
-                    RAJESH VERMA
-                  </h5>
-                  <p className="text-xs text-[#171e19]/50 font-bold uppercase tracking-wider">
-                    PATNA VILLA ARCHITECT
-                  </p>
+                <div className="flex flex-col gap-1 items-start mt-8 relative z-10">
+                  <div className="flex gap-0.5 text-[#111111]">
+                    {[...Array(5)].map((_, i) => (<Star key={i} className="size-3.5 fill-current drop-shadow-[0_0_6px_rgba(214,163,74,0.3)] transition-transform duration-300 group-hover:scale-110" />))}
+                  </div>
+                  <span className="text-[10px] text-[#757575] font-bold uppercase tracking-wider mt-0.5">Verified Homeowner</span>
                 </div>
               </div>
+              <div className="flex flex-col items-center text-center mt-10 pt-6 border-t border-[#ECECEC] w-full relative z-10">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" alt="Rajesh Verma" className="size-16 rounded-full border-2 border-white shadow-sm object-cover filter grayscale mb-3 transition-transform duration-300 group-hover:scale-[1.05]" />
+                <h5 className="font-satoshi font-bold text-sm text-[#111111]">RAJESH VERMA</h5>
+                <p className="text-xs text-[#757575] mt-0.5 font-medium">Patna Villa Design Project</p>
+                <span className="text-[9px] font-bold text-[#111111] uppercase tracking-wider mt-1">Patna, Bihar</span>
+              </div>
             </div>
-
           </div>
-
         </div>
       </section>
 
-      {/* FINAL CTA SECTION */}
-      <section id="waitlist" className="relative bg-[#ffe17c] py-32 px-6 overflow-hidden flex flex-col items-center justify-center border-b border-[#171e19]/10">
-        
-        {/* Massive background text overlays */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <div className="absolute top-[10%] left-[-5%] font-anton text-[160px] md:text-[240px] text-[#171e19]/5 leading-none uppercase tracking-normal">
-            BUILD
+      {/* CONTACT SECTION */}
+      <section id="contact" className="bg-[#ffffff] py-28 border-b border-[#ECECEC]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-20">
+            <span className="text-[10px] font-bold tracking-widest text-[#111111] bg-[#F0F0F0] border border-[#E0E0E0] px-3 py-1 mb-4 inline-block uppercase rounded-md">
+              Contact
+            </span>
+            <h2 className="font-satoshi font-black text-5xl md:text-6xl uppercase text-[#111111] tracking-[-0.03em]">
+              GET IN TOUCH
+            </h2>
+            <p className="text-base text-[#757575] mt-4 font-semibold">
+              Talk to our support team directly. We respond within 4 hours.
+            </p>
           </div>
-          <div className="absolute bottom-[10%] right-[-5%] font-anton text-[160px] md:text-[240px] text-[#171e19]/5 leading-none uppercase tracking-normal">
-            FUTURE
-          </div>
-        </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center text-center">
-          
-          <h2 className="font-anton text-5xl md:text-[85px] leading-[0.9] text-[#171e19] uppercase tracking-normal select-none max-w-3xl">
-            READY TO DESIGN YOUR FUTURE HOME?
-          </h2>
-          
-          <p className="font-satoshi text-lg md:text-2xl text-[#171e19]/80 max-w-2xl mt-6 leading-relaxed font-semibold">
-            Secure your spot in our upcoming batch. Escrow milestone management, verified steel logistics, and live camera feeds start here.
-          </p>
+          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            {/* Form */}
+            <form onSubmit={handleContactSubmit} className="rounded-2xl border border-[#ECECEC] bg-white p-6 relative shadow-sm">
+              <div className="mb-6 border-b border-[#ECECEC] pb-3 font-bold text-lg uppercase tracking-wider text-[#111111]">
+                Send us a message
+              </div>
 
-          {/* Big hover scale form in bg-charcoal */}
-          <div className="w-full max-w-xl mt-12 bg-[#171e19] p-3 rounded-2xl shadow-2xl hover:scale-[1.03] transition-transform duration-300 text-left">
-            <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-3">
-              <input 
-                type="email" 
-                placeholder="Enter your email address" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-grow px-6 py-4 bg-[#272727] text-white border border-[#b7c6c2]/20 rounded-xl focus:outline-none focus:border-[#ffe17c] font-satoshi font-semibold placeholder:text-[#b7c6c2]/40" 
-              />
-              <button 
-                type="submit" 
-                className="font-anton text-lg bg-[#ffe17c] text-[#171e19] px-8 py-4 border border-[#ffe17c] rounded-xl hover:bg-white hover:text-[#171e19] transition-colors duration-200 uppercase tracking-normal"
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    placeholder="Full Name"
+                    value={contactData.name}
+                    onChange={(e) => setContactData({ ...contactData, name: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    Mobile Number
+                  </label>
+                  <input
+                    type="tel"
+                    className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    placeholder="+91 98765 43210"
+                    value={contactData.phone}
+                    onChange={(e) => setContactData({ ...contactData, phone: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    placeholder="your@email.com"
+                    value={contactData.email}
+                    onChange={(e) => setContactData({ ...contactData, email: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    placeholder="Patna, Ranchi, Bhopal..."
+                    value={contactData.city}
+                    onChange={(e) => setContactData({ ...contactData, city: e.target.value })}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    Query Type
+                  </label>
+                  <select
+                    className="h-10 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    value={contactData.helpType}
+                    onChange={(e) => setContactData({ ...contactData, helpType: e.target.value })}
+                    required
+                  >
+                    <option value="Start a new home project">Start a new home project</option>
+                    <option value="Ongoing project query">Ongoing project query</option>
+                    <option value="Franchise enquiry">Franchise enquiry</option>
+                    <option value="Home loan assistance">Home loan assistance</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-[9px] uppercase tracking-wider text-[#757575] font-bold mb-1.5">
+                    Message
+                  </label>
+                  <textarea
+                    className="min-h-24 w-full rounded-xl border border-[#D9D9D9] bg-white px-3 py-2 text-xs uppercase tracking-wider text-[#111111] outline-none focus:border-[#111111]"
+                    placeholder="Details about your inquiry..."
+                    rows={4}
+                    value={contactData.message}
+                    onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#2E2E2E] text-white h-11 px-5 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-sm"
+                disabled={contactMutation.isPending}
               >
-                GET STARTED
+                <Send className="size-3.5" />
+                Send Message
               </button>
             </form>
+
+            {/* Address & WhatsApp Direct */}
+            <div className="space-y-6">
+              <div className="bg-[#111111] text-[#D9D9D9] p-6 rounded-2xl border border-white/5 shadow-sm space-y-4">
+                {[
+                  [MapPin, "Registered Office", "Diarch Group, Patna, Bihar — 800001"],
+                  [Phone, "Customer Helpline", "+91 98765 43210"],
+                  [Mail, "Email", "hello@grihabandhu.com"],
+                ].map(([Icon, label, value]) => {
+                  const IconComp = Icon as typeof MapPin;
+                  return (
+                    <div key={label as string} className="flex gap-3 border-b border-white/10 pb-3 last:border-b-0 last:pb-0 font-satoshi text-xs font-semibold">
+                      <span className="grid size-8 place-items-center rounded bg-white/10 text-[#111111] shrink-0">
+                        <IconComp className="size-4" />
+                      </span>
+                      <div>
+                        <div className="text-[#111111] font-bold">{label as string}</div>
+                        <div className="mt-0.5 text-[10px] text-white font-bold leading-normal lowercase">{value as string}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* RKO Founder link */}
+              <div className="bg-[#F0F0F0] border border-[#E0E0E0] p-6 rounded-2xl shadow-sm text-neutral-900">
+                <h3 className="font-bold text-md uppercase tracking-wider text-[#111111] mb-1">
+                  Talk to Ranjan Kumar Ojha
+                </h3>
+                <p className="text-xs leading-normal text-neutral-600 font-semibold mb-4">
+                  Founder & MD, Diarch Group. Direct investor & key territory consultation.
+                </p>
+                <button
+                  type="button"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#2E2E2E] text-white h-11 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  onClick={() => showToast("Opening WhatsApp for MD direct connection...")}
+                >
+                  <MessageSquare className="size-4 text-[#111111]" />
+                  WhatsApp RKO Directly
+                </button>
+              </div>
+            </div>
           </div>
-
-          {/* Interactive Feedback */}
-          {submitted && (
-            <p className="font-anton text-sm uppercase text-white mt-6 tracking-wider bg-[#171e19] py-2.5 px-6 rounded-lg border border-[#171e19]">
-              ✔ YOU'RE ON THE LIST. PREPARE FOR SEAMLESS CONSTRUCTION.
-            </p>
-          )}
-          {errorMsg && (
-            <p className="font-satoshi text-sm font-semibold text-red-700 mt-6">
-              ⚠ {errorMsg}
-            </p>
-          )}
-
         </div>
       </section>
 
